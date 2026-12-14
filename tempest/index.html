@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a101b">
+  <title>STEEL TEMPEST · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="../iron/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <small>A2-007 &nbsp; / &nbsp; The Impact</small>
+    <a class="back" href="../labs/index.html">← All laboratories</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>STEEL <em>TEMPEST</em></h1>
+      <p><small>Strike team &nbsp; / &nbsp; 07</small>Break the steel line. Bring the cores home.</p>
+    </div>
+    <div class="layout">
+      <section id="console" aria-label="Game">
+        <div class="ribbon">
+          <b id="stage"></b>
+          <span id="target"></span>
+        </div>
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="Steel Tempest. Press Escape to start, pause or resume." aria-describedby="quick"></canvas>
+          <div id="banner" hidden></div>
+        </div>
+        <div id="guide">
+          <span id="objective"></span>
+          <strong id="message" role="status"></strong>
+        </div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart">↻ Restart</button>
+          <button id="sound" aria-pressed="false" title="Toggle master mute">Sound off</button>
+          <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <button data-action="move" class="stick" aria-label="Movement stick, down to crouch">Move<br>Duck</button>
+          <div class="actions">
+            <button data-action="jump">Jump</button>
+            <button data-action="dash">Dash</button>
+            <button data-action="swap">Cycle</button>
+            <button data-action="boost">Suit</button>
+            <button data-action="next" class="practice">Next</button>
+          </div>
+          <button data-action="aim" class="stick" aria-label="Aim and fire stick">Aim<br>Fire</button>
+        </div>
+      </section>
+      <aside aria-label="Run controls and timing">
+        <div class="setup">
+          <div class="mode">
+            <label for="runmode">Mode</label>
+            <select id="runmode">
+              <option value="campaign">Campaign</option>
+              <option value="practice">Practice</option>
+              <option value="survival">Survival</option>
+              <option value="any">Any%</option>
+              <option value="100">100% Objectives</option>
+            </select>
+          </div>
+          <div class="mode">
+            <label for="presentation" title="Change effects during play">Impact</label>
+            <select id="presentation" aria-label="Impact profile">
+              <option value="classic">Classic</option>
+              <option value="enhanced" selected>Enhanced</option>
+              <option value="spectacle">Spectacle</option>
+            </select>
+          </div>
+          <p id="hint"></p>
+          <small>Elapsed time</small>
+          <output id="clock" role="timer" aria-live="off">00:00.000</output>
+          <div id="competitive" hidden>
+            <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+            <label class="check"><input type="checkbox" id="ghost"> Show verified ghost</label>
+            <p id="note" role="status"></p>
+          </div>
+        </div>
+        <div class="records">
+          <div class="splits">
+            <small>Cumulative splits</small>
+            <ol id="stages"></ol>
+          </div>
+          <div id="report">
+            <small>Field report</small>
+            <p id="field"></p>
+          </div>
+          <details id="lab">
+            <summary>Impact observatory</summary>
+            <p>Switch Impact during play. Repeat the last event batch to check duplicate suppression.</p>
+            <button id="repeat" disabled>Repeat observation</button>
+            <pre id="metrics" tabindex="0"></pre>
+          </details>
+        </div>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Keyboard controls"></section>
+    <div class="tools">
+      <details id="settings">
+        <summary>Controls &amp; accessibility</summary>
+        <label class="check"><input id="showtouch" type="checkbox"> Touch controls</label>
+        <label class="check"><input id="shake" type="checkbox"> Camera shake</label>
+        <label class="check"><input id="flashes" type="checkbox"> Impact flashes</label>
+        <div class="sliders">
+          <label>Motion <input id="motion" type="range" min="0" max="100" value="100"></label>
+          <label>Animation <input id="speed" type="range" min="50" max="200" value="100" step="10"></label>
+          <label>Master <input id="master" type="range" min="0" max="100" value="75"></label>
+          <label>Music <input id="music" type="range" min="0" max="100" value="50"></label>
+          <label>Effects <input id="sfx" type="range" min="0" max="100" value="80"></label>
+        </div>
+        <p>Animation speed changes the poses, never the action timing. Toggle Sound above for master mute.</p>
+        <p>Select an action, then press its new key. Occupied keys swap. Escape cancels.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+      </details>
+      <details id="manual">
+        <summary>Field guide</summary>
+        <dl>
+          <dt>Open the extraction gate</dt>
+          <dd>Break every storm motor to activate the boss. Jump or fire diagonally at elevated motors. Wait for the shell to open, defeat the machine and exit at the far right.</dd>
+          <dt>Recover the cores</dt>
+          <dd>Follow the high routes for two hidden cores in each stage. Break damaged panels and glass to find supplies. Keep clear when a barrel ignites.</dd>
+          <dt>Read the machines</dt>
+          <dd>Move with the lifts, watch for warning lines and dash past danger. A boss changes its attack pattern as its armour fails.</dd>
+          <dt>Cycle the loadout</dt>
+          <dd>Pulse fires rapidly. Comet delivers heavier impacts. Halo sends a sustained energy field. All three recharge on their own. Spend 50 fuel for five seconds of Overdrive.</dd>
+          <dt>Aim independently</dt>
+          <dd>Hold Fire to shoot forward or aim with the arrows. Click and drag on the scene to aim and fire. On touch, slide the left stick to move or duck and use the right stick to aim and fire.</dd>
+          <dt>Standard pad</dt>
+          <dd>Release all controls to arm. At the start, tap up or down for mode, left or right for impact, A to begin. Move with the left stick or D-pad, down to duck. Right stick aims, RT fires. A jumps, B dashes, X cycles, Y activates Overdrive. Start pauses or resumes. Back advances in Practice.</dd>
+        </dl>
+      </details>
+      <details id="replays">
+        <summary>Replay &amp; verification</summary>
+        <p>Export a full or partial run. Import a verified recording to compare its impact profiles. Playback cannot set a record. Export important runs before moving the portable copy.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+    </div>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

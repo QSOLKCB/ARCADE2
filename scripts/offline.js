@@ -18,11 +18,11 @@ async function put(path, bytes) {
 }
 
 for (const path of ["LICENSE","NOTICE","vendor/PROVENANCE.json", ...provenance.files.map(f => f.destination),
-  "labs/index.html","labs/base.css","labs/gallery.css","labs/iron.png","labs/flow.png","labs/platform.png","labs/resistance.png","labs/brawler.png","labs/kinetic.png","labs/breach.png"]) {
+  "labs/index.html","labs/base.css","labs/gallery.css","labs/iron.png","labs/flow.png","labs/platform.png","labs/resistance.png","labs/brawler.png","labs/kinetic.png","labs/breach.png","labs/tempest.png"]) {
   await put(path, Bun.file(path));
 }
 
-for (const prefix of ["","platform/","iron/","resistance/","brawler/","kinetic/","breach/"]) {
+for (const prefix of ["","platform/","iron/","resistance/","brawler/","kinetic/","breach/","tempest/"]) {
   const page = await Bun.file(prefix + "index.html").text();
   const compiled = await Bun.build({entrypoints:[prefix + "app.js"], target:"browser", format:"iife"});
   if (!compiled.success || compiled.outputs.length !== 1) throw Error(compiled.logs.join("\n"));

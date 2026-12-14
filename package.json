@@ -1,6 +1,6 @@
 {
   "name": "arcade2",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,9 @@
     "serve": "bun run scripts/serve.js",
     "offline": "bun run scripts/offline.js",
     "browser": "bun run scripts/qualify.js",
+    "browser:tempest": "bun run scripts/tempest-browser.js",
+    "audio:tempest": "bun run scripts/tempest-audio.js",
+    "stress:tempest": "bun run scripts/tempest-stress.js",
     "browser:breach": "bun run scripts/breach-browser.js",
     "audio:breach": "bun run scripts/breach-audio.js",
     "experiments:breach": "bun run scripts/breach-experiments.js",
