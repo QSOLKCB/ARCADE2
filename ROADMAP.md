@@ -1,0 +1,37 @@
+# ARCADE2 roadmap
+
+All milestones are proposed targets, not released versions. A2-000 is a foundation candidate; owner approval gates promotion. RTS contracts inform the initial architecture even before dedicated RTS labs.
+
+| Target | Mission | Objective |
+|---|---|---|
+| v0.0.1 | A2-000 — THE ARCHAEOLOGIST | Pin, audit and rank donor mechanisms; no automatic imports |
+| v0.1.0 | A2-001 — THE FLOW INVARIANT | Playable legacy/flow comparison, continuous controls, lifecycle |
+| v0.2.0 | A2-002 — THE PLATFORM | Jumping, coyote time, variable height, committed arcs |
+| v0.3.0 | A2-003 — RUN AND GUN | Held fire, 8-way aim, crouch, cadence |
+| v0.4.0 | A2-004 — THE BRAWLER | Depth lanes, combos, guard, dodge |
+| v0.5.0 | A2-005 — THE KINETIC WORLD | Motion, collision and environmental interaction |
+| v0.6.0 | A2-006 — THE DIRECTOR | Camera, encounters, pacing |
+| v0.7.0 | A2-007 — THE IMPACT | Animation, sound, hit feedback |
+| v0.8.0 | A2-008 — THE ADVERSARY | Enemy behaviour, fairness, bosses |
+| v0.9.0 | A2-009 — THE CREATOR | Live tuning and level design |
+| v1.0.0 | A2-010 — THE ARCADE STANDARD | Action qualification and separate Games2 transfer |
+| v1.1.0 | A2-011 — THE COMMAND INVARIANT | RTS selection, contextual persistent orders |
+| v1.2.0 | A2-012 — THE PATHFINDER | Grid navigation and congestion |
+| v1.3.0 | A2-013 — THE FORMATION | Group movement and attack-move |
+| v1.4.0 | A2-014 — THE ECONOMY | Harvesting, resources, supply |
+| v1.5.0 | A2-015 — THE INDUSTRIAL MACHINE | Base building and production |
+| v1.6.0 | A2-016 — THE FOG OF WAR | Visibility and information boundaries |
+| v1.7.0 | A2-017 — THE STRATEGIST | Offline AI and tactical decision-making |
+| v1.8.0 | A2-018 — THE ISOMETRIC WORLD | Projection, picking and depth sorting |
+| v1.9.0 | A2-019 — THE BATTLEFIELD | Scale and rendering comparisons |
+| v2.0.0 | A2-020 — THE STRATEGY STANDARD | Classic RTS qualification |
+| v2.1.0 | A2-021 — THE ASYMMETRY | Three original asymmetric factions |
+| v2.2.0 | A2-022 — THE TECH TREE | Research and prerequisites |
+| v2.3.0 | A2-023 — THE EQUILIBRIUM | Unit counters and balance |
+| v2.4.0 | A2-024 — THE HIVE MIND | Adaptive AI |
+| v2.5.0 | A2-025 — THE CAMPAIGN FOUNDRY | Map and mission editor |
+| v2.6.0 | A2-026 — THE LOCKSTEP | Optional local LAN experiment; no cross-runtime guarantee |
+| v2.7.0 | A2-027 — THE WAR OBSERVATORY | Seeded tournaments and balance |
+| v3.0.0 | A2-030 — THE GRAND STRATEGIST | Integrated RTS qualification |
+
+A2-028/029 remain unallocated. No automatic upstream transfer or release.
