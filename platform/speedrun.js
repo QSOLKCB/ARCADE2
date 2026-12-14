@@ -14,7 +14,8 @@ export function recordKey(profile, category) {
 
 export function eligible(s, category) {
   if (!CATEGORIES.includes(category)) throw Error("invalid category");
-  return s.ended === "won" && (category === "any" || s.secrets === LEVELS.length);
+  return !s.room && Object.hasOwn(PROFILES,s.profile) && s.ended === "won" &&
+    (category === "any" || s.secrets === LEVELS.length);
 }
 
 export async function verifyRun(recording, category) {

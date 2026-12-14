@@ -14,9 +14,9 @@ All milestones are proposed targets, not released versions. A2-000 is a foundati
 | v0.5.0 | A2-005 — THE KINETIC WORLD | [KINETIC](docs/A2-005.md) merged in [PR #8](https://github.com/QSOLKCB/ARCADE2/pull/8). Six environmental puzzle stages, two challenge rooms, a physics observatory and schema 6 records |
 | v0.6.0 | A2-006 — THE DIRECTOR | [BREACH](docs/A2-006.md) merged in [PR #9](https://github.com/QSOLKCB/ARCADE2/pull/9). Six decks, Survival, three cameras, authored and adaptive encounter scheduling, schema 7 records |
 | v0.7.0 | A2-007 — THE IMPACT | [STEEL TEMPEST](docs/A2-007.md) merged with the controller rearm correction in [PR #10](https://github.com/QSOLKCB/ARCADE2/pull/10). Six stages, one-shot feedback, destruction, bounded effects and schema 8 races |
-| v0.8.0 | A2-008 — THE ADVERSARY | [VOID LANCER](docs/A2-008.md) review candidate. Enemy formations, projectile geometry, escape windows, six guardians and schema 9 records |
-| v0.9.0 | A2-009 — THE CREATOR | On hold pending explicit owner acceptance of A2-008. Live tuning and level design |
-| v1.0.0 | A2-010 — THE ARCADE STANDARD | Action qualification and separate Games2 transfer |
+| v0.8.0 | A2-008 — THE ADVERSARY | [VOID LANCER](docs/A2-008.md) merged in [PR #11](https://github.com/QSOLKCB/ARCADE2/pull/11). Enemy formations, projectile geometry, escape windows, six guardians and schema 9 records |
+| v0.9.0 | A2-009 — THE CREATOR | [ARCADE FOUNDRY](docs/A2-009.md) review candidate. Visual room editing, compilation, tuning and verified custom playtests for SECTOR ZERO and KINETIC |
+| v1.0.0 | A2-010 — THE ARCADE STANDARD | On hold pending explicit owner acceptance of A2-009. Action qualification and separate Games2 transfer |
 | v1.1.0 | A2-011 — THE COMMAND INVARIANT | RTS selection, contextual persistent orders |
 | v1.2.0 | A2-012 — THE PATHFINDER | Grid navigation and congestion |
 | v1.3.0 | A2-013 — THE FORMATION | Group movement and attack-move |

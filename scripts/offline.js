@@ -17,12 +17,12 @@ async function put(path, bytes) {
   paths.push(name + "/" + path);
 }
 
-for (const path of ["LICENSE","NOTICE","vendor/PROVENANCE.json", ...provenance.files.map(f => f.destination),
+for (const path of ["LICENSE","NOTICE","vendor/PROVENANCE.json","labs/foundry.png", ...provenance.files.map(f => f.destination),
   "labs/index.html","labs/base.css","labs/gallery.css","labs/iron.png","labs/flow.png","labs/platform.png","labs/resistance.png","labs/brawler.png","labs/kinetic.png","labs/breach.png","labs/tempest.png","labs/lancer.png"]) {
   await put(path, Bun.file(path));
 }
 
-for (const prefix of ["","platform/","iron/","resistance/","brawler/","kinetic/","breach/","tempest/","lancer/"]) {
+for (const prefix of ["","platform/","iron/","resistance/","brawler/","kinetic/","breach/","tempest/","lancer/","foundry/"]) {
   const page = await Bun.file(prefix + "index.html").text();
   const compiled = await Bun.build({entrypoints:[prefix + "app.js"], target:"browser", format:"iife"});
   if (!compiled.success || compiled.outputs.length !== 1) throw Error(compiled.logs.join("\n"));
@@ -33,7 +33,7 @@ for (const prefix of ["","platform/","iron/","resistance/","brawler/","kinetic/"
   await put(prefix + "app.js", compiled.outputs[0]);
 }
 await put("START.txt", "Open labs/index.html in your browser. Internet access is unnecessary.\n" +
-  "Record storage on file URLs depends on browser settings. Export replays for backup.\n");
+  "Storage on file URLs depends on browser settings. Export projects and replays for backup.\n");
 console.log("Open", join(output, name, "labs/index.html"));
 // Optional Info-ZIP. A fixed member list, timestamp and permissions make its
 // output repeatable without sweeping unrelated or stale files into the archive.

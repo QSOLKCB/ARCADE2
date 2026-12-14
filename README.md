@@ -23,13 +23,21 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-[VOID LANCER](docs/A2-008.md) is the A2-008 v0.8.0 review candidate. Fly the Meridian route in one of three ships. Evade coordinated dives, recover twelve cores and break the six guardians. The Practice observatory shows formations, attack costs and a separate escape experiment.
+[ARCADE FOUNDRY](docs/A2-009.md) is the A2-009 v0.9.0 review candidate. Design a SECTOR ZERO course or wire a KINETIC cargo puzzle. Each playtest freezes a compiled room and records its inputs separately from official runs.
+
+**First build** — Open the [workbench](http://127.0.0.1:8000/foundry/), choose Apex Limit and play it with D and Space. Under Tuning, pin A, change gravity from 8 to 16 and compare the same commands. The landing is 60 pixels higher. The stronger gravity limits the jump to 31 pixels. Undo restores the original project.
+
+![Afterlight Dispatch in the editor](docs/A2-009-gallery.png)
+
+See the [format and adapter matrix](docs/A2-009-schema.md), [research](docs/A2-009-research.md) and [qualification](docs/A2-009-qualification.md). A2-010 remains on hold pending explicit owner acceptance.
+
+[VOID LANCER](docs/A2-008.md) merged in [PR #11](https://github.com/QSOLKCB/ARCADE2/pull/11) at `b09345fe9a75fd0c220e59d86e43a9e3ebe41836`. Fly the Meridian route in one of three ships. Evade coordinated dives, recover twelve cores and break the six guardians. The Practice observatory shows formations, attack costs and a separate escape experiment.
 
 **First sortie** — Move with WASD or the arrows and hold J to fire. The bright cockpit square is your hitbox. Hold Shift for precision. Charge K, then release through a formation. At the first guardian, break the lower relay before attacking the eye.
 
 ![Aperture Six on the Meridian route](labs/lancer.png)
 
-See the [six-stage gallery](docs/A2-008-gallery.png), [adversary experiments](docs/A2-008-research.md) and [reproduction record](docs/A2-008-qualification.md). A2-009 remains on hold pending explicit owner acceptance.
+See the [six-stage gallery](docs/A2-008-gallery.png), [adversary experiments](docs/A2-008-research.md) and [reproduction record](docs/A2-008-qualification.md).
 
 [STEEL TEMPEST](docs/A2-007.md) merged in [PR #10](https://github.com/QSOLKCB/ARCADE2/pull/10) at `03a20320a1d1ae1f15dc6fdc99991fb2088c5ff0`. The controller correction in `5699281` consumes a held menu direction until neutral. Its corrected v0.7.0 portable ZIP has SHA-256 `403797cf14592375ee8536acd5651a8c9eab1d0a07a041bcff0e19d7419dfcfc`. Cross six machine districts, collapse barricades, ride freight skiffs and disable the weather engine. Compare Classic, Enhanced and Spectacle during the same run. The Impact observatory lets you resubmit an event batch and see which consumers suppress duplicates.
 
@@ -72,6 +80,8 @@ Bun is the default development/test runner. No npm install, external runtime dep
 ```sh
 bun test
 bun run verify
+bun run examples:foundry
+bun run check:foundry dist/rooms/relay.json dist/rooms/relay-1-replay.json
 bun run serve
 ```
 
@@ -79,6 +89,7 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 
 | Direct link | Experiment |
 |---|---|
+| [ARCADE FOUNDRY](http://127.0.0.1:8000/foundry/) | Room editor, local project library, immutable A/B tests and custom recordings |
 | [VOID LANCER](http://127.0.0.1:8000/lancer/) | Formations, telegraphs, evasive reachability, six bosses and verified races |
 | [STEEL TEMPEST](http://127.0.0.1:8000/tempest/) | Destruction, event delivery, animation, audio priority, particle limits and verified races |
 | [BREACH](http://127.0.0.1:8000/breach/) | Camera framing, encounter scheduling, resource pressure and director-specific records |
@@ -89,7 +100,7 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 | [SECTOR ZERO](http://127.0.0.1:8000/platform/index.html) | Jump policy, route timing and local records |
 | [The Flow Invariant](http://127.0.0.1:8000/) | [Legacy and Flow controls](docs/A2-001.md) on the same street |
 
-Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.8.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.9.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important projects and runs before moving a copy.
 
 Generate a VOID LANCER recording with `bun scripts/lancer-route.js 100 lancer-master-meridian > flight.json`. Run `bun run experiments:lancer` for the complete reference flight matrix, equipment comparison and escape windows.
 
