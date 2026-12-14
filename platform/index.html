@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101522"><title>ARCADE2 / SECTOR ZERO</title><link rel="stylesheet" href="style.css"></head>
+<body><header><div><a href="../index.html">ARCADE2 / FLOW LAB</a><p>QSOL-IMC · A2-002 · THE PLATFORM</p><h1>SECTOR ZERO</h1><p>Recover the keycards. Find the exit. Escape the facility.</p></div><div id="status" role="status">Ready</div></header>
+<main><section><canvas id="world" width="480" height="270" tabindex="0" aria-label="Sector Zero side-scrolling platform game"></canvas>
+<div class="bar"><button id="start">Start / resume</button><button id="pause">Pause</button><button id="restart">New campaign</button><button id="sound" aria-pressed="false">Sound off</button></div>
+<div class="touch" aria-label="Touch controls"><button data-action="left">◀</button><button data-action="right">▶</button><button data-action="up">▲</button><button data-action="down">▼</button><button data-action="jump">Jump</button><button data-action="fire">Fire</button></div>
+<p>A/D or arrows move · W/S or up/down climb · Space jump · J/Z fire · Esc pause. Gamepad: stick/D-pad, A jump, X/RT fire, Start pause. Collect every gold keycard in each level to open the exit.</p></section>
+<aside><h2>Jump experiment</h2><div class="bar"><button id="classic" aria-pressed="false">Classic</button><button id="flow" aria-pressed="true">Flow</button></div><p>Classic commits to the full jump. Flow adds variable height, six-tick coyote time and six-tick buffering. Switching restarts the campaign.</p>
+<h2>Observatory</h2><pre id="metrics"></pre>
+<h2>Replay</h2><div class="bar"><button id="export">Export</button><label class="button">Import / verify<input id="import" type="file" accept=".json,application/json"></label></div><p id="receipt" role="status"></p>
+<h2>Keyboard mapping</h2><select id="action"><option>left</option><option>right</option><option>up</option><option>down</option><option>jump</option><option>fire</option></select><button id="bind">Bind key</button><button id="defaults">Reset keys</button><p id="bindings"></p></aside></main>
+<footer>Original pixel-style art · local-only · 60 Hz · Canvas 2D · no runtime downloads</footer>
+<script src="../vendor/games/qsol-input.js"></script><script type="module" src="app.js"></script></body></html>
