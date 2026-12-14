@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100f22">
+  <title>STREET RECKONING · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="../iron/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <small>A2-004 &nbsp; / &nbsp; The Brawler</small>
+    <a class="back" href="../labs/index.html">← All laboratories</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>STREET <em>RECKONING</em></h1>
+      <p>They cut the power. Our pirate station has the evidence.<br>Recover the tapes. Put the truth on air.</p>
+    </div>
+    <div class="layout">
+      <section id="console" aria-label="Game">
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="Street Reckoning. Press Escape to start, pause or resume." aria-describedby="quick"></canvas>
+          <div id="banner" hidden></div>
+        </div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart">↻ Restart</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+          <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <button data-action="stick" id="stick" aria-label="Move in eight directions">
+            <span aria-hidden="true">▲<br>◀ &nbsp; ▶<br>▼</span>
+          </button>
+          <div>
+            <button data-action="guard">Guard</button>
+            <button data-action="dodge">Dodge</button>
+            <button data-action="grab">Grab</button>
+            <button data-action="special">Special</button>
+            <button data-action="light">Light</button>
+            <button data-action="heavy">Heavy</button>
+            <button data-action="kick">Kick</button>
+            <button data-action="jump">Jump</button>
+          </div>
+        </div>
+        <div id="radio"><small id="channel">On air</small><span id="brief"></span></div>
+      </section>
+      <aside aria-label="Fighter, run and records">
+        <div class="setup">
+          <small>Choose your fighter</small>
+          <select id="profile" hidden aria-label="Fighter"></select>
+          <div id="crew" role="group" aria-label="Fighters"></div>
+          <p id="style"></p>
+          <div class="mode">
+            <label for="runmode">Run mode</label>
+            <select id="runmode">
+              <option value="campaign">Campaign</option>
+              <option value="practice">Practice</option>
+              <option value="survival">Survival</option>
+              <option value="any">Any%</option>
+              <option value="100">100% Objectives</option>
+            </select>
+          </div>
+          <p id="hint"></p>
+        </div>
+        <div class="records">
+          <small>In-game time</small>
+          <output id="clock" role="timer" aria-live="off">00:00.000</output>
+          <div id="competitive" hidden>
+            <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+            <label class="check"><input id="ghost" type="checkbox"> Show verified ghost</label>
+            <p id="note" role="status"></p>
+          </div>
+          <details id="lab">
+            <summary>Combat observatory</summary>
+            <pre id="metrics"></pre>
+          </details>
+          <div class="splits"><small>Stage splits</small><ol id="stages"></ol></div>
+          <div id="survival" hidden><small>Survival</small><p id="wave"></p></div>
+        </div>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Keyboard controls"></section>
+    <div class="tools">
+      <details id="settings">
+        <summary>Controls &amp; accessibility</summary>
+        <label class="check"><input id="showtouch" type="checkbox"> Touch controls</label>
+        <label class="check"><input id="shake" type="checkbox" checked> Camera shake</label>
+        <label class="check"><input id="flashes" type="checkbox" checked> Impact flashes</label>
+        <div class="audio">
+          <label>Music <input id="music" type="range" min="0" max="100" value="50"></label>
+          <label>Effects <input id="sfx" type="range" min="0" max="100" value="75"></label>
+        </div>
+        <p>Pick an action, then press a key. Occupied keys swap. Esc cancels. Shift and Ctrl default to the left keys. Rebind Dodge if your browser reserves Ctrl shortcuts.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+        <p><b>Standard pad</b> · At the start, move left or right to pick a fighter, up or down to pick a mode, then A to play. Release controls to arm.</p>
+        <p>Left stick or D-pad moves. X light, Y heavy, B kick, A jump, LB guard, LT dodge, RB grab, RT special. Start pauses and resumes.</p>
+        <p><b>Pointer</b> · Hold on the scene for light attacks or use the touch controls. Drag the round pad to move.</p>
+      </details>
+      <details id="moves">
+        <summary>Move list</summary>
+        <dl>
+          <div><dt>Street combo</dt><dd>Light → Light → Heavy or Kick. Hold a basic strike to repeat it.</dd></div>
+          <div><dt>Air chain</dt><dd>Up + Heavy → Light. Or jump and attack from above.</dd></div>
+          <div><dt>Running strike</dt><dd>Run left or right, then Light. Follow through with another strike.</dd></div>
+          <div><dt>Close quarters</dt><dd>Grab an enemy. Light to knee, Heavy or Grab to throw.</dd></div>
+          <div><dt>Counter &amp; rear</dt><dd>Block a hit, then Light. Hold Guard + Kick to strike behind you.</dd></div>
+          <div><dt>Crowd control</dt><dd>Grab an item. Light to swing, Grab to toss. Use Special at full power.</dd></div>
+        </dl>
+      </details>
+      <details id="replays">
+        <summary>Replay &amp; verification</summary>
+        <p>Save an input recording or load a Street Reckoning replay for verified playback. Imports never update your best. Speedrun records are local to this browser, fighter and category.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+    </div>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

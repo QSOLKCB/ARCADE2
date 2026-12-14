@@ -1,0 +1,144 @@
+:root {
+  --ink:#fff3de; --quiet:#c5bed4; --plate:#1a192e; --rim:#3d3957;
+  --ember:#ff7146; --ice:#62ffde; --gold:#ffd46e;
+  background:#100f20;
+}
+body {
+  background:radial-gradient(ellipse at 20% 0%, #55203960, transparent 55%),
+             linear-gradient(120deg,#100f22,#141229 70%,#100f22);
+}
+.mast {justify-content:start;gap:24px;padding:13px 0}
+.mast .back {margin-left:auto}
+.intro {justify-content:space-between;gap:24px;margin:18px 0 24px}
+h1 {margin:0;font-size:clamp(36px,4.4vw,62px);white-space:nowrap;letter-spacing:-.052em;
+  text-shadow:0 4px #833345,0 7px #0c0a17;transform:skew(-11deg)}
+h1 em {margin-left:.09em;background:linear-gradient(#ffde78,#ff9d44 60%,#ff7045 63%);background-clip:text;
+  color:transparent;text-shadow:none;filter:drop-shadow(0 4px #903448) drop-shadow(0 3px #0c0a17)}
+.intro p {color:var(--quiet);border:0;margin:0;font-size:14px;padding:0;align-self:center}
+.layout {grid-template-columns:minmax(0,1fr) 316px}
+#console {border:1px solid #504662;box-shadow:0 8px 0 #09081899}
+#screen {background:#0a0914;border-bottom:1px solid var(--rim)}
+#banner {color:var(--gold);background:#100f22ed;top:46%}
+canvas {cursor:default}
+#world {cursor:pointer}
+.bar {padding:11px;gap:8px}
+button,select,.file {background:#29263f;border-color:#504965}
+button:hover,.file:hover,select:hover {background:#433c5e}
+button.primary {background:var(--gold);border-color:var(--gold);color:#170e20}
+button.primary:hover {background:#ffe49c}
+#status {text-transform:uppercase;font-size:12px;letter-spacing:.08em;margin-left:auto}
+#radio {display:flex;gap:16px;align-items:center;padding:10px 14px;min-height:44px;
+  border-top:1px solid var(--rim);color:var(--quiet);font-size:14px}
+#channel {display:flex;align-items:center;gap:7px;flex:none;color:var(--ember);letter-spacing:.07em}
+#channel::before {content:"";height:9px;width:9px;background:currentColor;border-radius:50%}
+#console:fullscreen #radio {width:min(100%,960px);justify-content:center}
+#console:fullscreen #screen {width:min(100vw,calc((100dvh - 140px)*16/9))}
+
+aside {padding:14px 17px;border-top-color:var(--ember)}
+#crew {display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0}
+#crew button {padding:4px 2px 6px;line-height:1;text-transform:uppercase;border:2px solid var(--rim)}
+#crew button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);background:#100f22}
+#crew canvas {width:64px;max-width:100%;margin:0 auto 5px;cursor:pointer;pointer-events:none}
+#style,#hint {min-height:40px;font-size:13px;line-height:1.4;margin:9px 0}
+#style b {color:var(--accent)}
+#runmode {font-size:14px;max-width:64%;padding:6px}
+.records {border-top:1px solid var(--rim);padding-top:10px}
+#clock {font-size:43px;line-height:1.1;color:var(--gold)}
+#competitive,#survival {margin-top:12px}
+#competitive .check {margin:8px 0}
+#note {font-size:12px}
+.records .splits {border:0;padding:0;margin:6px 0 0}
+.records ol {margin:4px 0 0}
+.records li {gap:6px 8px;border-top:1px solid var(--rim);min-height:30px;font-size:13px}
+.records li b {font-size:13px}
+.records li strong {font-size:11px;margin:-5px 0 4px}
+.records li[aria-current] span {color:inherit}
+#quick {gap:9px 20px}
+kbd {background:#29263f;border-color:#504965}
+summary {color:var(--ink)}
+summary::marker {color:var(--ember)}
+#settings .check {display:flex;margin:8px 0}
+.audio {display:flex;flex-wrap:wrap;gap:10px 18px}
+.audio label {font-size:14px;display:flex;align-items:center;gap:8px}
+.audio input {max-width:96px;accent-color:var(--ice)}
+#lab {padding:0;border:0;border-top:1px solid var(--rim);margin-top:12px}
+#lab summary {font-size:14px;padding:7px 0}
+#lab[open] ~ div {display:none}
+#metrics {font-size:12px;line-height:1.4;color:var(--ice);overflow-wrap:anywhere;margin:0}
+dl {display:grid;gap:14px;margin:0}
+dt {font-weight:700;font-size:15px}
+dd {margin:2px 0 0;font-size:14px;color:var(--quiet)}
+
+#touch {width:100%;justify-content:space-evenly;gap:10px;padding:3px 8px 12px}
+#touch #stick {width:102px;height:102px;flex-basis:102px;max-width:102px;line-height:1.85;border-color:var(--ice)}
+#touch div {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:328px;flex:1}
+#touch div button {height:48px;width:100%;max-width:none;font-size:13px}
+#touch div button:nth-child(n+5) {background:#483450;border-color:#90618d}
+#touch button[data-action=special] {border-color:var(--gold);color:var(--gold)}
+#touch div button.active {background:var(--gold);color:#191320}
+#console:fullscreen:has(.visible) #screen {width:min(100vw,calc((100dvh - 260px)*16/9))}
+
+@media(max-width:1130px) {
+  .layout {grid-template-columns:minmax(0,1fr) 282px}
+  .intro p {font-size:13px}
+  .bar {padding:8px;gap:6px}
+  aside {padding:10px 14px}
+  #runmode {font-size:13px}
+}
+@media(max-width:990px) {
+  .intro p {display:none}
+  .intro {justify-content:center}
+  .layout,.tools {grid-template-columns:1fr}
+  aside {display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+  .records {grid-column:2;grid-row:1;border:0;padding:0}
+  .records .splits {margin-top:10px}
+  #clock {font-size:36px}
+  #style,#hint {min-height:0}
+}
+@media(min-width:991px) and (max-height:780px) {
+  .mast {padding:9px 0}
+  .intro {margin:10px 0 16px}
+  h1 {font-size:44px}
+  .bar {padding:7px}
+  aside {padding-block:10px}
+  #style {min-height:0}
+  #crew canvas {width:52px}
+  .records li {min-height:26px}
+}
+@media(max-width:620px) {
+  .mast small {display:none}
+  .intro {margin:14px 0 20px}
+  h1 {font-size:9vw;text-align:center}
+  aside {display:block}
+  .records {border-top:1px solid var(--rim);padding-top:8px}
+  #radio {font-size:13px;gap:10px;padding:8px}
+  #channel {font-size:11px}
+  #quick {gap:9px 13px;font-size:13px}
+  #status {font-size:11px}
+  .bar {padding:6px;gap:4px}
+  #touch div {gap:4px}
+  #touch div button {font-size:11px}
+  #touch #stick {width:88px;flex-basis:88px;max-width:88px;height:88px}
+}
+@media(max-width:420px) {
+  #touch {gap:6px;padding-inline:4px}
+  .bar button {font-size:11px;padding:5px}
+  #status {font-size:10px;letter-spacing:0}
+  #touch div button {font-size:10px}
+  #touch #stick {width:76px;flex-basis:76px;max-width:76px;height:76px;font-size:12px}
+}
+/* In a short landscape viewport keep both thumbs beside the playfield. */
+@media(orientation:landscape) and (max-height:540px) and (min-width:550px) {
+  #console:has(.visible) {
+    display:grid;grid-template-columns:min(14vw,120px) minmax(0,1fr) min(18vw,154px);
+    justify-items:center;align-items:center;align-content:center;
+  }
+  #console:has(.visible) #screen, #console:fullscreen:has(.visible) #screen {
+    grid-column:2;grid-row:1;width:min(100%,calc((100dvh - 105px)*16/9))}
+  #touch.visible {display:contents}
+  #touch #stick {grid-column:1;grid-row:1;width:min(12vw,102px);height:min(12vw,102px);font-size:12px;line-height:1.5}
+  #touch div {grid-column:3;grid-row:1;grid-template-columns:repeat(2,1fr);width:96%;gap:4px}
+  #touch div button {height:clamp(40px,12dvh,52px);font-size:11px}
+  #console:has(.visible) .bar {grid-column:1/-1;grid-row:2;padding:4px}
+  #console:has(.visible) #radio {grid-column:1/-1;grid-row:3;padding:4px;width:100%;font-size:12px;gap:6px}
+}

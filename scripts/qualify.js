@@ -1,4 +1,4 @@
-// Optional browser gate. Run with bun run browser [path/to/extracted/ARCADE2-0.3.1].
+// Optional browser gate. Run with bun run browser [path/to/extracted/ARCADE2-0.4.0].
 import assert from "node:assert/strict";
 import {browserControls, checkBrowser, manualFrames} from "./browser.js";
 import {route} from "./iron-route.js";
@@ -26,8 +26,8 @@ await checkBrowser(async (page, base, context) => {
 
   // First exercise the real animation loop, actual rendered links and historical URLs.
   await page.goto(base + "labs/index.html");
-  assert.equal(await page.locator("section a").count(), 4);
-  for (const url of ["index.html","platform/index.html","iron/index.html","resistance/index.html"]) {
+  assert.equal(await page.locator("section a").count(), 5);
+  for (const url of ["index.html","platform/index.html","iron/index.html","resistance/index.html","brawler/index.html"]) {
     const link = page.locator('a[href="../' + url + '"]');
     await link.click();
     assert.equal(page.url(), base+url);
@@ -251,3 +251,4 @@ await checkBrowser(async (page, base, context) => {
 }, process.argv[2]);
 
 await import("./resistance-browser.js");
+await import("./brawler-browser.js");
