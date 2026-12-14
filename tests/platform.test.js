@@ -82,3 +82,28 @@ test("replay is partition-independent, profile/rules validated and digest stable
  }
  for(const patch of [{schema:1},{rules:"wrong"},{profile:undefined},{profile:"bad"},{inputs:[{...idle,x:128}]}])expect(()=>replay({...r,...patch})).toThrow();
 });
+
+test("input-only Flow campaign collects all six keys and reaches the final exit",()=>{
+ const s=create(),inputs=[];
+ const send=(x=0,held=0)=>{
+  if(s.ended)return;
+  const i={x,held,pressed:0};inputs.push(i);step(s,i);
+ };
+ function move(x){
+  for(let i=0;i<1600&&!s.ended&&Math.abs(s.p.x/U-x)>1;i++)send(Math.sign(x-s.p.x/U)*127,B.fire);
+ }
+ const route=[[[382,186,430]],[[474,138,550],[1144,186,1208]],[[468,138,540],[1062,138,1140],[1662,186,1740]]];
+ for(let n=0;n<route.length;n++){
+  expect(s.level).toBe(n);
+  for(const [x,y,key] of route[n]){
+   move(x);
+   for(let i=0;i<400&&!s.ended&&s.p.y/U>y-10;i++)send(0,B.up|B.fire);
+   move(key);
+  }
+  expect(s.keys.every(k=>!k.active)).toBe(true);
+  const target=LEVELS[n].exit[0]+5;
+  for(let i=0;i<2400&&!s.ended&&s.level===n;i++)send(Math.sign(target-s.p.x/U)*127,B.fire);
+ }
+ expect(s.ended).toBe("won");expect(s.tick).toBe(3289);expect(s.score).toBe(7400);
+ expect(snapshot(replay({schema:2,rules:RULES,profile:"flow",inputs}))).toEqual(snapshot(s));
+});
