@@ -23,9 +23,15 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-[STREET RECKONING](docs/A2-004.md) is the A2-004 v0.4.0 review candidate. Fight through six districts as Juno, Raven or Titan. Recover the twelve missing tapes to expose the blackout. Try Survival, or race a verified personal best in Any% or 100% Objectives.
+[KINETIC](docs/A2-005.md) is the A2-005 v0.5.0 review candidate. Restore power across six puzzle stages, recover the blueprints, and try two bonus rooms. In Practice, rewind a jump and inspect the support and impulse readings. Race Any% or 100% Objectives with a verified local ghost.
 
-See the [qualification record](docs/A2-004-qualification.md) for replay hashes, clean-archive reproduction and outstanding hardware checks.
+**First puzzle** — Start Campaign. Walk right with D until the crate depresses the brass plate. Hold Space to jump over it, then climb the terraces. Press E at the lever and watch the wire to the door.
+
+![KINETIC in the Mechanical Garden](labs/kinetic.png)
+
+See the [qualification record](docs/A2-005-qualification.md) for replay hashes, clean-archive reproduction and outstanding hardware checks. The [research notes](docs/A2-005-research.md) cover moving contacts, custody and rounding residuals.
+
+[STREET RECKONING](docs/A2-004.md) merged in [PR #7](https://github.com/QSOLKCB/ARCADE2/pull/7) at `8ece79e0b3fc4eb3762271f41ad5520a9176eefd`. All three fighters, Survival and the six schema 5 record slots remain available. See the [A2-004 qualification](docs/A2-004-qualification.md).
 
 **First fight** — Pick Juno in Practice and press Escape to start. Use WASD to line up your feet with the nearest opponent. Hold J for two punches and tap K to finish. Step up or down to evade the next attack. Press E next to a loose item to take it, then E again to throw it.
 
@@ -49,10 +55,13 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 
 | Direct link | Experiment |
 |---|---|
+| [KINETIC](http://127.0.0.1:8000/kinetic/) | Environmental physics, mechanical puzzles, cell transfers, practice rewind and verified races |
 | [STREET RECKONING](http://127.0.0.1:8000/brawler/index.html) | Belt movement, buffered melee, crowd control and fighter-specific records |
 | [IRON FRONT · The Resistance](http://127.0.0.1:8000/resistance/index.html) | Rotary and Direct aim, rescues, armoury and three speedrun categories |
 | [IRON FRONT Classic](http://127.0.0.1:8000/iron/index.html) | Independent movement, eight-way aim and held-fire cadence |
 | [SECTOR ZERO](http://127.0.0.1:8000/platform/index.html) | Jump policy, route timing and local records |
 | [The Flow Invariant](http://127.0.0.1:8000/) | [Legacy and Flow controls](docs/A2-001.md) on the same street |
 
-Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.4.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.5.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+
+Run `bun run experiments:kinetic` for isolated motion and circuit observations. Run `bun scripts/kinetic-route.js 100 > objectives.json` to generate a full input-only replay for KINETIC's import control.

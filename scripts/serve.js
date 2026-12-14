@@ -1,5 +1,8 @@
 const root = new URL("../", import.meta.url);
 const paths = new Set([
+  "labs/kinetic.png", "kinetic/index.html", "kinetic/style.css", "kinetic/app.js", "kinetic/levels.js",
+  "kinetic/sim.js", "kinetic/physics.js", "kinetic/machines.js", "kinetic/render.js", "kinetic/sound.js",
+  "kinetic/sprites.js", "kinetic/scenery.js", "kinetic/input.js", "kinetic/records.js",
   "labs/brawler.png", "brawler/index.html", "brawler/style.css", "brawler/app.js", "brawler/levels.js",
   "brawler/actions.js", "brawler/sim.js", "brawler/world.js", "brawler/combat.js", "brawler/moves.js",
   "brawler/input.js", "brawler/render.js", "brawler/sprites.js", "brawler/scenery.js", "brawler/records.js", "brawler/sound.js",

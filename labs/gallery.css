@@ -43,3 +43,4 @@ section a:not(.feature) img {height:122%;top:-18%;object-position:10% 80%;filter
   section a:not(.feature) img {object-position:27% 80%}
   section a:not(.feature):before {background:linear-gradient(90deg,#141e29 44%,#141e29cb 64%,#141e291c)}
 }
+section a:last-child:nth-child(even) {grid-column:1/-1}

@@ -1,0 +1,147 @@
+:root {
+  --ink:#fcf4d9; --quiet:#b2c8c9; --plate:#10272d; --rim:#325158;
+  --ember:#ff9852; --ice:#7cf5cf; --gold:#ffd17b;
+  background:#09161b;
+}
+body {
+  background:
+    radial-gradient(ellipse at 9% 0%, #17606357, transparent 52%),
+    linear-gradient(#9fdcd307 1px,transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg,#9fdcd307 1px,transparent 1px) 0 0/28px 28px;
+}
+.mast {justify-content:flex-start;gap:22px;padding:12px 0}
+.back {margin-left:auto}
+.intro {margin:16px 0 22px;gap:25px;padding:0 0 8px 10px}
+.intro::after {content:"";height:18px;flex:1;margin-left:15px;
+  background:repeating-linear-gradient(-58deg,var(--rim) 0 10px,transparent 11px 16px);
+  mask-image:linear-gradient(90deg,transparent,#000)}
+.intro p {align-self:center;border:0;padding:0;margin:0;color:var(--quiet);font-size:14px}
+h1 {margin:0;font-size:clamp(40px,4.6vw,63px);letter-spacing:-.055em;transform:skew(-10deg);
+  text-shadow:0 4px #55838a,0 7px #071117}
+h1::before {content:"";display:inline-block;width:.76em;height:.70em;
+  background:linear-gradient(90deg,var(--ember) 0 28%,transparent 28% 38%,var(--gold) 38% 66%,transparent 66% 76%,var(--ice) 76%);
+  transform:skew(-17deg);margin-right:.19em;filter:drop-shadow(0 5px #071117)}
+em {color:var(--gold);text-shadow:0 4px #bf5728,0 7px #071117}
+#console,aside {border-color:#446265;box-shadow:0 6px #051013}
+.ribbon,.bar,#guide {display:flex;align-items:center;gap:12px;padding:10px 14px}
+.ribbon {font:700 14px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase}
+#stage {color:var(--ice)}
+#plans {margin-left:auto;color:var(--gold);font-size:12px;white-space:nowrap}
+#screen {border-block:1px solid var(--rim)}
+canvas {cursor:default}
+#banner {top:48%;color:var(--gold);background:#061419ef}
+#guide {margin:0;min-height:48px;border-bottom:1px solid var(--rim);color:var(--ink);background:#0b1d23}
+#guide::before {content:"»";color:var(--gold);font:700 21px/1 var(--mono)}
+#prompt {margin-left:auto;color:var(--ice);flex-shrink:0;max-width:45%;font:700 13px/1.4 var(--mono)}
+#prompt:empty {display:none}
+#console:fullscreen .ribbon,#console:fullscreen #guide {width:min(100vw,calc((100dvh - 160px)*16/9))}
+#console:fullscreen #screen {width:min(100vw,calc((100dvh - 160px)*16/9))}
+#console:fullscreen:has(.visible) #screen {width:min(100vw,calc((100dvh - 300px)*16/9))}
+button,select,.file,kbd {background:#1b353c;border-color:#456368}
+button:hover,select:hover,.file:hover {background:#2f4c52}
+button.primary {background:var(--gold);border-color:var(--gold);color:#1a180b}
+button.primary:hover {background:#ffe7a6}
+#status {text-transform:uppercase;letter-spacing:.04em;font-size:12px}
+aside {border-top-color:var(--gold);padding:16px 18px}
+#runmode {max-width:75%;font-size:14px}
+#clock {color:var(--gold);font-size:clamp(37px,3.3vw,46px)}
+#hint {margin:10px 0 14px;line-height:1.45}
+#note {font-size:12px}
+#competitive .check {margin:8px 0}
+.records {margin-top:14px}
+#lab {padding:0;border:0;border-block:1px solid var(--rim)}
+#lab summary {padding:10px 0;font-size:15px}
+#lab[open] ~ div {display:none}
+#metrics {max-height:410px;overflow:auto;overflow-wrap:anywhere;font-size:12px;line-height:1.45;margin:0 0 10px}
+.splits {border:0;margin:0;padding:12px 0 0}
+.records li {font-size:13px;min-height:35px;gap:6px}
+.records li + li {border-top:1px solid var(--rim)}
+.records li[aria-current] span {color:inherit}
+.records li b {font-size:13px}
+.records li strong {font-size:11px;margin:-5px 0 3px}
+.records .practice,#workshop {padding-top:12px}
+#history {font:13px/1.6 var(--mono);color:var(--ice)}
+#quick {gap:10px 19px}
+/* Mirror the unavailable touch commands in the keyboard legend. */
+body[data-race] #quick span:nth-child(6),
+body:not([data-mode=practice]) #quick span:is(:nth-child(7),:nth-child(8)) {display:none}
+.tools summary {color:var(--ink)}
+summary::marker {color:var(--gold)}
+#settings .check {margin:4px 0 14px}
+.audio {display:flex;flex-wrap:wrap;gap:8px 16px}
+.audio label {display:flex;align-items:center;gap:8px;font-size:14px}
+.audio input {max-width:96px;accent-color:var(--ice)}
+dl {font-size:14px;margin:0}
+dt {font-weight:700;color:var(--gold)}
+dd {margin:3px 0 12px;color:var(--quiet)}
+#touch {width:100%;justify-content:space-between;gap:10px;padding:0 12px 12px;align-items:start}
+#touch div {display:grid;grid-template-columns:repeat(2,1fr);gap:6px;max-width:200px;flex:1}
+#touch div button {max-width:none;font-size:14px}
+#touch .move button:nth-child(-n+2),#touch [data-action=jump] {color:var(--gold);border-color:var(--gold)}
+#touch .move button:nth-child(-n+2) {font-size:20px}
+#touch [data-action=next],body:not([data-mode=practice]) #touch [data-action=reset] {grid-column:1/-1;height:42px}
+#touch button.active {background:var(--gold);color:#161008}
+body:not([data-mode=practice]) .practice,body[data-race] .assist {display:none}
+@media(max-width:1080px) {
+  .bar {gap:7px;padding:8px}
+  aside {padding:12px}
+  #clock {font-size:36px}
+  .records li {font-size:12px;min-height:31px}
+  .records li b {font-size:12px;letter-spacing:-.04em}
+}
+@media(min-width:921px) and (max-height:800px) {
+  .mast {padding:8px 0}
+  .intro {margin:9px 0 10px}
+  h1 {font-size:42px}
+  .ribbon {padding-block:6px}
+  .bar {padding:7px}
+  #guide {min-height:40px;padding-block:6px}
+  .records li {min-height:29px}
+}
+@media(max-width:920px) {
+  .intro {margin:12px 0}
+  aside {align-items:start}
+  .records {grid-column:2;margin:0}
+  #lab {border-top:0}
+  #lab summary {padding-top:0}
+  #quick {font-size:13px}
+}
+@media(max-width:620px) {
+  .mast small,.intro p {display:none}
+  .intro {display:flex;gap:0;justify-content:center}
+  .intro::after {display:none}
+  h1 {font-size:38px}
+  .ribbon,#guide {padding:8px;gap:7px}
+  .ribbon,.ribbon .check,#plans {font-size:12px;letter-spacing:0}
+  #guide {flex-wrap:wrap;align-content:center;min-height:74px;gap:2px;font-size:13px}
+  #guide::before {display:none}
+  #prompt {font-size:12px;max-width:none;width:100%}
+  #touch {gap:6px;padding:0 6px 8px}
+  #touch div {gap:5px}
+  #touch div button {font-size:12px}
+  .bar {padding:6px;gap:5px}
+  .bar button {font-size:11px;padding:6px}
+  #status {font-size:11px;letter-spacing:0;margin-left:auto}
+  #lab summary {padding-block:8px}
+  #quick {gap:8px 12px}
+}
+@media(max-width:420px) {
+  #touch div button {font-size:11px}
+  .bar button {font-size:10px;padding:4px}
+  #status {font-size:10px}
+  .ribbon,.ribbon .check,#plans {font-size:11px}
+}
+@media(orientation:landscape) and (max-height:540px) and (min-width:550px) {
+  #console:has(.visible) {display:grid;grid-template-columns:min(17vw,145px) minmax(0,1fr) min(17vw,145px);
+    align-items:center;justify-items:center;align-content:center}
+  #console:has(.visible) .ribbon {grid-column:1/-1;grid-row:1;width:100%;padding:4px;font-size:12px}
+  #console:has(.visible) #screen,#console:fullscreen:has(.visible) #screen {
+    grid-column:2;grid-row:2;width:min(100%,calc((100dvh - 130px)*16/9))}
+  #console:has(.visible) #guide {grid-column:1/-1;grid-row:3;width:100%;font-size:12px;min-height:32px;padding:4px}
+  #console:has(.visible) .bar {grid-column:1/-1;grid-row:4;padding:4px}
+  #touch.visible {display:contents}
+  #touch div {width:96%;gap:4px}
+  #touch .move {grid-column:1;grid-row:2}
+  #touch .actions {grid-column:3;grid-row:2}
+  #touch div button {font-size:11px}
+}
