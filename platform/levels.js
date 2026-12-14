@@ -1,7 +1,7 @@
 // Original, authored geometry. Coordinates are integer pixels, Y down.
 const make=(name,width,ledges,ladders,keys,crates,robots,turrets,lift,secret)=>({
   name,width,height:384,spawn:[24,330],exit:[width-48,320,24,32],
-  solids:[[0,352,width,32],...ledges],ladders,keys,crates,robots,turrets,lift,secret
+  solids:[[0,352,width,32],...ledges],ladders:ladders.map(([x,y,w,h])=>[x,y-16,w,h+16]),keys,crates,robots,turrets,lift,secret
 });
 export const LEVELS=[
   make("01 / THE SERVICE TUNNELS",1536,
