@@ -3,7 +3,7 @@ import {WeaponTimer} from "../vendor/vanillajs/weapons.js";
 import {B} from "../core/input.js";
 import {LEVELS} from "./levels.js";
 
-export const DT=1/60, U=256, LIMIT=54000, RULES="a2-002-v1";
+export const DT=1/60, U=256, LIMIT=54000, RULES="a2-002-v2";
 export const PROFILES=Object.freeze({
   classic:Object.freeze({speed:512,acceleration:128,drag:128,jumpSpeed:512,gravity:8,fallSpeed:512,coyote:0,buffer:0,variable:false}),
   flow:Object.freeze({speed:512,acceleration:128,drag:128,jumpSpeed:512,gravity:8,fallSpeed:512,coyote:6,buffer:6,variable:true})
@@ -76,8 +76,9 @@ export function step(s,i){
  if(p.grounded)p.coyote=c.coyote+1;
  if(edge(B.jump)){p.buffer=c.buffer+1;p.bufferAt=s.tick;}
  const ladder=l.ladders.map(box).find(b=>overlap(playerBox(p),b));
- const climb=ladder&&!edge(B.jump)&&(held(B.up)||held(B.down));
  const jump=p.buffer>0&&(p.grounded||p.coyote>0);
+ // An accepted jump owns this tick, including a buffered press from an earlier tick.
+ const climb=ladder&&!jump&&!edge(B.jump)&&(held(B.up)||held(B.down));
  if(jump){
   s.jumps++;s.lastJumpDelay=s.tick-p.bufferAt;if(!p.grounded)s.coyoteJumps++;if(s.lastJumpDelay)s.bufferedJumps++;
   p.buffer=0;p.coyote=0;

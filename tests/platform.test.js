@@ -107,3 +107,33 @@ test("input-only Flow campaign collects all six keys and reaches the final exit"
  expect(s.ended).toBe("won");expect(s.tick).toBe(3289);expect(s.score).toBe(7400);
  expect(snapshot(replay({schema:2,rules:RULES,profile:"flow",inputs}))).toEqual(snapshot(s));
 });
+
+test("accepted buffered jump takes priority over held ladder direction",()=>{
+ const s=create("flow");
+ Object.assign(s.p,{x:240*U,y:328*U,vy:512,coyote:0,grounded:false});
+ step(s,{x:0,held:B.jump|B.down,pressed:B.jump});
+ expect(s.p.y).toBe(330*U);
+ expect(s.p.grounded).toBe(true);
+ expect(s.jumps).toBe(0);
+ expect(s.p.buffer).toBeGreaterThan(0);
+ step(s,{x:0,held:B.jump|B.down,pressed:0});
+ expect(s.p.y).toBe(330*U-504);
+ expect(s.p.vy).toBe(-504);
+ expect(s.p.grounded).toBe(false);
+ expect(s.jumps).toBe(1);
+ expect(s.bufferedJumps).toBe(1);
+ expect(s.lastJumpDelay).toBe(1);
+ expect(s.p.buffer).toBe(0);
+});
+test("buffered launch also takes priority over held ladder up",()=>{
+ const s=create("flow");
+ Object.assign(s.p,{x:240*U,y:328*U,vy:512,coyote:0,grounded:false});
+ step(s,{x:0,held:B.jump|B.up,pressed:B.jump});
+ step(s,{x:0,held:B.jump|B.up,pressed:0});
+ expect(s.p.y).toBe(330*U-504);
+ expect(s.p.vy).toBe(-504);
+ expect(s.bufferedJumps).toBe(1);
+});
+test("old platform candidate rules are explicitly refused",()=>{
+ expect(()=>replay({schema:2,rules:"a2-002-v1",profile:"flow",inputs:[]})).toThrow();
+});
