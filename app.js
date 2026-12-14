@@ -7,8 +7,8 @@ const {GamepadReader,BUTTON:P}=globalThis.QsolInput, pad=new GamepadReader();
 let profile="flow", tuning={...PRESETS.flow}, state=create(profile,tuning), records=[], running=false, playing=null, last=0, frameMs=0, dropped=0, bind=null, generation=0, audio=null, sound=false, pointers=new Map();
 const status=s=>$("status").textContent=s;
 function clear(){input.clear();pad.reset();pointers.clear();}
-function pause(message="Paused"){running=false;clock.setPaused(true);clear();status(message);}
-function reset(){generation++;pause("Ready");clock.reset();state=create(profile,tuning);records=[];playing=null;dropped=0;$("receipt").textContent="";showProfile();}
+function pause(message="Paused"){generation++;running=false;clock.setPaused(true);clear();status(message);}
+function reset(){pause("Ready");clock.reset();state=create(profile,tuning);records=[];playing=null;dropped=0;$("receipt").textContent="";showProfile();}
 function start(){if(bind)return;if(state.ended||(playing&&records.length>=playing.inputs.length)){reset();}generation++;clear();running=true;clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
 function showProfile(){
  $("legacy").setAttribute("aria-pressed",String(profile==="legacy"));$("flow").setAttribute("aria-pressed",String(profile==="flow"));
@@ -70,10 +70,17 @@ $("export").onclick=async()=>{
  if(g!==generation)return;const url=URL.createObjectURL(new Blob([JSON.stringify(r)],{type:"application/json"})),a=document.createElement("a");a.href=url;a.download="arcade2-flow-replay.json";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$("receipt").textContent=r.digest;status("Replay exported");
 };
 $("import").onchange=async e=>{
- pause("Verifying replay");const token=++generation, file=e.target.files[0];e.target.value="";if(!file)return;
- try{if(file.size>2_000_000)throw Error("file too large");const r=JSON.parse(await file.text()),s=replay(r),hash=await digest(s);
- if(token!==generation)return;if(hash!==r.digest)throw Error("digest mismatch");
- profile=r.profile;tuning={...s.c};reset();controls();playing=r;running=true;clock.setPaused(false);status("Verified replay playing");$("receipt").textContent=hash;canvas.focus();
+ const file=e.target.files[0];e.target.value="";if(!file)return;
+ pause("Verifying replay");
+ const token=generation;
+ try{
+  if(file.size>2_000_000)throw Error("file too large");
+  const text=await file.text();
+  if(token!==generation)return;
+  const r=JSON.parse(text),s=replay(r),hash=await digest(s);
+  if(token!==generation)return;
+  if(hash!==r.digest)throw Error("digest mismatch");
+  profile=s.profile;tuning={...s.c};reset();controls();playing=r;running=true;clock.setPaused(false);status("Verified replay playing");$("receipt").textContent=hash;canvas.focus();
  }catch(err){if(token===generation){status("Replay rejected");$("receipt").textContent=String(err.message);}}
 };
 function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h);}

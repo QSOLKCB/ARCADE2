@@ -24,7 +24,24 @@ test("variable jump height and buffered landing jump",()=>{
 test("replay and frame partition independence",()=>{const inputs=Array.from({length:120},(_,n)=>({x:n<80?127:0,held:B.fire,pressed:n===0?B.fire:0}));const expected=snapshot(replay({schema:1,profile:"flow",inputs}));for(const group of [1,2,3]){const c=new FixedClock({step:DT}),s=create();let at=0;for(let n=0;n<120;n+=group)c.advance(DT*group,()=>step(s,inputs[at++]));expect(at).toBe(120);expect(snapshot(s)).toEqual(expected);}});
 test("invalid replay and input are refused",()=>{expect(()=>replay({schema:1,profile:"bad",inputs:[]})).toThrow();expect(()=>step(create(),{x:128,held:0,pressed:0})).toThrow();expect(()=>create("flow",{cadence:0})).toThrow();});
 
+test("replays require an explicit string profile",()=>{
+ const recording={schema:1,inputs:[idle]};
+ expect(()=>replay(recording)).toThrow();
+ expect(()=>replay({...recording,profile:["flow"]})).toThrow();
+ for(const profile of ["flow","legacy"])expect(replay({...recording,profile}).profile).toBe(profile);
+});
+
 test("pinned pad requires neutral after reset and reports disconnect",()=>{
- const sandbox={};runInNewContext(readFileSync(new URL("../vendor/games/qsol-input.js",import.meta.url),"utf8"),sandbox);
- const {GamepadReader,BUTTON}=sandbox.QsolInput;let buttons=Array.from({length:16},()=>({value:0}));const device={index:0,id:"fixture",mapping:"standard",connected:true,buttons,axes:[0,0,0,0]};let devices=[device];const p=new GamepadReader({source:()=>devices});buttons[BUTTON.WEST].value=1;p.poll();expect(p.armed).toBe(false);buttons[BUTTON.WEST].value=0;p.poll();expect(p.armed).toBe(true);buttons[BUTTON.WEST].value=1;p.poll();expect(p.pressed(BUTTON.WEST)).toBe(true);p.reset();p.poll();expect(p.held(BUTTON.WEST)).toBe(false);buttons[BUTTON.WEST].value=0;p.poll();devices=[];p.poll();expect(p.lost).toBe(true);
+ const source=readFileSync(new URL("../vendor/games/qsol-input.js",import.meta.url),"utf8");
+ const {GamepadReader,BUTTON}=runInNewContext(source+"\n;globalThis.QsolInput");
+ const buttons=Array.from({length:16},()=>({value:0}));
+ const device={index:0,id:"fixture",mapping:"standard",connected:true,buttons,axes:[0,0,0,0]};
+ let devices=[device];
+ const p=new GamepadReader({source:()=>devices});
+ buttons[BUTTON.WEST].value=1;p.poll();expect(p.armed).toBe(false);
+ buttons[BUTTON.WEST].value=0;p.poll();expect(p.armed).toBe(true);
+ buttons[BUTTON.WEST].value=1;p.poll();expect(p.pressed(BUTTON.WEST)).toBe(true);
+ p.reset();p.poll();expect(p.held(BUTTON.WEST)).toBe(false);
+ buttons[BUTTON.WEST].value=0;p.poll();
+ devices=[];p.poll();expect(p.lost).toBe(true);
 });

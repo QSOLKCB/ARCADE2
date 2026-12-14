@@ -68,7 +68,7 @@ export function snapshot(s){
  const {weapon,...rest}=s;return {...rest,weapon:weapon.snapshot()};
 }
 export function replay(r){
- if(!r||r.schema!==1||!Array.isArray(r.inputs)||r.inputs.length>LIMIT)throw Error("invalid replay");
+ if(!r||r.schema!==1||typeof r.profile!=="string"||!Array.isArray(r.inputs)||r.inputs.length>LIMIT)throw Error("invalid replay");
  const s=create(r.profile,r.tuning);
  for(const i of r.inputs){if(s.ended)throw Error("input after terminal");step(s,i);}
  return s;
