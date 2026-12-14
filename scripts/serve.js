@@ -1,5 +1,8 @@
 const root = new URL("../", import.meta.url);
 const paths = new Set([
+  "labs/breach.png", "breach/index.html", "breach/style.css", "breach/app.js", "breach/levels.js",
+  "breach/sim.js", "breach/director.js", "breach/combat.js", "breach/world.js", "breach/render.js", "breach/sound.js",
+  "breach/art.js", "breach/scenery.js", "breach/input.js", "breach/records.js", "breach/camera.js",
   "labs/kinetic.png", "kinetic/index.html", "kinetic/style.css", "kinetic/app.js", "kinetic/levels.js",
   "kinetic/sim.js", "kinetic/physics.js", "kinetic/machines.js", "kinetic/render.js", "kinetic/sound.js",
   "kinetic/sprites.js", "kinetic/scenery.js", "kinetic/input.js", "kinetic/records.js",
