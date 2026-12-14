@@ -2,19 +2,60 @@ import {FixedClock} from "../vendor/vanillajs/time.js";
 import {Input,B,DEFAULT_KEYS} from "../core/input.js";
 import {LEVELS} from "./levels.js";
 import {create,step,digest,replay,DT,U,LIMIT,RULES} from "./sim.js";
+import {formatTicks,newTiming,observe,eligible,ghostAt,loadBest,saveBest} from "./speedrun.js";
 
 const $=id=>document.getElementById(id),canvas=$("world"),ctx=canvas.getContext("2d");
 const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}),input=new Input();
 const {GamepadReader,BUTTON:P}=globalThis.QsolInput,pad=new GamepadReader();
 let profile="flow",state=create(profile),records=[],playing=null,running=false,token=0,last=0,dropped=0,frameMs=0,bind=null,sound=false,audio=null;
 const pointers=new Map();
+let category="practice",timing=newTiming(),best=null,bestMessage="",bestEpoch=0,ghost=false,writeQueue=Promise.resolve();
+const pbCache=new Map();
+const selection=()=>profile+":"+category;
+const storage={getItem:k=>localStorage.getItem(k),setItem:(k,v)=>localStorage.setItem(k,v)};
+function rememberBest(record){
+ const key=record.profile+":"+record.category,prior=pbCache.get(key);
+ if(!prior||record.ticks<prior.ticks)pbCache.set(key,record);
+ return pbCache.get(key);
+}
+async function refreshBest(){
+ const epoch=++bestEpoch,p=profile,c=category;
+ best=pbCache.get(selection())||null;bestMessage=c==="practice"?"Practice — no records":"Checking local record…";
+ if(c==="practice")return;
+ try{
+  const record=await loadBest(storage,p,c);
+  if(epoch!==bestEpoch)return;
+  best=record?rememberBest(record):pbCache.get(selection())||null;
+  bestMessage=best?"Verified personal best":"No personal best yet";
+ }catch(e){if(epoch===bestEpoch)bestMessage="Local record unavailable: "+String(e.message||e);}
+}
+function finishSpeedrun(){
+ if(playing||category==="practice")return;
+ const c=category,p=profile,key=selection(),s=state,inputs=records.slice();
+ if(!eligible(s,c)){bestMessage="100% not completed — collect all three secrets";return;}
+ bestMessage="Verifying completion…";
+ const task=async()=>{
+  try{
+   const recording={schema:2,rules:RULES,profile:p,inputs,digest:await digest(s)};
+   const result=await saveBest(storage,recording,c),record=rememberBest(result.best);
+   if(selection()===key){
+    best=record;
+    bestMessage=result.saved?(result.improved?"NEW VERIFIED PERSONAL BEST":"Completed — personal best retained"):"Verified run; not saved: "+result.reason;
+   }
+  }catch(e){if(selection()===key)bestMessage="Run not admitted: "+String(e.message||e);}
+ };
+ writeQueue=writeQueue.then(task,task);
+}
+$("runmode").onchange=e=>{const c=e.target.value;if(!["practice","any","100"].includes(c))return;category=c;bind=null;reset();refreshBest();};
+$("ghost").onchange=e=>{ghost=e.target.checked;};
+window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith("arcade2:sector-zero:pb:"))refreshBest();});
 const status=t=>$("status").textContent=t;
 function clear(){input.clear();pad.reset();pointers.clear();}
 function pause(t="Paused"){token++;running=false;clock.setPaused(true);clear();status(t);}
-function reset(){pause("Ready");clock.reset();state=create(profile);records=[];playing=null;dropped=0;$("receipt").textContent="";showProfile();}
+function reset(){pause("Ready");clock.reset();state=create(profile);records=[];playing=null;timing=newTiming();dropped=0;$("receipt").textContent="";showProfile();}
 function start(){if(bind||document.hidden)return;if(state.ended||(playing&&records.length>=playing.inputs.length))reset();token++;clear();running=true;clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
 function showProfile(){for(const p of ["classic","flow"])$(p).setAttribute("aria-pressed",String(p===profile));}
-for(const p of ["classic","flow"])$(p).onclick=()=>{profile=p;bind=null;reset();};
+for(const p of ["classic","flow"])$(p).onclick=()=>{profile=p;bind=null;reset();refreshBest();};
 $("start").onclick=start;$("pause").onclick=()=>pause();$("restart").onclick=()=>{bind=null;reset();start();};
 const editable=e=>e.target?.closest?.("input,select,textarea,button,a");
 function bindings(){$("bindings").textContent=Object.entries(input.bindings).filter(([,a])=>["left","right","up","down","jump","fire"].includes(a)).map(([k,a])=>k+": "+a).join(" · ");}
@@ -51,9 +92,10 @@ function tick(){
  if(!running)return;
  if(playing&&records.length>=playing.inputs.length){pause("Replay complete");return;}
  const i=playing?playing.inputs[records.length]:input.sample(),shots=state.shots,jumps=state.jumps,score=state.score,hp=state.hp;
- records.push(i);step(state,i);
+ const priorLevel=state.level,priorTick=state.tick;
+ records.push(i);step(state,i);observe(timing,state,priorLevel,priorTick);
  if(state.shots>shots)beep(140);if(state.jumps>jumps)beep(420);if(state.score>score)beep(780);if(state.hp<hp)beep(90);
- if(state.ended)pause(state.ended==="won"?"CAMPAIGN COMPLETE":state.ended==="lost"?"MISSION FAILED":"Time limit");
+ if(state.ended){pause(state.ended==="won"?"CAMPAIGN COMPLETE":state.ended==="lost"?"MISSION FAILED":"Time limit");if(state.ended==="won")finishSpeedrun();}
  else if(playing&&records.length===playing.inputs.length)pause("Replay complete");
 }
 $("export").onclick=async()=>{
@@ -70,7 +112,7 @@ $("import").onchange=async e=>{
   const raw=await file.text();if(g!==token)return;
   const r=JSON.parse(raw),s=replay(r),hash=await digest(s);
   if(g!==token)return;if(hash!==r.digest)throw Error("digest mismatch");
-  profile=s.profile;reset();playing=r;$("receipt").textContent=hash;
+  profile=s.profile;reset();refreshBest();playing=r;$("receipt").textContent=hash;
   if(!r.inputs.length){pause("Empty replay verified");return;}
   start();status("Verified replay playing");
  }catch(e){if(g===token){status("Replay rejected");$("receipt").textContent=String(e.message);}}
@@ -96,16 +138,21 @@ function render(){
  for(const e of s.enemies)if(e.hp>0){const x=e.x/U,y=e.y/U;R(x+2,y+4,12,13,e.turret?"#cf785f":"#ad78c6");R(x+4,y,8,6,"#e0b1a0");R(x+6,y+2,5,2,"#ffdf64");R(x,y+17,6,5,"#687581");R(x+10,y+17,6,5,"#687581");}
  for(const b of s.bullets)R(b.x/U,b.y/U,4,2,"#b3fff1");
  for(const b of s.incoming)R(b.x/U,b.y/U,4,3,"#ff855e");
+ const rival=ghost&&category!=="practice"&&!playing?ghostAt(best?.trace,s.tick,s.level):null;
+ if(rival){ctx.save();ctx.globalAlpha=.48;R(rival.x/U,rival.y/U,12,22,"#9eacff");R(rival.x/U+2,rival.y/U+2,8,5,"#e1e5ff");ctx.restore();}
  const x=p.x/U,y=p.y/U;
  if(!p.inv||s.tick%8<4){const stride=p.vx?Math.floor(s.tick/5)%2:0;R(x+2,y,8,7,"#f2c483");R(x+1,y+7,10,9,"#36c5aa");R(x+2,y+16,4,6-stride,"#8fa5c4");R(x+7,y+16,4,5+stride,"#8fa5c4");R(x+(p.facing>0?7:-4),y+9,9,3,"#d3e2ee");R(x+(p.facing>0?7:3),y+2,2,2,"#18263a");}
- rect(0,0,480,26,"#101522");label(8,10,l.name,"#f5cc6a");label(8,22,"HP "+s.hp+"  AMMO "+s.ammo+"  KEYS "+s.keys.filter(k=>!k.active).length+"/"+s.keys.length+"  SCORE "+s.score,"#b4e9d7");
+ rect(0,0,480,26,"#101522");label(8,10,l.name,"#f5cc6a");label(389,10,formatTicks(s.tick),"#82e6c8");label(8,22,"HP "+s.hp+"  AMMO "+s.ammo+"  KEYS "+s.keys.filter(k=>!k.active).length+"/"+s.keys.length+"  SCORE "+s.score,"#b4e9d7");
  if(!running){rect(83,105,314,60,"#101522");label(101,126,$("status").textContent,"#f5cc6a");label(101,148,"START / RESUME  ·  ESC","#82e6c8");}
 }
 function frame(now){
  const dt=last?Math.max(0,(now-last)/1000):0;last=now;frameMs=dt*1000;poll();
  if(running)dropped+=clock.advance(dt,tick).dropped;
  render();const s=state;
+ $("runclock").textContent=formatTicks(s.tick);
+ $("splitlist").textContent=LEVELS.map((l,n)=>{const t=timing.splits[n],pb=best?.splits[n];return (n+1)+". "+(t===undefined?"—":formatTicks(t))+(t!==undefined&&pb!==undefined?" ("+(t<pb?"−":t>pb?"+":"±")+formatTicks(Math.abs(t-pb))+")":"");}).join("\n");
+ $("besttime").textContent=best?formatTicks(best.ticks):"—";$("beststatus").textContent=bestMessage;
  $("metrics").textContent=["Profile "+profile,"Tick "+s.tick+" / "+LIMIT,"Frame ms "+frameMs.toFixed(1),"Dropped s "+dropped.toFixed(3),"Jumps "+s.jumps,"Coyote "+s.coyoteJumps,"Buffered "+s.bufferedJumps,"Delay "+s.lastJumpDelay+" ticks","Grounded "+s.p.grounded,"Shots / hits "+s.shots+" / "+s.hits,"Secrets "+s.secrets,"Pad "+(pad.armed?"armed":pad.connected?"neutral required":"none")].join("\n");
  requestAnimationFrame(frame);
 }
-showProfile();bindings();pause("Ready");requestAnimationFrame(frame);
+showProfile();bindings();pause("Ready");refreshBest();requestAnimationFrame(frame);

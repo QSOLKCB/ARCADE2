@@ -23,7 +23,7 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-A2-002 SECTOR ZERO platforming candidate, alongside the preserved A2-001 playable Flow laboratory. See [A2-002](docs/A2-002.md). A2-000 donor survey preserved. See [A2-001](docs/A2-001.md), [roadmap](ROADMAP.md), [donor catalogue](DONORS.json), [contracts](docs/CONTRACTS.md) and [contributor policy](AGENTS.md).
+A2-002 SECTOR ZERO platforming candidate, alongside the preserved A2-001 playable Flow laboratory. Includes local replay-verified Any% / 100% objective speedruns, splits and optional PB ghost. See [A2-002](docs/A2-002.md). A2-000 donor survey preserved. See [A2-001](docs/A2-001.md), [roadmap](ROADMAP.md), [donor catalogue](DONORS.json), [contracts](docs/CONTRACTS.md) and [contributor policy](AGENTS.md).
 
 ## Tooling
 
