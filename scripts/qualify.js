@@ -1,6 +1,6 @@
-// Optional browser gate. Run with bun run browser [path/to/extracted/ARCADE2-0.3.0].
+// Optional browser gate. Run with bun run browser [path/to/extracted/ARCADE2-0.3.1].
 import assert from "node:assert/strict";
-import {checkBrowser, manualFrames} from "./browser.js";
+import {browserControls, checkBrowser, manualFrames} from "./browser.js";
 import {route} from "./iron-route.js";
 import {recordKey, verifyRun, verifyReplay, formatTicks} from "../iron/records.js";
 import {B} from "../core/input.js";
@@ -22,27 +22,12 @@ function sequences(inputs) {
 }
 
 await checkBrowser(async (page, base, context) => {
-  const status = () => page.textContent("#status");
-  const click = id => page.evaluate(id => document.getElementById(id).click(), id);
-  const advance = ticks => page.evaluate(n => {
-    do { advance(Math.min(n, 5)); n -= 5; } while (n>0);
-  }, ticks);
-  const waitText = (id,text) => page.waitForFunction(([id,text]) =>
-    document.getElementById(id).textContent.includes(text), [id,text], {polling:25,timeout:10000});
-  const download = async () => {
-    const promise = page.waitForEvent("download", {timeout:5000});
-    await click("export");
-    const file = await promise;
-    return Bun.file(await file.path()).json();
-  };
-  const upload = r => page.setInputFiles("#import", {
-    name:"recording.json", mimeType:"application/json", buffer:Buffer.from(JSON.stringify(r))
-  });
+  const {status, click, advance, waitText, download, upload} = browserControls(page);
 
   // First exercise the real animation loop, actual rendered links and historical URLs.
   await page.goto(base + "labs/index.html");
-  assert.equal(await page.locator("section a").count(), 3);
-  for (const url of ["index.html","platform/index.html","iron/index.html"]) {
+  assert.equal(await page.locator("section a").count(), 4);
+  for (const url of ["index.html","platform/index.html","iron/index.html","resistance/index.html"]) {
     const link = page.locator('a[href="../' + url + '"]');
     await link.click();
     assert.equal(page.url(), base+url);
@@ -264,3 +249,5 @@ await checkBrowser(async (page, base, context) => {
   }
   console.log("Keyboard campaigns, PB reload, ghost, export, import, playback and tampering passed");
 }, process.argv[2]);
+
+await import("./resistance-browser.js");

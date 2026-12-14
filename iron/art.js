@@ -289,3 +289,6 @@ export function deck({rect,line},cam,n) {
     for(let i=0;i<3;i++) line(x+28+i*6,257,x+31+i*6,253,gold,2);
   }
 }
+
+// Shared pixel primitives for THE RESISTANCE.
+export {mod, gradient, clouds, gradientWater};

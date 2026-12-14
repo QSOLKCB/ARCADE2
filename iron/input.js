@@ -45,22 +45,33 @@ export class Controls extends Input {
       (d.down || pad.held(P.EAST) ? B.crouch : 0));
   }
 
+  touchMask(held) {
+    return (held.has("jump") ? B.jump : 0) | (held.has("crouch") ? B.crouch : 0) |
+      (held.has("stick") || held.has("world") ? B.fire : 0);
+  }
+
   pointer(id, action, position, cancel = false) {
     const previous = this.pointers.get(id);
     const pending = this.pending;
     if (action) this.pointers.set(id, {action, position});
     else this.pointers.delete(id);
     const held = new Set([...this.pointers.values()].map(p => p.action));
-    this.source("touch", 127*(Number(held.has("right"))-Number(held.has("left"))),
-      (held.has("jump") ? B.jump : 0) | (held.has("crouch") ? B.crouch : 0) |
-      (held.has("stick") || held.has("world") ? B.fire : 0));
+    this.source("touch", 127*(Number(held.has("right"))-Number(held.has("left"))), this.touchMask(held));
     // The aggregator latches short presses until the next tick. Keep the
     // corresponding aim too, even when pointerup arrived before that tick.
-    if (this.pending !== pending) this.edges.set(id, {bits:this.pending & ~pending, action, position});
-    else if (action && this.edges.has(id)) this.edges.get(id).position = position;
+    // Two pointers can share one unsampled edge (e.g. pad and scene).
+    // Cancelling one must leave the other's action and aim intact.
+    if (action && !previous) {
+      let bits = this.pending & ~pending;
+      const mask = this.touchMask(new Set([action]));
+      for (const edge of this.edges.values()) bits |= edge.bits & mask;
+      if (bits) this.edges.set(id, {bits, action, position});
+    } else if (action && this.edges.has(id)) this.edges.get(id).position = position;
     if (cancel && previous && this.edges.has(id)) {
-      this.pending &= ~(this.edges.get(id).bits & ~this.held);
+      let removed = this.edges.get(id).bits & ~this.held;
       this.edges.delete(id);
+      for (const edge of this.edges.values()) removed &= ~edge.bits;
+      this.pending &= ~removed;
     }
   }
 

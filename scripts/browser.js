@@ -46,3 +46,24 @@ export function manualFrames() {
     frame.forEach(cb => cb(now));
   };
 }
+
+export function browserControls(page) {
+  const status = () => page.textContent("#status");
+  const click = id => page.evaluate(id => document.getElementById(id).click(), id);
+  const advance = ticks => page.evaluate(n => {
+    do { advance(Math.min(n, 5)); n -= 5; } while (n>0);
+  }, ticks);
+  const waitText = (id,text) => page.waitForFunction(([id,text]) =>
+    document.getElementById(id).textContent.includes(text), [id,text], {polling:25,timeout:10000});
+  const download = async () => {
+    const promise = page.waitForEvent("download", {timeout:5000});
+    await click("export");
+    const file = await promise;
+    return Bun.file(await file.path()).json();
+  };
+  const upload = r => page.setInputFiles("#import", {
+    name:"recording.json", mimeType:"application/json", buffer:Buffer.from(JSON.stringify(r))
+  });
+
+  return {status, click, advance, waitText, download, upload};
+}

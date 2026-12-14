@@ -3,15 +3,19 @@
 let audio, enabled = false;
 function tone(from, to, length, wave = "triangle", delay = 0) {
   if (!enabled || audio.state !== "running") return;
+  envelope(audio, audio.destination, from, to, length, wave, delay);
+}
+
+export function envelope(audio, output, from, to, length, wave, delay = 0, volume = 1) {
   const t = audio.currentTime + delay;
   const osc = audio.createOscillator(), gain = audio.createGain();
   osc.type = wave;
   osc.frequency.setValueAtTime(from, t);
   osc.frequency.exponentialRampToValueAtTime(to, t + length);
   gain.gain.setValueAtTime(0, t);
-  gain.gain.linearRampToValueAtTime(wave === "triangle" ? .075 : .024, t + .003);
+  gain.gain.linearRampToValueAtTime((wave === "triangle" ? .075 : .024) * volume, t + .003);
   gain.gain.exponentialRampToValueAtTime(.0001, t + length);
-  osc.connect(gain).connect(audio.destination);
+  osc.connect(gain).connect(output);
   osc.start(t);
   osc.stop(t + length);
 }

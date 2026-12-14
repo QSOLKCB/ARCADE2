@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <title>IRON FRONT · The Resistance · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="../iron/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <nav><a class="back" href="../iron/index.html">Classic campaign</a>
+      <a class="back" href="../labs/index.html">← All laboratories</a></nav>
+  </header>
+  <main>
+    <div class="intro">
+      <div><small>A2-003A &nbsp; / &nbsp; THE RESISTANCE</small><h1>IRON <em>FRONT</em></h1></div>
+      <p>Seven operators are missing behind the blockade.<br>Recover access keys. Free the crews. Silence the citadel.</p>
+    </div>
+    <div class="layout">
+      <section aria-label="Game" id="console">
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="IRON FRONT The Resistance. Press Escape to start or pause." aria-describedby="quick"></canvas>
+          <div id="introCard" hidden></div>
+          <section id="armoury" aria-label="Armoury" hidden>
+            <div class="shopHead">
+              <div><small id="next"></small><h2>ARMOURY</h2></div>
+              <b id="balance"></b>
+            </div>
+            <div id="lockers"></div>
+            <p id="transaction" role="status"></p>
+            <p class="shopKeys">Arrows + Enter or D-pad + A · N or B to deploy · Time runs here</p>
+          </section>
+          <div id="banner" hidden></div>
+        </div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart">↻ Restart</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+          <button id="expand" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <button data-action="left" aria-label="Move left">◀</button>
+          <button data-action="right" aria-label="Move right">▶</button>
+          <button data-action="up" aria-label="Climb up">▲</button>
+          <button data-action="down" aria-label="Climb down">▼</button>
+          <button data-action="use">Free</button>
+          <button data-action="stick" id="stick" aria-label="Hold to fire and drag to aim">Fire</button>
+          <button data-action="ccw" aria-label="Rotate aim left">↶</button>
+          <button data-action="cw" aria-label="Rotate aim right">↷</button>
+          <button data-action="crouch">Duck</button>
+          <button data-action="jump">Jump</button>
+          <button data-action="secondary">Alt</button>
+        </div>
+        <div id="dispatch">
+          <small id="channel">FIELD RADIO</small>
+          <span id="brief" role="status"></span>
+        </div>
+      </section>
+      <aside aria-label="Campaign and records">
+        <div class="mode"><label for="profile">Aim</label>
+          <select id="profile"><option value="rotary">Rotary</option><option value="direct">Direct</option></select>
+        </div>
+        <div class="mode"><label for="runmode">Run mode</label>
+          <select id="runmode"><option value="practice">Practice</option><option value="any">Any%</option><option value="rescue">All Rescues</option><option value="100">100% Objectives</option></select>
+        </div>
+        <p id="hint"></p>
+        <small>In-game time</small><output id="clock" role="timer" aria-live="off">00:00.000</output>
+        <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+        <div class="splits"><small>Stage splits</small><ol id="stages"></ol></div>
+        <label class="check"><input id="ghost" type="checkbox"> Show verified PB ghost</label>
+        <p id="note" role="status"></p>
+        <div class="audio"><label>Music <input id="music" type="range" min="0" max="100" value="45"></label>
+          <label>Effects <input id="sfx" type="range" min="0" max="100" value="70"></label></div>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Current keyboard controls"></section>
+    <div class="tools">
+      <details id="settings"><summary>Controls &amp; remapping</summary>
+        <p><strong>Rotary</strong> remembers your last direction. Tap Q or E to turn one step. In <strong>Direct</strong> aim follows movement when released. Both accept arrow pairs for diagonal aim.</p>
+        <p>Pick a binding, then press a key. Occupied keys swap. Esc cancels. Changing aim profile or mode resets the run.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+        <p><strong>Controller</strong> · Move and climb with the left stick or D-pad. Aim with the right stick. LB/RB turn, X/RT fire, LT secondary, A jump, B crouch, Y rescue, Start pause. Release controls to arm.</p>
+        <p><strong>Pointer</strong> · Hold on the scene to aim and fire. Drag the Fire pad on touch. Use Alt for the secondary and Free for a rescue.</p>
+        <label class="check"><input id="showtouch" type="checkbox"> Show touch controls</label>
+      </details>
+      <details id="replays"><summary>Replay &amp; verification</summary>
+        <p>Export your run or verify a recording for playback. Imports never submit a personal best. Play schema 3 recordings in <a href="../iron/index.html">IRON FRONT Classic</a>.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+      <details id="lab"><summary>Observatory</summary>
+        <p>Hold fire while changing direction on a ladder or catwalk. Compare the aim vector, speed and shot gap between Rotary and Direct.</p>
+        <pre id="metrics"></pre>
+      </details>
+    </div>
+    <p id="guide">Take keys from marked machines. Spend one beside each cell to rescue its operator, or save keys for the armoury between stages. Seek a gold diamond on each upper route. Crouch and jump to drop through a catwalk. Watch the flashes before each barrage.</p>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

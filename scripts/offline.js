@@ -1,4 +1,4 @@
-// A file-open copy of all three games. Keep global pad reader, notices and
+// A file-open copy of all campaigns. Keep global pad reader, notices and
 // unmodified donor bytes alongside the classic bundles, even when tree-shaken.
 import {chmodSync, utimesSync} from "node:fs";
 import {join, resolve} from "node:path";
@@ -18,11 +18,11 @@ async function put(path, bytes) {
 }
 
 for (const path of ["LICENSE","NOTICE","vendor/PROVENANCE.json", ...provenance.files.map(f => f.destination),
-  "labs/index.html","labs/base.css","labs/gallery.css","labs/iron.png","labs/flow.png","labs/platform.png"]) {
+  "labs/index.html","labs/base.css","labs/gallery.css","labs/iron.png","labs/flow.png","labs/platform.png","labs/resistance.png"]) {
   await put(path, Bun.file(path));
 }
 
-for (const prefix of ["","platform/","iron/"]) {
+for (const prefix of ["","platform/","iron/","resistance/"]) {
   const page = await Bun.file(prefix + "index.html").text();
   const compiled = await Bun.build({entrypoints:[prefix + "app.js"], target:"browser", format:"iife"});
   if (!compiled.success || compiled.outputs.length !== 1) throw Error(compiled.logs.join("\n"));
