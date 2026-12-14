@@ -1,0 +1,3 @@
+ARCADE2 original contributions: QSOL-IMC, Apache-2.0.
+Unmodified VANILLAJS time, motion2d and weapons modules: Apache-2.0; see vendor/vanillajs/LICENSE and vendor/PROVENANCE.json.
+GAMES qsol-input.js: Apache-2.0 adaptation of VANILLAJS; original notice preserved at vendor/games/NOTICE.md.
