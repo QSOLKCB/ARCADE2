@@ -23,9 +23,11 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-[A2-003 — IRON FRONT](docs/A2-003.md) is the v0.3.0 review candidate. Fight through three handcrafted stages, break supply crates and shoot in eight directions while moving. Compare held fire across three weapons and try the Any% and 100% routes. Owner review is pending.
+[IRON FRONT · The Resistance](docs/A2-003A.md) is the A2-003A v0.3.1 review candidate. Fight through seven stages, climb into the occupied districts and decide how many keys to spend on rescues or equipment. Compare persistent Rotary aim with Direct aim. Owner review is pending.
 
-The accepted A2-002A speedrun extension remains part of [SECTOR ZERO](docs/A2-002.md). Both older labs keep their replay formats and URLs. See the [roadmap](ROADMAP.md), [donor survey](docs/A2-000.md), [catalogue](DONORS.json), [contracts](docs/CONTRACTS.md) and [contributor rules](AGENTS.md).
+**Try it** — Start in Practice. Hold D and F to run and fire. Tap Q to aim diagonally upward, then E to level out. Climb the first ladder with W and use R near Mira's cell. After the first stage, use arrows and Enter in the armoury or N to deploy.
+
+The [original three-stage IRON FRONT](docs/A2-003.md) was merged in [PR #5](https://github.com/QSOLKCB/ARCADE2/pull/5). It remains playable as Classic with its schema 3 recordings and records. The accepted A2-002A timing extension remains in [SECTOR ZERO](docs/A2-002.md). All historical URLs remain available. See the [roadmap](ROADMAP.md), [donor survey](docs/A2-000.md), [catalogue](DONORS.json), [contracts](docs/CONTRACTS.md) and [contributor rules](AGENTS.md).
 
 ## Tooling
 
@@ -41,8 +43,9 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 
 | Direct link | Experiment |
 |---|---|
-| [IRON FRONT](http://127.0.0.1:8000/iron/index.html) | Independent movement, eight-way aim and held-fire cadence |
+| [IRON FRONT · The Resistance](http://127.0.0.1:8000/resistance/index.html) | Rotary and Direct aim, rescues, armoury and three speedrun categories |
+| [IRON FRONT Classic](http://127.0.0.1:8000/iron/index.html) | Independent movement, eight-way aim and held-fire cadence |
 | [SECTOR ZERO](http://127.0.0.1:8000/platform/index.html) | Jump policy, route timing and local records |
 | [The Flow Invariant](http://127.0.0.1:8000/) | [Legacy and Flow controls](docs/A2-001.md) on the same street |
 
-Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.3.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.3.1/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.

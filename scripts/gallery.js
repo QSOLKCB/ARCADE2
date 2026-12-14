@@ -5,7 +5,8 @@ await checkBrowser(async (page, base) => {
   for (const [name, url, ticks, fire] of [
     ["flow", "index.html", 82, "j"],
     ["platform", "platform/index.html", 120, "j"],
-    ["iron", "iron/index.html", 93, "f"]
+    ["iron", "iron/index.html", 93, "f"],
+    ["resistance", "resistance/index.html", 74, "f"]
   ]) {
     await page.goto(base + url);
     await page.evaluate(() => { advance(0); document.getElementById("start").click(); advance(0); });

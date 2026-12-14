@@ -1,0 +1,76 @@
+nav {display:flex;gap:22px}
+.intro {margin:16px 0 20px}
+.intro p {max-width:48ch}
+#screen {container-type:inline-size}
+#console {position:relative}
+[hidden] {display:none!important}
+#banner {z-index:5}
+#dispatch {display:flex;align-items:center;gap:16px;padding:13px 16px;border-top:1px solid var(--rim);font:14px/1.45 var(--mono);min-height:66px;color:#d3e0ea}
+#channel {flex:none;color:var(--ember);letter-spacing:.055em}
+#introCard {position:absolute;left:50%;top:22%;transform:translateX(-50%) skew(-7deg);text-transform:uppercase;background:#0c1423ed;border-left:5px solid var(--ember);padding:.55em 1em;font:900 clamp(13px,2.8cqw,30px)/1.1 var(--mono);color:#fff3cc;white-space:nowrap;box-shadow:0 .22em #10192788;pointer-events:none}
+#touch.visible {display:grid;grid-template-columns:repeat(5,minmax(0,1fr)) minmax(64px,84px);max-width:700px;margin:auto}
+#touch.visible button {max-width:none;font-size:14px;min-height:44px;height:44px}
+#touch.visible #stick {grid-area:1/6/3/7;height:auto;aspect-ratio:1}
+#touch .inactive {opacity:.35}
+main:has(#profile option[value=direct]:checked) [data-rotation] {display:none}
+#console:has(#armoury:not([hidden])) #touch {display:none}
+.mode select {width:162px;font-size:13px;padding:8px 6px}
+.mode + .mode {margin-top:8px}
+#hint {font-size:13px;margin:10px 0}
+#clock {font-size:40px}
+.splits {margin:12px 0;padding:10px 0 2px}
+li {min-height:30px;gap:5px;font-size:13px}
+li b {font-size:13px}
+.audio {border-top:1px solid var(--rim);padding-top:10px;margin-top:14px;display:grid;gap:5px;font-size:13px}
+.audio label {display:flex;justify-content:space-between}
+.audio input {width:65%;accent-color:var(--ember)}
+#quick {gap:10px 20px}
+#armoury {position:absolute;inset:0;overflow:auto;overscroll-behavior:contain;display:flex;flex-direction:column;background:linear-gradient(135deg,#111e2bf7,#111524f7);padding:2cqw 3cqw;gap:1cqw;z-index:2;user-select:none}
+#armoury:before {content:"";position:absolute;inset:0 0 auto;height:5px;background:repeating-linear-gradient(-45deg,#ffb455 0 7px,#2b2230 7px 14px)}
+.shopHead {display:flex;align-items:center;justify-content:space-between}
+.shopHead small {color:var(--ice)}
+.shopHead h2 {font:1000 clamp(19px,3.5cqw,40px)/1 system-ui;letter-spacing:-.035em;font-style:italic;margin:1px 0 4px}
+#balance {color:#ffca6c;font:700 clamp(14px,2.4cqw,26px) var(--mono)}
+#lockers {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(4,1fr);gap:.8cqw;flex:1}
+#lockers button {display:grid;grid-template-columns:1fr auto;align-content:center;text-align:left;gap:.4cqw;min-height:0;padding:.55cqw 1cqw;background:linear-gradient(110deg,#253849,#182739);font:800 clamp(13px,1.8cqw,19px) var(--mono)}
+#lockers button span {font-weight:600;font-size:.87em;color:#ffca6c}
+#lockers button small {text-transform:none;color:#c7d5e0;font:clamp(11px,1.48cqw,16px)/1.2 system-ui;letter-spacing:0;grid-column:1/-1}
+#lockers button.blocked {background:#151f2a;color:var(--quiet)}
+#lockers button.blocked span {color:#adb8c6}
+#lockers button:last-child {background:#74371e;border-color:#ee925b}
+#lockers button:hover {border-color:var(--ice)}
+#lockers button.selected {outline:2px solid var(--ice);outline-offset:-2px;background:#235350;color:white}
+#armoury p {margin:0;font:600 clamp(12px,1.6cqw,18px)/1.2 var(--mono);color:var(--ice)}
+#armoury .shopKeys {color:#adbdcc;font-size:clamp(11px,1.4cqw,14px)}
+@container (max-width:710px) {
+  .shopHead small {display:none}
+  #armoury .shopKeys {font-size:11px}
+  #armoury {padding:10px;gap:8px}
+  #lockers {gap:5px}
+  #lockers button {padding:5px}
+  #lockers button span {font-size:11px}
+}
+@media(max-width:920px) {
+  .intro {gap:14px}
+  .mode select {width:156px}
+  .audio {grid-column:2;grid-row:7/9}
+  .splits {grid-row:1/7}
+  #note {grid-row:8}
+  .check {grid-row:7;grid-column:1}
+  .layout {gap:10px}
+}
+@media(max-width:620px) {
+  nav {flex-direction:column;gap:2px;text-align:right}
+  #dispatch {display:block;padding:10px;font-size:13px}
+  #channel {display:block;margin-bottom:3px}
+  #console:not(:fullscreen):has(#armoury:not([hidden])) #screen {min-height:488px}
+  #console:has(#armoury:not([hidden])) #world {visibility:hidden}
+  #touch.visible button {font-size:12px}
+}
+@container (max-width:480px) {
+  #lockers {grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(6,1fr)}
+  #lockers button {min-height:49px}
+}
+#console:fullscreen #dispatch {display:none}
+#console:fullscreen:has(.visible) #screen {width:min(100vw,calc((100dvh - 184px)*16/9))}
+#console:fullscreen:has(#armoury:not([hidden])) #screen {width:min(100vw,calc((100dvh - 65px)*16/9))}

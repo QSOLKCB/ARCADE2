@@ -450,3 +450,7 @@ export function render(ctx,s,ghost=null) {
   hud(b,s,l);
   ctx.restore();
 }
+
+// Original sprites and lettering shared with THE RESISTANCE.
+export {text, helmet, rival, burst, walker, sentry, drone, heavy, power, crate,
+  catwalk, hazard, beacon, panel};
