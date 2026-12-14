@@ -1,0 +1,192 @@
+:root {
+  --ink:#f1f7ff;
+  --quiet:#afbdd9;
+  --plate:#121b34;
+  --rim:#334266;
+  --ember:#67f8df;
+  --ice:#88dfff;
+  --violet:#c5afff;
+  background:#080e20;
+}
+body {
+  background:radial-gradient(ellipse at 80% -70%,#362a64 0%,transparent 64%),
+    radial-gradient(ellipse at 0 20%,#0d344c99,transparent 52%),
+    repeating-linear-gradient(139deg,transparent 0 175px,#a990ee0b 175px 176px);
+}
+.mast {padding:12px 0;border-color:#889ae340}
+.mast small {color:var(--violet)}
+.intro {margin:18px 0;gap:28px}
+h1 {
+  margin:0;font:1000 clamp(34px,4vw,56px)/1 system-ui;letter-spacing:-.06em;
+  text-shadow:0 3px #5973a8,0 6px #080d1c;transform:skew(-12deg);
+}
+h1 em {text-shadow:0 3px #187a90,0 6px #080d1c}
+h1::before {
+  content:"";display:inline-block;height:.8em;width:.97em;margin-right:.19em;
+  background:linear-gradient(157deg,#c5afff 0 44%,#f9fcff 44% 62%,var(--ember) 62%);
+  clip-path:polygon(0 60%,48% 38%,15% 30%,99% 5%,60% 77%,58% 50%,34% 90%,36% 58%);
+}
+.intro p {align-self:center;line-height:1.34;padding:0 0 0 21px;margin:0;color:var(--ink)}
+.intro small {display:block;letter-spacing:.18em;margin-bottom:4px;color:var(--violet)}
+.layout {grid-template-columns:minmax(0,1fr) 324px;gap:18px}
+#console,aside {background:linear-gradient(128deg,#1a2a49,var(--plate) 65%);box-shadow:0 12px 32px #04081870}
+#console {border-color:#46597e;position:relative}
+.ribbon {
+  display:flex;align-items:center;gap:12px;
+  padding:10px 14px;font:bold 13px/1.4 var(--mono);text-transform:uppercase;
+}
+.ribbon b {letter-spacing:.06em}
+.ribbon b::before {
+  content:"";display:inline-block;width:18px;height:10px;transform:skew(-30deg);margin-right:11px;
+  background:repeating-linear-gradient(to right,var(--ember) 0 4px,transparent 4px 6px);
+}
+#target {margin-left:auto;color:var(--violet);text-align:right}
+#screen {box-shadow:0 0 0 1px #050b1e;background:#0a132c}
+#world {cursor:default}
+#banner {background:#0c1534e6;border-color:var(--ice);color:var(--ink)}
+#guide {
+  display:flex;align-items:center;flex-wrap:wrap;gap:2px 13px;
+  background:#0c162e;margin:0;padding:9px 14px;min-height:42px;
+  border-bottom:1px solid var(--rim);color:var(--ink)
+}
+#objective::before {content:"▸";color:var(--ember);margin-right:9px}
+#message {color:var(--ember)}
+#message:empty {display:none}
+button,select,.file {border-radius:3px;background:#202f50;border-color:#455a82}
+button:disabled {cursor:default;opacity:.65}
+button.primary {color:#061b23;border-color:var(--ember);box-shadow:inset 0 -3px #249e9f;letter-spacing:.04em}
+button.primary:hover {background:#acffef}
+button[aria-pressed=true] {color:var(--ember);border-color:var(--ember)}
+#status {display:flex;align-items:center;gap:8px;color:var(--ice);margin-right:6px}
+#status::before {content:"";width:7px;height:7px;background:currentColor;border-radius:50%}
+aside {padding:14px 18px;border-top:2px solid var(--violet)}
+.mode {margin-bottom:6px}
+.mode label {font:bold 14px var(--mono)}
+.mode select {padding:5px 8px;min-height:34px;min-width:165px}
+#runmode,#ship,#difficulty {min-width:165px;color:var(--ice)}
+#briefing {
+  margin:12px 0;padding:9px 10px;border-left:2px solid var(--violet);
+  background:#080e23a6;font:12px/1.5 var(--mono);color:var(--quiet);
+}
+#briefing b {display:block;color:var(--violet);margin-bottom:2px}
+#hint {margin:8px 0 12px;min-height:42px;color:#dddff3}
+#clock {font-size:clamp(35px,3.5vw,44px);color:var(--ember)}
+#note {margin:6px 0 0}
+.splits {margin:12px 0;padding-block:9px 4px}
+.splits li {min-height:28px;font-size:13px}
+li[aria-current] {color:var(--ember)}
+li span {font-weight:bold;padding:2px 4px}
+li[aria-current] span {color:var(--ink);background:#19616a}
+#report {border-block:1px solid var(--rim);padding:10px 0;margin:12px 0}
+#field {margin-bottom:0}
+#lab {padding-inline:10px;background:#0a122a}
+#lab summary {font-size:14px;padding-block:10px;color:var(--violet)}
+#lab p {font-size:13px;margin-bottom:8px}
+.records:has(#lab[open]) {display:flex;flex-direction:column-reverse;margin-top:12px}
+.probes {display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.probes label {font-size:13px}
+#sample[hidden] {display:none}
+#sample {margin-top:10px;border:1px solid var(--rim);cursor:default;touch-action:auto}
+#reach {color:var(--ember)}
+#metrics {color:#c6e9ff;font:12px/1.5 var(--mono);max-height:45vh;overflow:auto;overflow-wrap:anywhere;margin:8px 0 0}
+#quick {gap:10px 18px;padding:15px 0}
+kbd {background:#1c2a47;border-color:var(--rim)}
+body:not([data-mode=practice]) :is(.practice,#quick span:nth-last-child(2)) {display:none}
+#settings .check {margin-block:9px}
+.sliders {border-block:1px solid var(--rim);padding:8px 0}
+.sliders label {display:flex;align-items:center;justify-content:space-between;font-size:14px}
+input[type=range] {width:64%;accent-color:var(--ember)}
+dt {font-weight:bold;color:var(--violet)}
+dd {margin:4px 0 14px;font-size:14px;color:var(--quiet)}
+#touch {justify-content:space-around;gap:8px;padding:0 8px 8px}
+#touch .stick {
+  flex:0 0 min(22vw,100px);height:min(22vw,100px);max-width:none;
+  background:radial-gradient(circle at center,#24365d 0 34%,#171f3d 36% 48%,#365081 49% 52%,#101934 53%);
+  color:var(--ice);border:2px solid;border-radius:50%;font-size:13px;text-transform:uppercase;
+}
+#touch .stick.active {background:#2c537b}
+.actions,.salvo {display:flex;flex:1;gap:5px;flex-wrap:wrap;justify-content:center}
+.actions {max-width:380px}
+.salvo {max-width:260px}
+#touch :is(.actions,.salvo) button {flex-basis:55px;font-size:13px;height:45px}
+#touch [data-action=fire] {border-color:var(--ember);font-weight:bold}
+#touch [data-action=charge] {border-color:var(--violet)}
+#console:fullscreen :is(.bar,.ribbon) {width:min(100%,960px)}
+#console:fullscreen #guide {width:100%;justify-content:center}
+#console:fullscreen #screen {width:min(100vw,calc((100dvh - 175px)*16/9))}
+#console:fullscreen:has(.visible) #screen {width:min(100vw,calc((100dvh - 325px)*16/9))}
+#console:fullscreen #touch {width:100%}
+@media(min-width:921px) and (max-height:835px) {
+  .mast {padding:8px 0}
+  h1 {font-size:36px}
+  .intro {margin:9px 0}
+  .intro p {font-size:13px}
+  .ribbon,.bar {padding-block:7px}
+}
+@media(max-width:1080px) {
+  .layout {grid-template-columns:minmax(0,1fr) 284px;gap:12px}
+  aside {padding:12px}
+  #clock {font-size:36px}
+  .ribbon {gap:10px;padding:9px}
+  .mode label {font-size:13px}
+}
+@media(max-width:920px) {
+  .layout {grid-template-columns:minmax(0,1fr)}
+  aside {align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}
+  aside .records {grid-column:2;grid-row:1}
+  .splits {margin-top:0;padding-top:0;border-top:0}
+  .intro p {font-size:13px}
+}
+@media(max-width:760px) {
+  .mast small,.intro p {display:none}
+  .intro {margin:12px 0}
+  .ribbon {font-size:12px}
+  #guide {font-size:13px;padding:8px}
+  .bar {gap:5px}
+  #status {font-size:11px;gap:4px;margin:0}
+  aside {display:block}
+  .splits {margin-top:10px}
+  #touch :is(.actions,.salvo) button {font-size:11px;flex-basis:47px;height:40px}
+  #touch .actions {max-width:165px}
+  #touch .salvo {max-width:155px}
+}
+@media(max-width:510px) {
+  .mast {padding:10px 0}
+  h1 {font-size:clamp(28px,8.6vw,38px)}
+  .bar button {font-size:11px;min-height:36px;padding:6px}
+  .bar {padding:6px}
+  .ribbon {font-size:11px;padding:8px;gap:7px}
+  .ribbon b {letter-spacing:0}
+  #quick {gap:9px 12px;font-size:12px}
+  #touch {gap:6px;padding-inline:4px}
+  #touch .salvo button:last-child {max-width:none}
+}
+@media(max-height:540px) {
+  #console:fullscreen {justify-content:flex-start}
+  #console:fullscreen :is(.ribbon,#guide,#status) {display:none}
+  #console:fullscreen .bar {padding:4px;flex-wrap:nowrap;justify-content:center}
+  #console:fullscreen #screen {width:min(100vw,calc((100dvh - 52px)*16/9))}
+  #console:fullscreen:has(.visible) #screen {width:min(calc(100vw - 232px),calc((100dvh - 52px)*16/9))}
+  #console:fullscreen .visible {position:absolute;top:0;height:calc(100% - 58px);pointer-events:none;justify-content:space-between}
+  #console:fullscreen #touch button {pointer-events:auto}
+  #console:fullscreen #touch .actions {position:absolute;bottom:0;max-width:108px;left:0}
+  #console:fullscreen #touch .salvo {max-width:106px}
+  #console:fullscreen #touch button:not(.stick) {min-height:36px;height:36px;flex-basis:46px}
+}
+#lab .check {margin-top:4px}
+#lab .probes {margin-bottom:8px}
+#delay {font:12px var(--mono);color:var(--quiet)}
+#delay:not([hidden]) {display:block;margin-top:10px}
+#reaction {width:100%;margin-inline:0}
+#ticks {float:right;color:var(--ice)}
+/* Anchor the sticks directly below the flight on touch devices. A changing
+   objective, notification or status must never move a finger's target. */
+@media(max-width:920px) {
+  #console:not(:fullscreen):has(.visible) {display:flex;flex-direction:column}
+  #console:not(:fullscreen) #touch {padding-block:9px}
+  #console:not(:fullscreen) #guide {order:1}
+  #console:not(:fullscreen) .bar {order:2}
+}
+@media(max-width:510px) {
+  #target {display:none}
+}

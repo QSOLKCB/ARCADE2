@@ -23,13 +23,21 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-[STEEL TEMPEST](docs/A2-007.md) is the A2-007 v0.7.0 review candidate. Cross six machine districts, collapse barricades, ride freight skiffs and disable the weather engine. Compare Classic, Enhanced and Spectacle during the same run. The Impact observatory lets you resubmit an event batch and see which consumers suppress duplicates.
+[VOID LANCER](docs/A2-008.md) is the A2-008 v0.8.0 review candidate. Fly the Meridian route in one of three ships. Evade coordinated dives, recover twelve cores and break the six guardians. The Practice observatory shows formations, attack costs and a separate escape experiment.
+
+**First sortie** — Move with WASD or the arrows and hold J to fire. The bright cockpit square is your hitbox. Hold Shift for precision. Charge K, then release through a formation. At the first guardian, break the lower relay before attacking the eye.
+
+![Aperture Six on the Meridian route](labs/lancer.png)
+
+See the [six-stage gallery](docs/A2-008-gallery.png), [adversary experiments](docs/A2-008-research.md) and [reproduction record](docs/A2-008-qualification.md). A2-009 remains on hold pending explicit owner acceptance.
+
+[STEEL TEMPEST](docs/A2-007.md) merged in [PR #10](https://github.com/QSOLKCB/ARCADE2/pull/10) at `03a20320a1d1ae1f15dc6fdc99991fb2088c5ff0`. The controller correction in `5699281` consumes a held menu direction until neutral. Its corrected v0.7.0 portable ZIP has SHA-256 `403797cf14592375ee8536acd5651a8c9eab1d0a07a041bcff0e19d7419dfcfc`. Cross six machine districts, collapse barricades, ride freight skiffs and disable the weather engine. Compare Classic, Enhanced and Spectacle during the same run. The Impact observatory lets you resubmit an event batch and see which consumers suppress duplicates.
 
 **First chain reaction** — Hold J as you advance with D. Watch the barrels behind the first crate ignite. Hold Space to climb to the gold core, then aim with the arrows while moving. Destroy every motor to wake the boss.
 
 ![Rakejaw on the Scrap Frontier](labs/tempest.png)
 
-See the [six-stage gallery](docs/A2-007-gallery.png), [impact experiments](docs/A2-007-research.md) and [reproduction record](docs/A2-007-qualification.md). A2-008 remains on hold pending explicit owner acceptance.
+See the [six-stage gallery](docs/A2-007-gallery.png), [impact experiments](docs/A2-007-research.md) and [reproduction record](docs/A2-007-qualification.md).
 
 [BREACH](docs/A2-006.md) merged in [PR #9](https://github.com/QSOLKCB/ARCADE2/pull/9) at `b8b3460a4d281d967c986f504699b9c6909224dc`. Restore the station clock across six decks, recover twelve crew recordings and disconnect the Warden. Compare three camera profiles in play. In the Director observatory, select **Compare next run** and restart to feed the same commands to both encounter schedules.
 
@@ -71,6 +79,7 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 
 | Direct link | Experiment |
 |---|---|
+| [VOID LANCER](http://127.0.0.1:8000/lancer/) | Formations, telegraphs, evasive reachability, six bosses and verified races |
 | [STEEL TEMPEST](http://127.0.0.1:8000/tempest/) | Destruction, event delivery, animation, audio priority, particle limits and verified races |
 | [BREACH](http://127.0.0.1:8000/breach/) | Camera framing, encounter scheduling, resource pressure and director-specific records |
 | [KINETIC](http://127.0.0.1:8000/kinetic/) | Environmental physics, mechanical puzzles, cell transfers, practice rewind and verified races |
@@ -80,7 +89,9 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 | [SECTOR ZERO](http://127.0.0.1:8000/platform/index.html) | Jump policy, route timing and local records |
 | [The Flow Invariant](http://127.0.0.1:8000/) | [Legacy and Flow controls](docs/A2-001.md) on the same street |
 
-Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.7.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.8.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+
+Generate a VOID LANCER recording with `bun scripts/lancer-route.js 100 lancer-master-meridian > flight.json`. Run `bun run experiments:lancer` for the complete reference flight matrix, equipment comparison and escape windows.
 
 Generate an input-only STEEL TEMPEST replay with `bun scripts/tempest-route.js 100 > tempest.json`. Import it under Replay & verification. The optional `bun run stress:tempest` benchmark uses local Chrome and the driver described in the [qualification notes](docs/A2-007-qualification.md).
 
