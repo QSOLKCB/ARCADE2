@@ -1,0 +1,283 @@
+{
+  "schemaVersion": 1,
+  "recorded": "2026-12-14",
+  "status": "pinned-survey-not-admission",
+  "donors": [
+    {
+      "repository": "QSOLKCB/GAMES",
+      "commit": "7e0a9019d07b491cffc9b698fa51acdb843c49cc",
+      "declaredLicense": "MIT",
+      "priority": "internal",
+      "mechanisms": "PIXELWARFRONT, shared/qsol-input.js; deterministic RTS and 2.5D",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "QSOLKCB/ARCADE",
+      "commit": "f29b780734a50171d55ae2f770930db8a487b31c",
+      "declaredLicense": "Apache-2.0",
+      "priority": "internal",
+      "mechanisms": "Fixed ticks, held actions, platformers, brawlers, audio",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "QSOLKCB/Games2",
+      "commit": "b6f20f534805d173f0ff9c06f3b31a0d5e9e6135",
+      "declaredLicense": "Apache-2.0",
+      "priority": "internal",
+      "mechanisms": "Circuit Vice and Blade Circuit baseline; recipient",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "QSOLKCB/VANILLAJS",
+      "commit": "a44fba969df9af058d778e92fea87824ffb574f8",
+      "declaredLicense": "Apache-2.0",
+      "priority": "internal",
+      "mechanisms": "Input, time, motion2d, navigation and existing module closure",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "QSOLKCB/FOUNDRY",
+      "commit": "366eeb755ec2dfcaad4fa8af287f48352a447064",
+      "declaredLicense": "Apache-2.0",
+      "priority": "internal",
+      "mechanisms": "Asset admission and 2.5D asset evidence; licence pending",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "KilledByAPixel/LittleJS",
+      "commit": "cee5e5254e9f2c3bdffc9aae25b8e6bca260d45f",
+      "declaredLicense": "MIT",
+      "priority": "priority",
+      "mechanisms": "Compact game loop, sprites, particles, input",
+      "licenseEvidence": {
+        "path": "LICENSE",
+        "blob": "4e83675ea797d4df437b6c85d243ed449746b1fd",
+        "status": "root-text-inspected"
+      },
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "straker/kontra",
+      "commit": "a449fcdf3b1060c35a7cfd0e897e31c0a0e36a48",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Minimal game loop and sprite architecture",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "melonjs/melonJS",
+      "commit": "db8b57a622d3ffe5db42d40b384474f0f599e35e",
+      "declaredLicense": "MIT",
+      "priority": "priority",
+      "mechanisms": "Renderer abstraction, tilemaps, cameras",
+      "licenseEvidence": {
+        "path": "LICENSE.md",
+        "blob": "d3803662347669ba91a762dee8bca380d3765265",
+        "status": "root-text-inspected"
+      },
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "pixijs/pixijs",
+      "commit": "279e1bbe570ed75f24371425715f4ec175f4f69f",
+      "declaredLicense": "MIT",
+      "priority": "priority",
+      "mechanisms": "Sprite batching, atlases and GPU pipelines",
+      "licenseEvidence": {
+        "path": "LICENSE",
+        "blob": "13f706e9d211dabcd69c80951b0f834f9c70f6c6",
+        "status": "root-text-inspected"
+      },
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "phaserjs/phaser",
+      "commit": "f23171b8caf432b53c2600fe4bfdb40a608ea08e",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Input, arcade physics, animation and cameras",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "kaplayjs/kaplay",
+      "commit": "48feb5f135d1ea5f2706f3151cf8ca7e7752b246",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Small component and gameplay APIs",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "excaliburjs/Excalibur",
+      "commit": "cb61915fc2b1faec7c4bb8379e3ffd65765bc3aa",
+      "declaredLicense": "BSD-2-Clause",
+      "priority": "candidate",
+      "mechanisms": "Collision and animation",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "mrdrbob/2b2d",
+      "commit": "8ecb173929db896ba434b8d3aa9bce4cd8a66131",
+      "declaredLicense": "MIT",
+      "priority": "priority",
+      "mechanisms": "Native WebGPU 2D renderer",
+      "licenseEvidence": {
+        "path": "LICENSE",
+        "blob": "c0692a3a8bf2819eb7e97ba4e918de464fb0316e",
+        "status": "root-text-inspected"
+      },
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "webgpu/webgpu-samples",
+      "commit": "e040ec1a20dbbe01afed30c812e825b2639cfe5b",
+      "declaredLicense": "BSD-3-Clause",
+      "priority": "candidate",
+      "mechanisms": "GPU pipelines and compute examples",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "webgpu/webgpufundamentals",
+      "commit": "f2c1c4769ee1b7676876756e7986bf8d9907c6ba",
+      "declaredLicense": "BSD-3-Clause",
+      "priority": "candidate",
+      "mechanisms": "GPU architecture examples",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "corepunch/open-rts",
+      "commit": "d5608adb8d4dc9d66aaca1eacea41fff89889784",
+      "declaredLicense": "MIT",
+      "priority": "priority",
+      "mechanisms": "Classic RTS simulation and lockstep; exclude retail data",
+      "licenseEvidence": {
+        "path": "LICENSE",
+        "blob": "9d138d645a37bc4d18601b8a0b2888696d3436c7",
+        "status": "root-text-inspected"
+      },
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "Emupedia/emupedia-game-cncjs",
+      "commit": "d3156d2cbb78f59b1e12275bda4fdc3f93d531f7",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "RTS commands and mechanics; exclude commercial material",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "trydionel/uRTS",
+      "commit": "ac4e47b592bc118774cbf5403284a8e50b2b1e28",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Compact browser RTS",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "scm-js/scm-js",
+      "commit": "d06ad8a9a01a45888beaf290ed9544dc8013a874",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Map editor concepts; no commercial maps or assets",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "tsamb/rts-tower-defence",
+      "commit": "626b07ec9605f04001f409e15b8778f754a49ced",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "RTS/tower defence mechanics",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "qiao/PathFinding.js",
+      "commit": "2904a9afba483c02b5a61eb60fefd63e9b2db78c",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Grid search algorithms",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "prettymuchbryce/easystarjs",
+      "commit": "10615147add3af46f76a5d86ee7b7e7bebf83ac5",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Incremental pathfinding",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "mourner/rbush",
+      "commit": "e59712716a84dda2e31f9b471b32faa178d8056f",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Spatial queries",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "liabru/matter-js",
+      "commit": "b8ee71cd7f9b49f53639ddaedd6254f1929bcbe5",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Rigid-body physics",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "piqnt/planck.js",
+      "commit": "35cc371a711cf8d312efa0d9fe0050a4fa789e69",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "2D physics",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "erincatto/box2d",
+      "commit": "1b7aa84014e40caeb90cd80523d08f1473a2ebbc",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "Reference collision and physics",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "deepnight/ldtk",
+      "commit": "2b7b5512f2f88fa281cb6492debbb26ead7838d4",
+      "declaredLicense": "MIT",
+      "priority": "candidate",
+      "mechanisms": "World and level editing",
+      "licenseEvidence": null,
+      "admission": "not-admitted"
+    },
+    {
+      "repository": "OpenRA/OpenRA",
+      "commit": "b70cab2b43d831039b21528ac88f46180ae02b88",
+      "declaredLicense": "GPL-3.0-only or later (exact grant pending)",
+      "priority": "reference-only",
+      "mechanisms": "Public behaviour and documentation only; no source incorporation",
+      "licenseEvidence": {
+        "path": "COPYING",
+        "blob": "e60008693e017bec1b4eb49c84be3898e26fcf2a",
+        "status": "root-text-inspected"
+      },
+      "admission": "reference-only"
+    }
+  ]
+}
