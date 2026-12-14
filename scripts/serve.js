@@ -1,5 +1,9 @@
 const root = new URL("../", import.meta.url);
 const paths = new Set([
+  "labs/tempest.png", "tempest/index.html", "tempest/style.css", "tempest/app.js", "tempest/levels.js",
+  "tempest/sim.js", "tempest/observer.js", "tempest/combat.js", "tempest/world.js", "tempest/render.js", "tempest/sound.js",
+  "tempest/art.js", "tempest/scenery.js", "tempest/input.js", "tempest/records.js", "tempest/camera.js",
+  "tempest/events.js", "tempest/animation.js", "tempest/effects.js",
   "labs/breach.png", "breach/index.html", "breach/style.css", "breach/app.js", "breach/levels.js",
   "breach/sim.js", "breach/director.js", "breach/combat.js", "breach/world.js", "breach/render.js", "breach/sound.js",
   "breach/art.js", "breach/scenery.js", "breach/input.js", "breach/records.js", "breach/camera.js",

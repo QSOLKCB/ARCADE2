@@ -23,13 +23,21 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-[BREACH](docs/A2-006.md) is the A2-006 v0.6.0 review candidate. Restore the station clock across six decks, recover twelve crew recordings and disconnect the Warden. Compare three camera profiles in play. In the Director observatory, select **Compare next run** and restart to feed the same commands to both encounter schedules.
+[STEEL TEMPEST](docs/A2-007.md) is the A2-007 v0.7.0 review candidate. Cross six machine districts, collapse barricades, ride freight skiffs and disable the weather engine. Compare Classic, Enhanced and Spectacle during the same run. The Impact observatory lets you resubmit an event batch and see which consumers suppress duplicates.
+
+**First chain reaction** — Hold J as you advance with D. Watch the barrels behind the first crate ignite. Hold Space to climb to the gold core, then aim with the arrows while moving. Destroy every motor to wake the boss.
+
+![Rakejaw on the Scrap Frontier](labs/tempest.png)
+
+See the [six-stage gallery](docs/A2-007-gallery.png), [impact experiments](docs/A2-007-research.md) and [reproduction record](docs/A2-007-qualification.md). A2-008 remains on hold pending explicit owner acceptance.
+
+[BREACH](docs/A2-006.md) merged in [PR #9](https://github.com/QSOLKCB/ARCADE2/pull/9) at `b8b3460a4d281d967c986f504699b9c6909224dc`. Restore the station clock across six decks, recover twelve crew recordings and disconnect the Warden. Compare three camera profiles in play. In the Director observatory, select **Compare next run** and restart to feed the same commands to both encounter schedules.
 
 **First lockdown** — Start Campaign, head north from Dock 04 and watch the red rings. Hold Space to target nearby threats. Move off the warning lines, press E at the cleared relay and look for the next gold bracket on the map.
 
 ![Orison station during lockdown](labs/breach.png)
 
-See the [field guide](docs/A2-006.md), [research and counterexamples](docs/A2-006-research.md) and [qualification record](docs/A2-006-qualification.md). A2-007 remains on hold pending explicit owner acceptance.
+See the [field guide](docs/A2-006.md), [research and counterexamples](docs/A2-006-research.md) and [qualification record](docs/A2-006-qualification.md).
 
 [KINETIC](docs/A2-005.md) merged in [PR #8](https://github.com/QSOLKCB/ARCADE2/pull/8) at `63385348e0d54a187e17ad5e6ce58f7904f1cc41`. Restore power across six puzzle stages, recover the blueprints, and try two bonus rooms. In Practice, rewind a jump and inspect the support and impulse readings. Race Any% or 100% Objectives with a verified local ghost.
 
@@ -63,6 +71,7 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 
 | Direct link | Experiment |
 |---|---|
+| [STEEL TEMPEST](http://127.0.0.1:8000/tempest/) | Destruction, event delivery, animation, audio priority, particle limits and verified races |
 | [BREACH](http://127.0.0.1:8000/breach/) | Camera framing, encounter scheduling, resource pressure and director-specific records |
 | [KINETIC](http://127.0.0.1:8000/kinetic/) | Environmental physics, mechanical puzzles, cell transfers, practice rewind and verified races |
 | [STREET RECKONING](http://127.0.0.1:8000/brawler/index.html) | Belt movement, buffered melee, crowd control and fighter-specific records |
@@ -71,7 +80,9 @@ Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links bac
 | [SECTOR ZERO](http://127.0.0.1:8000/platform/index.html) | Jump policy, route timing and local records |
 | [The Flow Invariant](http://127.0.0.1:8000/) | [Legacy and Flow controls](docs/A2-001.md) on the same street |
 
-Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.6.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-0.7.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important runs before moving a copy.
+
+Generate an input-only STEEL TEMPEST replay with `bun scripts/tempest-route.js 100 > tempest.json`. Import it under Replay & verification. The optional `bun run stress:tempest` benchmark uses local Chrome and the driver described in the [qualification notes](docs/A2-007-qualification.md).
 
 Run `bun run experiments:breach` for the director comparison and `bun scripts/breach-route.js 100 adaptive > breach.json` for an input-only replay. Import the file in BREACH under Replay & verification.
 
