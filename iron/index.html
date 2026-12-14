@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10151c">
+  <title>IRON FRONT · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast"><a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <a class="back" href="../labs/index.html">← All laboratories</a></header>
+  <main>
+    <div class="intro">
+      <div><small>A2-003 &nbsp;/&nbsp; RUN AND GUN</small><h1>IRON <em>FRONT</em></h1></div>
+      <p>Jump or aim high to break the Sky Wardens. Reach the east exits. <br>Shut down the Umbra Engine.</p>
+    </div>
+    <div class="layout">
+      <section aria-label="Game" id="console">
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="IRON FRONT campaign. Press Escape to start or pause." aria-describedby="quick"></canvas>
+          <div id="banner" hidden></div>
+        </div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart" title="Start a fresh run">↻ Restart</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+          <button id="expand" title="Toggle fullscreen" aria-label="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <button data-action="left" aria-label="Move left">◀</button>
+          <button data-action="right" aria-label="Move right">▶</button>
+          <button data-action="crouch">Duck</button>
+          <button data-action="jump">Jump</button>
+          <button data-action="stick" id="stick" aria-label="Hold to fire and drag to aim">Fire</button>
+        </div>
+      </section>
+      <aside aria-label="Run timing">
+        <div class="mode"><label for="runmode">Run mode</label>
+          <select id="runmode"><option value="practice">Practice</option><option value="any">Any%</option><option value="100">100%</option></select>
+        </div>
+        <p id="hint"></p>
+        <small>In-game time</small><output id="clock">00:00.000</output>
+        <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+        <div class="splits"><small>Stage splits</small><ol id="stages"></ol></div>
+        <label class="check"><input id="ghost" type="checkbox"> Show verified PB ghost</label>
+        <p id="note" role="status"></p>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Current keyboard controls"></section>
+    <div class="tools">
+      <details id="settings"><summary>Controls &amp; remapping</summary>
+        <p>Choose a key below, then press a replacement. Occupied keys swap. Esc cancels. Use two aim keys together for diagonals.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+        <p><strong>Controller</strong> · Left stick or D-pad to move and duck, right stick to aim. A jumps, B ducks, X or RT fires. Start pauses and resumes. Release controls to arm.</p>
+        <p><strong>Pointer</strong> · Hold on the scene to aim and fire. On touch, drag the Fire pad in any direction or hold its center to shoot forward.</p>
+        <label class="check"><input id="showtouch" type="checkbox"> Show touch controls</label>
+      </details>
+      <details id="replays"><summary>Replay &amp; verification</summary>
+        <p>Export a run or verify a recording before playback. Imports never submit personal bests.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+      <details id="lab"><summary>Observatory</summary>
+        <p>Hold fire and change aim while running. Compare the ticks between shots as you jump, crouch and pick up upgrades.</p>
+        <pre id="metrics"></pre>
+      </details>
+    </div>
+    <p id="guide">Shoot crates for Prism spread (P), piercing Arc (A) or health (+). Press crouch and jump together to drop through a catwalk. Jump over hazards and duck beneath high shots. Look for one secret above each route. A mode change starts a fresh run.</p>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -7,9 +7,10 @@ All milestones are proposed targets, not released versions. A2-000 is a foundati
 | v0.0.1 | A2-000 — THE ARCHAEOLOGIST | Pin, audit and rank donor mechanisms; no automatic imports |
 | v0.1.0 | A2-001 — THE FLOW INVARIANT | Playable legacy/flow comparison, continuous controls, lifecycle |
 | v0.2.0 | A2-002 — THE PLATFORM | Jumping, coyote time, variable height, committed arcs |
-| v0.3.0 | A2-003 — RUN AND GUN | Held fire, 8-way aim, crouch, cadence |
-| v0.4.0 | A2-004 — THE BRAWLER | Depth lanes, combos, guard, dodge |
-| v0.5.0 | A2-005 — THE KINETIC WORLD | Motion, collision and environmental interaction |
+| v0.2.0 extension | A2-002A — THE SPEEDRUN INVARIANT | Owner accepted, merged in [PR #4](https://github.com/QSOLKCB/ARCADE2/pull/4). SECTOR ZERO timing, splits and verified local records |
+| v0.3.0 | A2-003 — RUN AND GUN | [IRON FRONT](docs/A2-003.md) review candidate. Eight-way aim, movement, held fire, practice checkpoints and speedruns |
+| v0.4.0 | A2-004 — THE BRAWLER | STREET RECKONING. Depth lanes, combos, guard, dodge. Awaiting A2-003 owner acceptance and merge |
+| v0.5.0 | A2-005 — THE KINETIC WORLD | KINETIC. Motion, collision and environmental interaction. Awaiting A2-004 owner acceptance and merge |
 | v0.6.0 | A2-006 — THE DIRECTOR | Camera, encounters, pacing |
 | v0.7.0 | A2-007 — THE IMPACT | Animation, sound, hit feedback |
 | v0.8.0 | A2-008 — THE ADVERSARY | Enemy behaviour, fairness, bosses |
