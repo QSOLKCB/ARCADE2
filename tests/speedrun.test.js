@@ -112,3 +112,21 @@ test("invalid local PB is refused and can be replaced; blocked storage is report
  const denied={getItem:()=>null,setItem(){throw Error("quota denied");}};
  const v=await saveBest(denied,a.recording,"any");expect(v.saved).toBe(false);expect(v.reason).toBe("quota denied");expect(v.best.ticks).toBe(3289);
 });
+
+// Receipts generated from the merged A2-002A implementation at 85699bf.
+test("original SECTOR ZERO PB keys and schema-2 receipts survive observer sharing", async () => {
+  const storage = memoryStorage();
+  for (const [category, run, receipt] of [
+    ["any", await any, "ff49d0bf7e26a58ed7e091917f7ab8da75e70c3fa130e892728e7b1d7f43bbfb"],
+    ["100", await full, "fe3e4c14c3ba57aa94000b3b59c673b5e7bf0c4a6ed66c1f8c31d34ce5bd1f8f"]
+  ]) {
+    const key = "arcade2:sector-zero:pb:1:a2-002-v2:flow:" + category;
+    const raw = JSON.stringify({schema:2, rules:"a2-002-v2", profile:"flow",
+      inputs:run.recording.inputs, digest:receipt});
+    storage.setItem(key, raw);
+    const best = await loadBest(storage, "flow", category);
+    expect(best.ticks).toBe(run.state.tick);
+    expect(best.recording.digest).toBe(receipt);
+    expect(storage.getItem(key)).toBe(raw);
+  }
+});

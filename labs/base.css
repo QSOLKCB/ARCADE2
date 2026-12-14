@@ -1,0 +1,31 @@
+:root {
+  color-scheme:dark;
+  --ink:#eff2ec; --quiet:#a6b6c3; --plate:#151e28; --rim:#34414e;
+  --ember:#ff9253; --ice:#79ebd9;
+  --mono:"Liberation Mono","Courier New",monospace;
+  background:#0d131b;
+  color:var(--ink); font:16px/1.5 system-ui,sans-serif;
+}
+* {box-sizing:border-box}
+body {
+  margin:0;
+  background:linear-gradient(135deg,#1b2b3a66,transparent 45%),
+             linear-gradient(#8197a508 1px,transparent 1px) 0 0/36px 36px,
+             linear-gradient(90deg,#8197a508 1px,transparent 1px) 0 0/36px 36px;
+  min-height:100vh; padding:0 clamp(12px,3.5vw,56px);
+}
+main,.mast,footer {max-width:1310px;margin:auto}
+.mast {display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rim);padding:18px 0}
+.brand {display:flex;align-items:center;color:var(--ink);font:1000 23px/1 system-ui;letter-spacing:-.055em}
+.brand b,em {color:var(--ember)}
+.brand i {width:27px;height:23px;background:var(--ember);clip-path:polygon(0 100%,0 72%,13% 72%,13% 48%,24% 48%,24% 23%,37% 23%,37% 0,65% 0,65% 23%,78% 23%,78% 48%,90% 48%,90% 72%,100% 72%,100% 100%,68% 100%,68% 77%,33% 77%,33% 100%);margin-right:10px}
+a {color:var(--ice);text-decoration:none}
+a:hover {color:white}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible,select:focus-visible,.file:focus-within {outline:3px solid #ffe39d;outline-offset:3px}
+h1,h2 {font-weight:1000;letter-spacing:-.05em;line-height:1;margin:8px 0 0}
+h1 {font-size:clamp(36px,4.8vw,68px);transform:skew(-8deg);text-shadow:0 4px #354353}
+em {font-style:normal;text-shadow:0 4px #963b34}
+small,footer,.back {font:700 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.11em}
+small {color:var(--quiet)}
+footer {border-top:1px solid var(--rim);font-size:11px;color:var(--quiet);padding:20px 0 30px;margin-top:30px}
+@media(max-width:580px) {.back{letter-spacing:0}.mast{padding:12px 0}.brand{font-size:20px}}

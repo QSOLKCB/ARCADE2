@@ -1,11 +1,13 @@
 {
   "name": "arcade2",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "private": true,
   "type": "module",
   "scripts": {
     "test": "bun test",
     "verify": "bun run scripts/verify.js",
-    "serve": "bun run scripts/serve.js"
+    "serve": "bun run scripts/serve.js",
+    "offline": "bun run scripts/offline.js",
+    "browser": "bun run scripts/qualify.js"
   }
 }
