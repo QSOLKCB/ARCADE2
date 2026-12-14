@@ -23,7 +23,7 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 ## Status
 
-A2-000 foundation candidate: 28 pinned donor references, zero admitted code imports. No playable laboratory or release yet. See [roadmap](ROADMAP.md), [donor catalogue](DONORS.json), [excavation](docs/A2-000.md), [contracts](docs/CONTRACTS.md) and [contributor policy](AGENTS.md).
+A2-001 playable Flow laboratory candidate. A2-000 donor survey preserved. See [A2-001](docs/A2-001.md), [roadmap](ROADMAP.md), [donor catalogue](DONORS.json), [contracts](docs/CONTRACTS.md) and [contributor policy](AGENTS.md).
 
 ## Tooling
 
@@ -33,4 +33,4 @@ Bun is the default development/test runner. No npm install, external runtime dep
 bun test
 ```
 
-The current tests validate the catalogue policy, not gameplay. Browser-based runtime and offline packaging are future milestones.
+Run the local laboratory with `bun run verify` then `bun run serve`. Open http://127.0.0.1:8000/. No external runtime requests; local HTTP is required. The candidate includes gameplay and replay tests; owner review and hosted offline packaging remain open.
