@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#080e20">
+  <title>VOID LANCER · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="../iron/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <small>A2-008 &nbsp; / &nbsp; The Adversary</small>
+    <a class="back" href="../labs/index.html">← All laboratories</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>VOID <em>LANCER</em></h1>
+      <p><small>Interceptor wing &nbsp; / &nbsp; 08</small>Read the formation. Break through the fleet.</p>
+    </div>
+    <div class="layout">
+      <section id="console" aria-label="Flight console">
+        <div class="ribbon">
+          <b id="stage"></b>
+          <span id="target"></span>
+        </div>
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="Void Lancer. Press Escape to start, pause or resume." aria-describedby="quick"></canvas>
+          <div id="banner" hidden></div>
+        </div>
+        <div id="guide"><span id="objective"></span><strong id="message" role="status"></strong></div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart">↻ Restart</button>
+          <button id="sound" aria-pressed="false" title="Toggle master mute">Sound off</button>
+          <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <button data-action="move" class="stick" aria-label="Movement stick">Move</button>
+          <div class="actions">
+            <button data-action="precision">Focus</button>
+            <button data-action="speed">Speed</button>
+            <button data-action="swap">Cycle</button>
+            <button data-action="module">Pod</button>
+            <button data-action="next" class="practice">Next</button>
+          </div>
+          <div class="salvo">
+            <button data-action="missile">Missile</button>
+            <button data-action="charge">Charge</button>
+            <button data-action="fire">Fire</button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Flight plan and timing">
+        <div class="setup">
+          <div class="mode">
+            <label for="runmode">Mode</label>
+            <select id="runmode">
+              <option value="campaign">Campaign</option>
+              <option value="practice">Practice</option>
+              <option value="survival">Survival</option>
+              <option value="rush">Boss Rush</option>
+              <option value="any">Any%</option>
+              <option value="100">100% Objectives</option>
+            </select>
+          </div>
+          <div class="mode">
+            <label for="ship">Craft</label>
+            <select id="ship">
+              <option value="lancer">Lancer</option>
+              <option value="wraith">Wraith</option>
+              <option value="bastion">Bastion</option>
+            </select>
+          </div>
+          <div class="mode">
+            <label for="difficulty">Difficulty</label>
+            <select id="difficulty">
+              <option value="arcade">Arcade</option>
+              <option value="expert">Expert</option>
+              <option value="master">Master</option>
+            </select>
+          </div>
+          <select id="profile" aria-label="Combined replay profile" hidden></select>
+          <div id="briefing">
+            <b id="spec"></b>
+            <span id="pressure"></span>
+          </div>
+          <p id="hint"></p>
+          <small>Flight time</small>
+          <output id="clock" role="timer" aria-live="off">00:00.000</output>
+          <div id="competitive" hidden>
+            <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+            <label class="check"><input type="checkbox" id="ghost"> Show verified ghost</label>
+            <p id="note" role="status"></p>
+          </div>
+        </div>
+        <div class="records">
+          <div class="splits">
+            <small>Cumulative splits</small>
+            <ol id="stages"></ol>
+          </div>
+          <div id="report">
+            <small>Flight report</small>
+            <p id="field"></p>
+          </div>
+          <details id="lab">
+            <summary>Adversary observatory</summary>
+            <p id="probeHint">Use Practice for geometry overlays and the fixed escape experiment.</p>
+            <div class="practice probes">
+              <label class="check"><input type="checkbox" id="hitboxes"> Hitboxes</label>
+              <label class="check"><input type="checkbox" id="formations"> Formations</label>
+              <label class="check"><input type="checkbox" id="trajectories"> Velocity traces</label>
+              <label class="check"><input type="checkbox" id="exclusions"> Exclusions</label>
+            </div>
+            <label class="practice check"><input type="checkbox" id="path"> Escape experiment</label>
+            <label id="delay" hidden>Reaction delay <output id="ticks"></output>
+              <input id="reaction" type="range" min="0" max="65" value="15">
+            </label>
+            <canvas id="sample" width="480" height="270" hidden aria-label="Isolated evasion window"></canvas>
+            <p id="reach" role="status"></p>
+            <pre id="metrics" tabindex="0"></pre>
+          </details>
+        </div>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Keyboard controls"></section>
+    <div class="tools">
+      <details id="settings">
+        <summary>Controls &amp; accessibility</summary>
+        <div class="mode">
+          <label for="presentation">Impact</label>
+          <select id="presentation">
+            <option value="classic">Classic</option>
+            <option value="enhanced" selected>Enhanced</option>
+            <option value="spectacle">Spectacle</option>
+          </select>
+        </div>
+        <label class="check"><input id="showtouch" type="checkbox"> Touch controls</label>
+        <label class="check"><input id="shake" type="checkbox"> Camera shake</label>
+        <label class="check"><input id="flashes" type="checkbox"> Impact flashes</label>
+        <div class="sliders">
+          <label>Motion <input id="motion" type="range" min="0" max="100" value="100"></label>
+          <label>Master <input id="master" type="range" min="0" max="100" value="75"></label>
+          <label>Music <input id="music" type="range" min="0" max="100" value="50"></label>
+          <label>Effects <input id="sfx" type="range" min="0" max="100" value="80"></label>
+        </div>
+        <p>Use Sound above for master mute. Select an action and press a new key to rebind. Occupied keys swap. Escape cancels.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+      </details>
+      <details id="manual">
+        <summary>Pilot briefing</summary>
+        <dl>
+          <dt>Read the opening</dt>
+          <dd>Watch the centre of your ship. Only its small core can be hit. Slip between incoming volleys using Focus, then cross open space at full speed.</dd>
+          <dt>Follow the Meridian</dt>
+          <dd>Each sector carries two gold cores past you. Collect them on contact. Destroy the bright relay to expose each boss, then strike the heart. Breaking a wing cuts its attacks.</dd>
+          <dt>Fire control</dt>
+          <dd>Hold Fire as you fly. Hold Charge for at least 18 ticks, then release it for a lance. Pausing cancels a charge. Missiles use a separate supply. Cycle changes your primary emitter.</dd>
+          <dt>Choose your craft</dt>
+          <dd>Lancer gets a stronger charged lance. Wraith has faster thrust and stronger seekers. Bastion has a reinforced hull and higher primary power.</dd>
+          <dt>Read the difficulty</dt>
+          <dd>Budget limits simultaneous warnings and active attacks. Times use 60 ticks per second. Sweeps and columns warn for 22 extra ticks. Ordinary enemies recover for 15 ticks longer than boss parts.</dd>
+          <dd>Move the pod to guard the front or rear. A broken pod repairs itself. Recover lost power by catching it again. Focus cancels gravity drift and moves one pixel per tick.</dd>
+          <dt>Standard pad</dt>
+          <dd>Release all controls to arm. Before launch, tap up or down for mode, left or right for craft and LB or RB for difficulty. A starts, Start pauses or resumes.</dd>
+          <dd>Fly with the left stick or D-pad. RT or A fires, LT charges, B launches a missile, X cycles and Y moves the pod. Hold LB to focus. RB changes speed. Back advances in Practice.</dd>
+        </dl>
+      </details>
+      <details id="replays">
+        <summary>Replay &amp; verification</summary>
+        <p>Save the recorded inputs or play a verified recording. Imports never create a personal best. Export valued flights before moving an offline copy.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+    </div>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
