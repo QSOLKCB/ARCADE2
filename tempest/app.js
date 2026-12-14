@@ -104,14 +104,7 @@ $("manual").addEventListener("toggle",()=>{
 });
 
 function padMenu(pad,P,start) {
-  const d = pad.direction(.5);
-  const vertical = Number(d.down)-Number(d.up), horizontal = Number(d.right)-Number(d.left);
-  if (vertical || horizontal) {
-    const menu = $(vertical?"runmode":"presentation");
-    menu.selectedIndex = (menu.selectedIndex+menu.length+(vertical||horizontal)) % menu.length;
-    menu.dispatchEvent(new Event("input"));
-    menu.dispatchEvent(new Event("change"));
-  } else if (pad.pressed(P.SOUTH)) start();
+  input.padMenu(pad,P,start,$);
 }
 
 const extra = {

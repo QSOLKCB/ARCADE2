@@ -91,3 +91,18 @@ export class Controls extends Sources {
     return {x:axis(sample,bits.right,bits.left),ax,ay,held:sample.held&127,pressed:sample.pressed&127};
   }
 }
+
+// Start-menu navigation uses the same neutral-rearm policy as the session.
+export function padMenu(pad,P,start,$) {
+  const d = pad.direction(.5);
+  const vertical = Number(d.down)-Number(d.up), horizontal = Number(d.right)-Number(d.left);
+  if (vertical || horizontal) {
+    const menu = $(vertical?"runmode":"presentation");
+    menu.selectedIndex = (menu.selectedIndex+menu.length+(vertical||horizontal)) % menu.length;
+    // Consume the navigation gesture. The shared reader requires all controls
+    // to return to neutral, including after a presentation-only change.
+    pad.reset();
+    menu.dispatchEvent(new Event("input"));
+    menu.dispatchEvent(new Event("change"));
+  } else if (pad.pressed(P.SOUTH)) start();
+}

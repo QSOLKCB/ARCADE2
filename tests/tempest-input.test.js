@@ -1,6 +1,6 @@
 import {test,expect} from "bun:test";
 import {GamepadReader,BUTTON as P} from "../vendor/games/qsol-input.js";
-import {Controls,KEYS} from "../tempest/input.js";
+import {Controls,KEYS,padMenu} from "../tempest/input.js";
 import {B,box} from "../tempest/levels.js";
 import {createCamera,playerCenter,kick,shakeOffset} from "../tempest/camera.js";
 
@@ -189,4 +189,64 @@ test("standard pad starts neutral, preserves quick taps and retires a replaced I
   poll();
   expect(pad.lost).toBe(true);
   expect(c.frame()).toEqual(idle);
+});
+
+test("Tempest menu advances once per neutral-rearmed D-pad or stick gesture",()=>{
+  const device = {id:"A",index:0,connected:true,mapping:"standard",
+    axes:[0,0,0,0],buttons:Array(16).fill(0)};
+  const pad = new GamepadReader({source:()=>[device]});
+  const events = [];
+  const menu = (id,length,selectedIndex) => ({length,selectedIndex,
+    dispatchEvent:e=>events.push(id+":"+e.type)});
+  const menus = {runmode:menu("mode",5,0),presentation:menu("impact",3,1)};
+  let starts = 0;
+  const poll = () => {
+    pad.poll();
+    if (pad.armed) padMenu(pad,P,()=>starts++,id=>menus[id]);
+  };
+  const sample = (buttons=[],axes=[0,0,0,0],count=1) => {
+    device.buttons.fill(0);
+    for (const b of buttons) device.buttons[b]=1;
+    device.axes=axes;
+    for (let n=0;n<count;n++) poll();
+  };
+  sample([P.RIGHT],undefined,6); // held on connection
+  expect(menus.presentation.selectedIndex).toBe(1);
+  sample();
+  sample([P.RIGHT],undefined,6);
+  expect(menus.presentation.selectedIndex).toBe(2);
+  expect(events).toEqual(["impact:input","impact:change"]);
+  sample([P.RIGHT,P.SOUTH],undefined,4);
+  expect(starts).toBe(0);
+  sample([P.LEFT],undefined,4); // no neutral between opposite directions
+  expect(menus.presentation.selectedIndex).toBe(2);
+  sample();
+  sample([],[-1,0,0,0],6);
+  expect(menus.presentation.selectedIndex).toBe(1);
+  sample();
+  sample([],[1,0,0,0],6);
+  expect(menus.presentation.selectedIndex).toBe(2);
+  sample();
+  sample([P.RIGHT],undefined,6);
+  expect(menus.presentation.selectedIndex).toBe(0);
+  sample();
+  sample([P.DOWN,P.RIGHT],undefined,6); // preserve vertical priority
+  expect(menus.runmode.selectedIndex).toBe(1);
+  expect(menus.presentation.selectedIndex).toBe(0);
+  sample();
+  sample([P.UP],undefined,6);
+  expect(menus.runmode.selectedIndex).toBe(0);
+  device.connected=false;
+  poll();
+  device.connected=true;
+  device.id="B";
+  sample([P.RIGHT],undefined,6);
+  expect(menus.presentation.selectedIndex).toBe(0);
+  sample();
+  sample([P.LEFT],undefined,6);
+  expect(menus.presentation.selectedIndex).toBe(2);
+  sample();
+  sample([P.SOUTH],undefined,6);
+  expect(starts).toBe(1);
+  expect(events.length).toBe(14);
 });

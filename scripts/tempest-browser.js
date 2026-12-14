@@ -190,6 +190,16 @@ await checkBrowser(async (page,base,context)=>{
   await pad();
   await pad([15]);
   assert.equal(await page.inputValue("#presentation"),"spectacle");
+  for (let n=0;n<5;n++) await pad([15]);
+  assert.equal(await page.inputValue("#presentation"),"spectacle");
+  await pad([15,0]);
+  assert.equal(await status(),"Ready");
+  await pad();
+  for (let n=0;n<6;n++) await pad([],[-1,0,0,0]);
+  assert.equal(await page.inputValue("#presentation"),"enhanced");
+  await pad();
+  for (let n=0;n<6;n++) await pad([],[1,0,0,0]);
+  assert.equal(await page.inputValue("#presentation"),"spectacle");
   await pad();
   await pad([0]);
   assert.equal(await status(),"Running");
