@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0c131f">
+  <title>Arcade Foundry · ARCADE2</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="brand" href="../labs/index.html" title="All ARCADE2 laboratories">
+    <svg width="39" height="38" viewBox="0 0 40 38" fill="currentColor" aria-hidden="true">
+      <path d="M1 28 17 1h20l-4 7H21L9 28zM13 28l10-17h8l-3 5h-4l-2 4h3l-5 8z"/>
+      <path d="M4 31h23l10-17v13l-6 10H1z" fill="#ffaf54"/>
+    </svg>
+    <span>ARCADE<strong>FOUNDRY</strong></span>
+  </a>
+  <div class="identity">
+    <input id="project" maxlength="48" aria-label="Project name" title="Rename project" autocomplete="off" spellcheck="false">
+    <small><span id="engine"></span> · <span id="saved"></span></small>
+  </div>
+  <nav aria-label="Project" id="files">
+    <button id="new" data-icon="plus">New</button>
+    <button id="open" data-icon="folder">Open</button>
+    <button id="duplicate" data-icon="copy" title="Duplicate project">Duplicate</button>
+    <button id="save" data-icon="save" title="Save locally (Ctrl S)">Save</button>
+    <button id="load" data-icon="in">Import</button>
+    <button id="export" data-icon="out" title="Export project JSON">Export</button>
+    <input id="import" type="file" accept=".json,application/json" hidden>
+  </nav>
+  <button id="help" data-icon="help" title="Shortcuts and help (?)"></button>
+  <button id="play" data-icon="play" class="primary" title="Playtest this level (F5)">Playtest</button>
+  <button id="edit" data-icon="back" class="primary" hidden>Return to editor</button>
+</header>
+<main>
+  <aside id="left" aria-label="Level and entity navigation">
+    <section class="levels">
+      <div class="heading">
+        <h2>Levels <span class="count" id="levelCount"></span></h2>
+        <div class="row">
+          <button id="removeLevel" data-icon="delete" title="Remove level"></button>
+          <button id="copyLevel" data-icon="copy" title="Duplicate level"></button>
+          <button id="addLevel" data-icon="plus" title="New level"></button>
+        </div>
+      </div>
+      <div id="levels"></div>
+    </section>
+    <div class="tabs">
+      <button id="tools" data-icon="tiles">Palette</button>
+      <button id="tree" data-icon="stack">Objects</button>
+    </div>
+    <div id="list"></div>
+    <p id="tip"></p>
+  </aside>
+  <section id="workspace" aria-label="Workspace">
+    <div class="toolbar">
+      <button id="undo" data-icon="undo" title="Undo (Ctrl Z)"></button>
+      <button id="redo" data-icon="redo" title="Redo (Ctrl Shift Z)"></button>
+      <i></i>
+      <button id="select" data-icon="pointer" title="Select and move (V)"></button>
+      <button id="pan" data-icon="pan" title="Pan (H)"></button>
+      <button id="snap" data-icon="grid" title="Toggle grid snapping (G)"></button>
+      <select id="grid" aria-label="Grid spacing">
+        <option value="1">1 px</option>
+        <option value="8" selected>8 px</option>
+        <option value="16">16 px</option>
+      </select>
+      <i></i>
+      <button id="copy" data-icon="copy" title="Copy selection (Ctrl C)"></button>
+      <button id="paste" data-icon="paste" title="Paste (Ctrl V)"></button>
+      <button id="delete" data-icon="delete" title="Delete selection"></button>
+      <div class="spacer"></div>
+      <button id="less" data-icon="minus" title="Zoom out (-)"></button>
+      <span id="zoom"></span>
+      <button id="more" data-icon="plus" title="Zoom in (+)"></button>
+      <button id="fit" data-icon="fit" title="Fit level (0)"></button>
+    </div>
+    <div class="workspace-top">
+      <span id="mode"></span><strong id="sceneName"></strong><span class="spacer"></span><span id="dimensions"></span>
+    </div>
+    <div class="stage">
+      <canvas id="scene" tabindex="0" aria-label="Level canvas"></canvas>
+      <div id="notice" role="alert" hidden></div>
+    </div>
+    <div id="transport" hidden>
+      <button id="pause" data-icon="pause">Pause</button>
+      <button id="restart" data-icon="redo">Restart</button>
+      <span id="tick"></span><progress id="clock" value="0" max="1"></progress>
+      <button id="overlay" data-icon="fit" title="Toggle collision overlay">Hitboxes</button>
+    </div>
+    <div class="info-row">
+      <span id="cursor"></span><div class="spacer"></div><span id="summary"></span>
+    </div>
+    <section class="report">
+      <div class="heading">
+        <h2 id="reportTitle">Checks</h2>
+        <button id="observer" data-icon="pulse">Observatory</button>
+      </div>
+      <div id="checks"></div>
+    </section>
+  </section>
+  <aside id="right" aria-label="Properties">
+    <div class="tabs">
+      <button id="inspect">Inspector</button>
+      <button id="tune">Tuning</button>
+      <button id="art">Colour</button>
+    </div>
+    <div id="panel"></div>
+  </aside>
+  <aside id="deck" hidden>
+    <h2 id="session"></h2>
+    <div id="instructions"></div>
+    <div class="rule"></div>
+    <h2>Custom recording</h2>
+    <p id="verify" role="status"></p>
+    <button id="replayExport" data-icon="out">Export recording</button>
+    <button id="replayLoad" data-icon="in">Verify &amp; replay</button>
+    <input id="replayImport" type="file" accept=".json,application/json" hidden>
+    <p>Verification requires this exact project and compiler. Official records are disabled.</p>
+    <div class="rule"></div>
+    <h2>Run data</h2>
+    <pre id="metrics"></pre>
+  </aside>
+</main>
+<footer>
+  <b>ARCADE2</b><span id="status" role="status">Starting</span><span class="spacer"></span>
+  <span id="history"></span><span id="fingerprint"></span>
+</footer>
+<dialog id="newProject">
+  <form id="createForm">
+    <div class="heading"><h1>New project</h1><button type="button" data-close data-icon="close" title="Close"></button></div>
+    <label>Name<input id="name" maxlength="48" required autocomplete="off"></label>
+    <label>Target lab<select id="lab"></select></label>
+    <p>Start with a floor, spawn and exit. Open the library for playable examples.</p>
+    <button id="create" class="primary">Create project</button>
+  </form>
+</dialog>
+<dialog id="library">
+  <div class="heading"><h1>Project library</h1><button data-close data-icon="close" title="Close"></button></div>
+  <h2>Original templates</h2>
+  <div id="templates"></div>
+  <h2>On this device</h2>
+  <div id="local"></div>
+</dialog>
+<dialog id="research">
+  <div class="heading"><h1>Creator observatory</h1><button data-close data-icon="close" title="Close"></button></div>
+  <pre id="data"></pre>
+</dialog>
+<dialog id="shortcuts">
+  <div class="heading"><h1>Workbench guide</h1><button data-close data-icon="close" title="Close"></button></div>
+  <h2>Build</h2>
+  <p>Choose a palette tool and click inside the level to place it. Select an object or find it under Objects. Resize with the handles, or set exact pixel coordinates in Inspector. Deselect to rename the level or change its width.</p>
+  <div id="gestures"></div>
+  <h2>Test</h2>
+  <p>Playtest starts a fresh fixed-tick run of this level. Escape pauses the run. Return to the editor for changes, then start another run to try them. A successful check confirms structure only.</p>
+  <h2>Keep your work</h2>
+  <p>Local storage can be unavailable or cleared. Export project JSON and matching recordings for portable backups. Import only reads Foundry project data.</p>
+  <a href="../labs/index.html">Back to all laboratories</a>
+</dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>

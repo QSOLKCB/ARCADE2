@@ -13,21 +13,33 @@ const box=([x,y,w,h])=>({x:x*U,y:y*U,w:w*U,h:h*U});
 const item=([x,y],type)=>({...box([x,y,12,12]),type,active:true});
 export const overlap=(a,b)=>a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;
 const playerBox=p=>({x:p.x,y:p.y,w:W,h:H});
-const solidBoxes=s=>[...LEVELS[s.level].solids.map(box),...s.crates.filter(c=>c.hp>0),...(s.keys.some(k=>k.active)?[box(LEVELS[s.level].exit)]:[])];
-const liftBox=s=>({...box(LEVELS[s.level].lift.slice(0,4)),x:s.liftX});
+// A Foundry session binds one compiled room to its own state. Never swap
+// campaign tables or motor profiles, even briefly during an A/B playtest.
+const level=s=>s.room??LEVELS[s.level];
+const solidBoxes=s=>[...level(s).solids.map(box),...s.crates.filter(c=>c.hp>0),...(s.keys.some(k=>k.active)?[box(level(s).exit)]:[])];
+const liftBox=s=>level(s).lift&&({...box(level(s).lift),x:s.liftX});
 const weapon=()=>new WeaponTimer({magazineSize:LIMIT,reserve:0,interval:8*DT});
 function load(s,n){
- const l=LEVELS[n];s.level=n;s.localTick=0;s.p={x:l.spawn[0]*U,y:l.spawn[1]*U,vx:0,vy:0,grounded:true,facing:1,coyote:0,buffer:0,bufferAt:-1,inv:0};
+ s.level=n;const l=level(s);s.localTick=0;s.p={x:l.spawn[0]*U,y:l.spawn[1]*U,vx:0,vy:0,grounded:true,facing:1,coyote:0,buffer:0,bufferAt:-1,inv:0};
  s.keys=l.keys.map(k=>item(k,"key"));
  s.crates=l.crates.map(c=>({...box([...c,16,16]),hp:2}));
- s.pickups=[item(l.secret,"secret"),item([l.width-100,338],"health")];
+ s.pickups=s.room?l.secrets.map(c=>item(c,"secret")):[item(l.secret,"secret"),item([l.width-100,338],"health")];
  s.enemies=[...l.robots.map(([x,y,lo,hi])=>({...box([x,y,16,22]),lo:lo*U,hi:hi*U,dir:1,hp:2,turret:false})),...l.turrets.map(([x,y])=>({...box([x,y,16,22]),hp:3,turret:true}))];
- s.bullets=[];s.incoming=[];s.liftX=l.lift[0]*U;s.weapon=weapon();
+ s.bullets=[];s.incoming=[];s.liftX=l.lift?l.lift[0]*U:null;s.weapon=weapon();
+}
+function initial(profile,room){
+ const s={rules:RULES,profile,tick:0,hp:6,ammo:160,score:0,shots:0,hits:0,jumps:0,lastJumpDelay:-1,coyoteJumps:0,bufferedJumps:0,secrets:0,ended:null};
+ if(room)s.room=room;
+ load(s,0);
+ if(room)s.p.grounded=grounded(s.p,solidBoxes(s),liftBox(s));
+ return s;
 }
 export function create(profile="flow"){
  if(!Object.hasOwn(PROFILES,profile))throw Error("invalid platform profile");
- const s={rules:RULES,profile,tick:0,hp:6,ammo:160,score:0,shots:0,hits:0,jumps:0,lastJumpDelay:-1,coyoteJumps:0,bufferedJumps:0,secrets:0,ended:null};
- load(s,0);return s;
+ return initial(profile);
+}
+export function createRoom(room){
+ return initial("foundry",room);
 }
 // Continuous axis sweep with strict overlap on the other axis. Stops at exact
 // contact even if the requested displacement crosses a thin obstacle.
@@ -43,7 +55,7 @@ export function sweep(a,delta,axis,solids){
 }
 function grounded(p,solids,lift){
  const a=playerBox(p);
- return sweep(a,1,"y",[...solids,lift])===0;
+ return sweep(a,1,"y",lift?[...solids,lift]:solids)===0;
 }
 function hurt(s){
  if(s.p.inv)return;
@@ -60,18 +72,20 @@ function projectile(s,b,targets){
   if(target&&target.hp>0){target.hp--;s.hits++;if(!target.hp){s.score+=100;if(s.crates.includes(target))s.pickups.push({...item([0,0],"ammo"),x:target.x,y:target.y});}}
   return false;
  }
- return b.ttl>0&&b.x>=0&&b.x<LEVELS[s.level].width*U;
+ return b.ttl>0&&b.x>=0&&b.x<level(s).width*U;
 }
 export function step(s,i){
  if(!inputOK(i))throw Error("invalid platform input");
  if(s.ended)return;
- const p=s.p,l=LEVELS[s.level],c=PROFILES[s.profile],held=b=>Boolean(i.held&b),edge=b=>Boolean(i.pressed&b);
+ const p=s.p,l=level(s),c=s.room?.motor??PROFILES[s.profile],held=b=>Boolean(i.held&b),edge=b=>Boolean(i.pressed&b);
  s.tick++;s.localTick++;if(p.inv)p.inv--;
  const solids=solidBoxes(s),oldLift=liftBox(s);
- const phase=s.localTick%(l.lift[4]*2*2),offset=phase<=l.lift[4]*2?phase:l.lift[4]*4-phase;
- s.liftX=(l.lift[0]*U)+offset*(U/2);
+ if(oldLift){
+  const phase=s.localTick%(l.lift[4]*2*2),offset=phase<=l.lift[4]*2?phase:l.lift[4]*4-phase;
+  s.liftX=(l.lift[0]*U)+offset*(U/2);
+  if(p.y+H===oldLift.y&&p.x<oldLift.x+oldLift.w&&p.x+W>oldLift.x)p.x+=sweep(playerBox(p),s.liftX-oldLift.x,"x",solids);
+ }
  const lift=liftBox(s);
- if(p.y+H===oldLift.y&&p.x<oldLift.x+oldLift.w&&p.x+W>oldLift.x)p.x+=sweep(playerBox(p),lift.x-oldLift.x,"x",solids);
  p.grounded=grounded(p,solids,lift);
  if(p.grounded)p.coyote=c.coyote+1;
  if(edge(B.jump)){p.buffer=c.buffer+1;p.bufferAt=s.tick;}
@@ -94,7 +108,7 @@ export function step(s,i){
  const nx=clamp(p.x+dx,0,l.width*U-W);p.vx=nx-p.x===next.vx?next.vx:0;p.x=nx;
  const want=climb?(Number(held(B.down))-Number(held(B.up)))*384:-next.vy;
  // The lift is one-way; ceilings and walls are fully solid.
- const vertical=want>0?[...solids,lift]:solids;
+ const vertical=want>0&&lift?[...solids,lift]:solids;
  const dy=sweep(playerBox(p),want,"y",vertical);
  const ny=Math.max(0,p.y+dy);p.vy=ny-p.y===want?want:0;p.y=ny;
  p.grounded=grounded(p,solids,lift);
@@ -124,8 +138,9 @@ export function step(s,i){
   k.active=false;if(k.type==="secret"){s.secrets++;s.score+=500;}else if(k.type==="health")s.hp=Math.min(6,s.hp+2);else s.ammo=Math.min(240,s.ammo+24);
  }
  if(!s.ended&&!s.keys.some(k=>k.active)&&overlap(playerBox(p),box(l.exit))){
-  s.score+=1000;if(s.level===LEVELS.length-1)s.ended="won";else{ s.hp=Math.min(6,s.hp+1);s.ammo=Math.max(120,s.ammo);load(s,s.level+1);}
+  s.score+=1000;if(s.room||s.level===LEVELS.length-1)s.ended="won";else{ s.hp=Math.min(6,s.hp+1);s.ammo=Math.max(120,s.ammo);load(s,s.level+1);}
  }
+ if(s.room&&p.y>=l.height*U)s.ended="lost";
  if(!s.ended&&s.tick>=LIMIT)s.ended="limit";
 }
 export function snapshot(s){const {weapon,...rest}=s;return {...rest,weapon:weapon.snapshot()};}
