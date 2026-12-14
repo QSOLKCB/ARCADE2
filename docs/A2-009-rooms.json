@@ -1,0 +1,64 @@
+[
+  {
+    "id": "afterlight",
+    "compiler": "arcade2.foundry/1",
+    "rules": "a2-002-v2/room-1",
+    "projectHash": "b2dfa524f47a5dc27e7747a15b76fec7519e0a86ac508d3cdeda13c985c5f627",
+    "compiledHash": "2271b0a4a8f59cdf04e0a7b5a9fa7e7ac68a368dfc986f9de68104c00fa0dbba",
+    "diagnostics": [],
+    "recordings": [
+      {
+        "level": "skyline",
+        "tick": 841,
+        "hash": "3ff97264da5e27b09fa9c48b1c8e5b2e854d86d096b81a53b331480135ba1ae5",
+        "result": "ab306609a33bd5e5b0130cbecc40a42faae814f80519884cac1c7645341e1ea1",
+        "ended": "won"
+      },
+      {
+        "level": "ferry",
+        "tick": 610,
+        "hash": "e4ef4a31ef380bc0650eecd03ac160991c944748f362a0b5926c475d62753b32",
+        "result": "d60fc07df0ee7dad307ce9769b4b777ab60707b7c282570c38eb5c5deb586b5d",
+        "ended": "won"
+      },
+      {
+        "level": "apex",
+        "tick": 188,
+        "hash": "927c6e2a0effce33531d7256d9179e2cdd2b76597e3a88d83dcfc0358ae621f2",
+        "result": "6c772beb8aeee1cd3324d665616c02f1f4dbc17493ebb73b9eb105c97322bdc2",
+        "ended": "won"
+      }
+    ]
+  },
+  {
+    "id": "relay",
+    "compiler": "arcade2.foundry/1",
+    "rules": "a2-005-v1/room-1",
+    "projectHash": "a76dcd6767b8f80ff4c399cb38e5e2f5699f0f5eacacf37bc1ca7acb3c1701bc",
+    "compiledHash": "a8071279230dd7f0a8c7962229866851c06fe5303da7821c12ba01645e94a2e2",
+    "diagnostics": [],
+    "recordings": [
+      {
+        "level": "port",
+        "tick": 759,
+        "hash": "55001ada891801aa88662ce987d564fe92e24958a554a1adcf6c8237aac186c9",
+        "result": "40e7077388e9395c028fb72869b5af11e0e49aa69ba9942afefe29796ed4af44",
+        "ended": "won"
+      },
+      {
+        "level": "span",
+        "tick": 362,
+        "hash": "61896079f11a8494bdde614866a72a6d81c28a5d89a3ba5e3b4119c5d5a4c090",
+        "result": "3011fc8665888d2f994b343120144f880380afb2f411b8289e2874d4bfcd080e",
+        "ended": "won"
+      },
+      {
+        "level": "current",
+        "tick": 280,
+        "hash": "18f2c893e8c6aa97048655aae5f4b0f3af59bdf51670f339879921aebed59c44",
+        "result": "88ea1a1de4d40b6cb9643c5cf74e22312064fb023438b9340b202230d4600081",
+        "ended": "won"
+      }
+    ]
+  }
+]
