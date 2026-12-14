@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#090f16">
+  <title>BREACH · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="../iron/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <small>A2-006 &nbsp; / &nbsp; The Director</small>
+    <a class="back" href="../labs/index.html">← All laboratories</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>BREACH</h1>
+      <p><small>Orison Station</small> <span>Restore the relays. Recover the lost recordings. Escape the Warden.</span></p>
+    </div>
+    <div class="layout">
+      <section id="console" aria-label="Game">
+        <div class="ribbon">
+          <b id="stage"></b>
+          <span id="room"></span>
+          <span id="evidence"></span>
+          <label class="check"><input type="checkbox" id="map" checked> Map</label>
+        </div>
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="BREACH. Escape starts, pauses or resumes play." aria-describedby="quick"></canvas>
+          <div id="banner" hidden></div>
+        </div>
+        <div id="guide">
+          <span id="objective"></span>
+          <strong id="prompt"></strong>
+          <span id="story" role="status"></span>
+        </div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart">↻ Restart</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+          <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <button data-action="move" class="stick" aria-label="Movement stick">Move</button>
+          <div class="actions">
+            <button data-action="use">Use</button>
+            <button data-action="swap">Swap</button>
+            <button data-action="dash">Dash</button>
+            <button data-action="next" class="practice">Next</button>
+          </div>
+          <button data-action="aim" class="stick" aria-label="Aim and fire stick">Aim<br>Fire</button>
+        </div>
+      </section>
+      <aside aria-label="Mission controls and timing">
+        <div class="setup">
+          <div class="mode">
+            <label for="runmode">Mode</label>
+            <select id="runmode" title="Changing mode resets the run">
+              <option value="campaign">Campaign</option>
+              <option value="practice">Practice</option>
+              <option value="survival">Survival</option>
+              <option value="any">Any%</option>
+              <option value="100">100% Objectives</option>
+            </select>
+          </div>
+          <div class="mode">
+            <label for="profile">Director</label>
+            <select id="profile" title="Changing director resets the run">
+              <option value="authored">Authored</option>
+              <option value="adaptive">Adaptive</option>
+            </select>
+          </div>
+          <div class="mode">
+            <label for="camera">Camera</label>
+            <select id="camera">
+              <option value="director">Director</option>
+              <option value="follow">Follow</option>
+              <option value="fixed">Fixed</option>
+            </select>
+          </div>
+          <p id="hint"></p>
+          <small>Mission time</small>
+          <output id="clock" role="timer" aria-live="off">00:00.000</output>
+          <div id="competitive" hidden>
+            <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+            <label class="check"><input id="ghost" type="checkbox"> Show verified ghost</label>
+            <p id="note" role="status"></p>
+          </div>
+        </div>
+        <div class="records">
+          <div class="splits"><small>Cumulative splits</small><ol id="stages"></ol></div>
+          <div id="telemetry">
+            <small>Field report</small>
+            <p id="field"></p>
+          </div>
+          <details id="lab">
+            <summary>Director observatory</summary>
+            <label class="check"><input type="checkbox" id="compare"> Compare next run</label>
+            <p>Restart to feed both directors the same commands. The other route can diverge or end earlier. Only the selected run can earn a record.</p>
+            <pre id="metrics"></pre>
+          </details>
+        </div>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Keyboard controls"></section>
+    <div class="tools">
+      <details id="settings">
+        <summary>Controls &amp; effects</summary>
+        <label class="check"><input id="showtouch" type="checkbox"> Touch controls</label>
+        <label class="check"><input id="shake" type="checkbox"> Camera shake</label>
+        <label class="check"><input id="flashes" type="checkbox"> Impact flashes</label>
+        <div class="audio">
+          <label>Music <input id="music" type="range" min="0" max="100" value="50"></label>
+          <label>Effects <input id="sfx" type="range" min="0" max="100" value="75"></label>
+        </div>
+        <p>Select an action and press a key. Occupied keys swap. Esc cancels.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+        <p><b>Standard pad</b> · Release all controls to arm. At the start, tap up or down to select a mode, left or right to select a director. A starts. Start pauses and resumes.</p>
+        <p>Move with the left stick or D-pad. Aim with the right stick. RT fires, X operates, Y swaps, A dashes. Back selects the next Practice deck.</p>
+      </details>
+      <details id="manual">
+        <summary>Field guide</summary>
+        <dl>
+          <dt>Traverse a deck</dt>
+          <dd>Reboot both relays in either order. Defeat the guards before you operate a relay. Find the access card and clear the last chamber to unlock the airlock. Stand on the airlock and press Use to leave.</dd>
+          <dt>Read the map</dt>
+          <dd>White marks your position. Purple marks relays, gold the card, orange a deck task and pale blue a log. Red marks a closed gate or a hostile. The grey exit turns cyan when cleared. Gold brackets show the suggested next stop.</dd>
+          <dt>Release the locks</dt>
+          <dd>On deck 2, hold Use at each VENT until clean. On deck 3, operate FUSE and then GRID. On deck 4, fire on all three nests. On deck 5, set the clock in order from 03 to 17 to 00.</dd>
+          <dd>On deck 6, disconnect the Warden’s shields when prompted. Use DAWN on the left, then DUSK on the right.</dd>
+          <dt>Recover the recordings</dt>
+          <dd>Explore the side rooms for two logs on each deck. Collect both before leaving to qualify for 100% Objectives.</dd>
+          <dt>Defend the station</dt>
+          <dd>Hold Fire for the nearest visible hostile or aim with the arrows. Click and drag on the scene to fire toward the cursor. On touch, slide the two pads to move and fire independently.</dd>
+          <dd>Dash through danger while moving. The long bar turns blue when Dash is ready. The short cyan bar shows your shield.</dd>
+          <dd>Spark has unlimited charge. Prism spends ammunition for a spread. Visit a workbench or repair station to trade a cell for an upgrade or healing.</dd>
+          <dt>Change the view</dt>
+          <dd>Fixed frames a room, Follow tracks your position and Director looks ahead and widens for encounters. Switch cameras at any time. Changing mode or director starts a fresh run.</dd>
+          <dt>Compare the directors</dt>
+          <dd>Authored runs the standard sequence. At activation, Adaptive may remove one ordinary threat or add one mite. Each budget then stays fixed. Open the observatory to inspect decisions, warnings and refusals.</dd>
+        </dl>
+      </details>
+      <details id="replays">
+        <summary>Replay &amp; verification</summary>
+        <p>Save your run or watch a verified BREACH replay. Imported runs cannot set personal bests. Keep exports if you change browser or portable folder.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+    </div>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
