@@ -1,5 +1,8 @@
 const root = new URL("../", import.meta.url);
 const paths = new Set([
+  "labs/brawler.png", "brawler/index.html", "brawler/style.css", "brawler/app.js", "brawler/levels.js",
+  "brawler/actions.js", "brawler/sim.js", "brawler/world.js", "brawler/combat.js", "brawler/moves.js",
+  "brawler/input.js", "brawler/render.js", "brawler/sprites.js", "brawler/scenery.js", "brawler/records.js", "brawler/sound.js",
   "index.html", "style.css", "app.js",
   "labs/index.html", "labs/base.css", "labs/gallery.css", "labs/flow.png", "labs/platform.png", "labs/iron.png", "labs/resistance.png",
   "platform/index.html", "platform/style.css", "platform/app.js", "platform/sim.js", "platform/speedrun.js", "platform/levels.js",

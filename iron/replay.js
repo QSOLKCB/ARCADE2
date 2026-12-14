@@ -3,7 +3,8 @@ import {reconstruct, recordStore} from "../core/speedrun.js";
 // Each campaign supplies an explicit schema and its own simulation. No implicit
 // migration of score evidence, profiles, objectives or frame formats.
 export function campaignRecords({simulation, profiles, schema: SCHEMA, lab: LAB,
-  frame, eligible, LEVELS, CATEGORIES, RECORD_VERSION, MAX_RECORD_BYTES, extra = () => ({})}) {
+  frame, eligible, LEVELS, CATEGORIES, RECORD_VERSION, MAX_RECORD_BYTES, extra = () => ({}),
+  playbackOnly = ["practice"], title = "IRON FRONT"}) {
   const {create, step, digest, validInput, LIMIT, RULES} = simulation;
   const fields = ["schema", "lab", "rules", "profile", "category", "inputs", "digest"];
 
@@ -34,7 +35,7 @@ export function campaignRecords({simulation, profiles, schema: SCHEMA, lab: LAB,
 
   function identity({rules, profile, category}) {
     if (rules !== RULES || !profiles.includes(profile) ||
-        (category !== "practice" && !CATEGORIES.includes(category))) throw Error("invalid replay identity");
+        (!playbackOnly.includes(category) && !CATEGORIES.includes(category))) throw Error("invalid replay identity");
     return {schema: SCHEMA, lab: LAB, rules, profile, category};
   }
 
@@ -48,7 +49,7 @@ export function campaignRecords({simulation, profiles, schema: SCHEMA, lab: LAB,
   async function check(recording) {
     if (!exact(recording, fields) || recording.lab !== LAB || recording.schema !== SCHEMA ||
         typeof recording.digest !== "string" || !/^[0-9a-f]{64}$/.test(recording.digest)) {
-      throw Error("invalid IRON FRONT replay");
+      throw Error("invalid " + title + " replay");
     }
     const checked = {...identity(recording), inputs: copyInputs(recording.inputs), digest: recording.digest};
     const state = create(checked.profile, checked.category);

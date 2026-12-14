@@ -87,3 +87,42 @@ export function recordStore(recordKey, verifyRun, tooLarge) {
 
   return {loadBest, saveBest};
 }
+
+// Losslessly count consecutive equal samples only at the browser storage boundary.
+// Each lab supplies its own prefix, exact field order, frame validator and bounds.
+// Exports and the shared PB verifier continue to use uncompressed recordings.
+export function compactStorage(storage, {prefix, frame, simulation, MAX_RECORD_BYTES}) {
+  return {
+    setItem(key, raw) {
+      const {inputs, ...header} = JSON.parse(raw);
+      const runs = [];
+      for (const sample of inputs) {
+        const row = runs.at(-1);
+        if (row && frame.every((key,i) => row[i+1] === sample[key])) row[0]++;
+        else runs.push([1,...frame.map(key => sample[key])]);
+      }
+      storage.setItem(key, prefix + JSON.stringify({...header,inputs:runs}));
+    },
+    getItem(key) {
+      const raw = storage.getItem(key);
+      if (!raw?.startsWith(prefix) || raw.length > MAX_RECORD_BYTES) return raw;
+      try {
+        const {inputs:runs, digest, ...header} = JSON.parse(raw.slice(prefix.length));
+        if (!Array.isArray(runs) || runs.length > simulation.LIMIT) return raw;
+        const inputs = [];
+        for (const row of runs) {
+          if (!Array.isArray(row) || row.length !== frame.length + 1) return raw;
+          const n = row[0], sample = {};
+          for (const [i,key] of frame.entries()) sample[key] = row[i+1];
+          if (!Number.isInteger(n) || n < 1 || inputs.length+n > simulation.LIMIT ||
+              !simulation.validInput(sample)) return raw;
+          for (let j=0;j<n;j++) inputs.push(sample);
+        }
+        return JSON.stringify({...header,inputs,digest});
+      } catch {
+        // Leave a corrupt entry invalid and replaceable by the verified PB store.
+        return raw;
+      }
+    }
+  };
+}

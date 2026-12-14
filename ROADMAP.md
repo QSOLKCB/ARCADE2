@@ -9,8 +9,8 @@ All milestones are proposed targets, not released versions. A2-000 is a foundati
 | v0.2.0 | A2-002 — THE PLATFORM | Jumping, coyote time, variable height, committed arcs |
 | v0.2.0 extension | A2-002A — THE SPEEDRUN INVARIANT | Owner accepted, merged in [PR #4](https://github.com/QSOLKCB/ARCADE2/pull/4). SECTOR ZERO timing, splits and verified local records |
 | v0.3.0 | A2-003 — RUN AND GUN | [IRON FRONT Classic](docs/A2-003.md) merged in [PR #5](https://github.com/QSOLKCB/ARCADE2/pull/5). Three stages and schema 3 records |
-| v0.3.1 | A2-003A — THE RESISTANCE | [IRON FRONT expansion](docs/A2-003A.md) in review. Rotary aim, seven stages, rescue routes, equipment choices and separate records |
-| v0.4.0 | A2-004 — THE BRAWLER | STREET RECKONING. Depth lanes, combos, guard, dodge. Awaiting A2-003A owner acceptance and merge |
+| v0.3.1 | A2-003A — THE RESISTANCE | [IRON FRONT expansion](docs/A2-003A.md) merged in [PR #6](https://github.com/QSOLKCB/ARCADE2/pull/6). Rotary aim, seven stages, rescue routes and equipment choices |
+| v0.4.0 | A2-004 — THE BRAWLER | [STREET RECKONING](docs/A2-004.md) review candidate. Three fighters, six stages, survival, buffered combat and fighter-specific records |
 | v0.5.0 | A2-005 — THE KINETIC WORLD | KINETIC. Motion, collision and environmental interaction. Awaiting A2-004 owner acceptance and merge |
 | v0.6.0 | A2-006 — THE DIRECTOR | Camera, encounters, pacing |
 | v0.7.0 | A2-007 — THE IMPACT | Animation, sound, hit feedback |

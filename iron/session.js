@@ -1,6 +1,6 @@
 import {FixedClock} from "../vendor/vanillajs/time.js";
 
-// Both editions keep their own simulation, bindings, audio, art and replay
+// Each campaign keeps its own simulation, bindings, audio, art and replay
 // identity. The fixed clock, device lifecycle and PB admission stay shared.
 export function play({simulation, input, levels, presentation, sound, records, lab, extra}) {
   const {Controls, KEYS} = input;
@@ -51,7 +51,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
     best = null;
     splits();
     $("note").textContent = "";
-    if (category === "practice") return;
+    if (!records.CATEGORIES.includes(category)) return;
     try {
       const record = await loadBest(storage, profile, category);
       if (rev !== revision) return;
@@ -64,7 +64,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
   }
 
   function finish() {
-    if (playback || state.category === "practice" || state.ended !== "won") return;
+    if (playback || !records.CATEGORIES.includes(state.category) || state.ended !== "won") return;
     if (!eligible(state, state.category)) {
       $("note").textContent = extra?.missed(state) ?? ("100% missed · " + state.secrets + " of 3 secrets");
       return;
@@ -97,7 +97,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
 
   function clear() {
     controls.clear();
-    extra?.shop.clear();
+    extra?.shop?.clear();
     pad.reset();
     document.querySelectorAll("[data-action]").forEach(el => el.classList.remove("active"));
   }
@@ -106,7 +106,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
     ++generation;
     running = false;
     sound.playing?.(false);
-    extra?.shop.enable(false);
+    extra?.shop?.enable(false);
     if (binding) binding.button.textContent = names[binding.action] + " · " + keyLabel(binding.action);
     binding = null;
     clock.setPaused(true);
@@ -125,7 +125,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
     const profile = $("profile");
     if (profile && replay) profile.value = replay.profile;
     state = create(profile?.value ?? "flow", category);
-    extra?.shop.close();
+    extra?.shop?.close();
     extra?.onReset(state);
     playback = replay;
     inputs = [];
@@ -196,16 +196,17 @@ export function play({simulation, input, levels, presentation, sound, records, l
     refocus();
   };
 
-  const names = {...extra?.names, left:"Move left", right:"Move right", jump:"Jump", crouch:"Crouch", fire:"Fire",
+  const names = input.NAMES ?? {...extra?.names, left:"Move left", right:"Move right", jump:"Jump", crouch:"Crouch", fire:"Fire",
     aimUp:"Aim up", aimLeft:"Aim left", aimDown:"Aim down", aimRight:"Aim right"};
   function keyLabel(action) {
     if (action === "pause") return "Esc";
     const code = Object.keys(controls.bindings).find(k => controls.bindings[k] === action);
-    return ({ArrowUp:"↑", ArrowDown:"↓", ArrowLeft:"←", ArrowRight:"→"})[code] || code.replace(/^(Key|Digit)/, "");
+    return input.labels?.[code] || ({ArrowUp:"↑", ArrowDown:"↓", ArrowLeft:"←", ArrowRight:"→"})[code] || code.replace(/^(Key|Digit)/, "");
   }
   function bindings() {
     $("mapping").replaceChildren(...Object.entries(names).map(([action, name]) => {
       const button = document.createElement("button");
+      button.dataset.bind = action;
       button.textContent = name + " · " + keyLabel(action);
       button.onclick = () => {
         pause("Press a new key");
@@ -290,6 +291,9 @@ export function play({simulation, input, levels, presentation, sound, records, l
     pad.poll();
     if (running && pad.lost) { pause("Controller disconnected"); return; }
     if (pad.pressed(BUTTON.START)) { toggle(); return; }
+    if (!running && !binding && !playback && (!state.tick || complete()) && pad.armed && document.hasFocus()) {
+      extra?.padMenu?.(pad, BUTTON, start);
+    }
     if (running && !playback) {
       if (state.armoury) extra.shop.pad(pad,BUTTON);
       else controls.controller(pad,BUTTON);
@@ -343,7 +347,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
 
   function tick() {
     const input = playback ? playback.inputs[inputs.length] :
-      state.armoury ? extra.shop.sample() : controls.frame(playerCenter(state));
+      state.armoury ? extra.shop.sample() : controls.frame(playerCenter?.(state));
     const {level, tick, shots, hits, gun, hp, jumps, deaths, secrets, lastShot, armoury,
            secondaryShots, keys, rescues} = state;
     const reason = armoury && input.order > 0 ? extra.shop.reason(state, input.order) : "";
@@ -368,7 +372,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
       finish();
     }
   }
-  let lastFrame, lastTick, lastTrace, lastFrameWasShop;
+  let lastFrame, lastTick, lastTrace, lastFrameWasShop, lastView;
   function frame(now) {
     poll();
     if (running && last !== null) dropped += clock.advance(Math.max(0, now-last)/1000, tick).dropped;
@@ -377,6 +381,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
     if (state !== lastFrame || state.tick !== lastTick || lastTrace !== trace) {
       if (!state.armoury || state !== lastFrame || !lastFrameWasShop) {
         const view = snapshot(state);
+        lastView = view;
         render(ctx, view, ghostAt(trace, state.tick, state.level));
         extra?.present(view);
       }
@@ -388,7 +393,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
     }
     if ($("lab").open) {
       const s = state, p = s.p;
-      $("metrics").textContent = [
+      $("metrics").textContent = extra?.metrics?.(lastView, dropped, pad) ?? [
         "Tick      " + s.tick + " / " + LIMIT, "Dropped   " + dropped.toFixed(3) + " s",
         "Velocity  " + (p.vx/U).toFixed(2) + " px/tick", "Aim       " + p.ax + ", " + p.ay,
         "Shot gap  " + (shotGap ?? "—") + " ticks", "Shots     " + s.shots, "Hits      " + s.hits,
