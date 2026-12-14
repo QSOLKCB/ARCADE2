@@ -25,6 +25,8 @@ Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arc
 
 [STREET RECKONING](docs/A2-004.md) is the A2-004 v0.4.0 review candidate. Fight through six districts as Juno, Raven or Titan. Recover the twelve missing tapes to expose the blackout. Try Survival, or race a verified personal best in Any% or 100% Objectives.
 
+See the [qualification record](docs/A2-004-qualification.md) for replay hashes, clean-archive reproduction and outstanding hardware checks.
+
 **First fight** — Pick Juno in Practice and press Escape to start. Use WASD to line up your feet with the nearest opponent. Hold J for two punches and tap K to finish. Step up or down to evade the next attack. Press E next to a loose item to take it, then E again to throw it.
 
 ![Juno on the rain-slick streets of Neon District](labs/brawler.png)
