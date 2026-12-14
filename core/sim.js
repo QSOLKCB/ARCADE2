@@ -14,7 +14,7 @@ export function config(profile,tuning={}){
 const targets=[{x:330,z:0},{x:510,z:1},{x:690,z:-1},{x:850,z:0},{x:1070,z:1},{x:1300,z:-1},{x:1510,z:0}];
 export function create(profile="flow",tuning={}){
  const c=config(profile,tuning);
- return {profile,c,tick:0,body:createBody2D({x:80*SCALE,grounded:true}),z:0,facing:1,hp:5,dash:0,cooldown:0,buffer:0,bufferAt:-1,lastJumpDelay:-1,lastShotTick:-1,shots:0,hits:0,jumps:0,clear:false,ended:false,weapon:new WeaponTimer({magazineSize:LIMIT,reserve:0,interval:c.cadence/HZ}),bullets:[],enemies:targets.map((e,i)=>({...e,id:i,hp:3,phase:i*19})),incoming:[],inv:0,flash:0};
+ return {profile,c,tick:0,body:createBody2D({x:80*SCALE,grounded:true}),z:0,facing:1,crouched:false,hp:5,dash:0,cooldown:0,buffer:0,bufferAt:-1,lastJumpDelay:-1,lastShotTick:-1,shots:0,hits:0,jumps:0,clear:false,ended:false,weapon:new WeaponTimer({magazineSize:LIMIT,reserve:0,interval:c.cadence/HZ}),bullets:[],enemies:targets.map((e,i)=>({...e,id:i,hp:3,phase:i*19})),incoming:[],inv:0,flash:0};
 }
 export function validInput(i){return i&&Number.isInteger(i.x)&&Math.abs(i.x)<=127&&Number.isInteger(i.held)&&i.held>=0&&i.held<=63&&Number.isInteger(i.pressed)&&i.pressed>=0&&i.pressed<=63;}
 const approach=(a,b,s)=>a<b?Math.min(a+s,b):Math.max(a-s,b);
@@ -25,6 +25,7 @@ export function step(s,i){
  const held=b=>Boolean(i.held&b),edge=b=>Boolean(i.pressed&b);
  if(s.inv)s.inv--;if(s.cooldown)s.cooldown--;if(s.flash)s.flash--;
  if(i.x)s.facing=Math.sign(i.x);
+ s.crouched=held(B.crouch);
  if(edge(B.dash)&&!s.cooldown){s.dash=9;s.cooldown=48;}
  if(edge(B.jump)){s.buffer=c.buffer+1;s.bufferAt=t;}
  const jump=s.buffer>0&&s.body.grounded&&!held(B.crouch);

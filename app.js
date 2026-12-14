@@ -9,7 +9,7 @@ const status=s=>$("status").textContent=s;
 function clear(){input.clear();pad.reset();pointers.clear();}
 function pause(message="Paused"){running=false;clock.setPaused(true);clear();status(message);}
 function reset(){generation++;pause("Ready");clock.reset();state=create(profile,tuning);records=[];playing=null;dropped=0;$("receipt").textContent="";showProfile();}
-function start(){if(bind)return;if(state.ended||playing){reset();}clear();running=true;clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
+function start(){if(bind)return;if(state.ended||(playing&&records.length>=playing.inputs.length)){reset();}generation++;clear();running=true;clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
 function showProfile(){
  $("legacy").setAttribute("aria-pressed",String(profile==="legacy"));$("flow").setAttribute("aria-pressed",String(profile==="flow"));
  $("profile").textContent=profile==="legacy"?"Press for each shot, slower turns and committed jump.":"Hold to fire, tighter braking, buffered and variable-height jumps.";
@@ -31,7 +31,7 @@ $("bind").onclick=()=>{pause("Press a new key");bind=$("action").value;};
 $("resetkeys").onclick=()=>{bind=null;input.bindings={...DEFAULT_KEYS};pause();bindings();};
 window.addEventListener("keydown",e=>{
  if(bind&&!e.repeat){e.preventDefault();if(e.code!=="Escape"){input.bindings[e.code]=bind;input.key(e.code,true,false,false);bindings();}bind=null;status("Ready");return;}
- if(e.code==="Escape"&&!e.repeat){e.preventDefault();if(running)pause();else start();return;}
+ if(e.code==="Escape"){if(!e.repeat){e.preventDefault();if(running)pause();else start();}return;}
  if(!Object.hasOwn(input.bindings,e.code))return;
  if(!editable(e)&&running)e.preventDefault();
  input.key(e.code,true,e.repeat,running&&!editable(e)&&!playing);
@@ -48,7 +48,6 @@ function attach(el,a){el.addEventListener("pointerdown",e=>{if(!running||playing
 for(const el of document.querySelectorAll("[data-action]"))attach(el,el.dataset.action);
 attach(canvas,"fire");
 function poll(){
- let pads=[];try{pads=navigator.getGamepads?.()||[];}catch{}
  pad.poll();if(pad.lost&&running){pause("Controller disconnected");return;}
  if(pad.pressed(P.START)){if(running)pause();else start();return;}
  if(!running||playing)return;
@@ -60,10 +59,11 @@ $("sound").onclick=async()=>{try{audio??=new AudioContext();await audio.resume()
 function beep(freq){if(!sound||audio?.state!=="running")return;const o=audio.createOscillator(),g=audio.createGain(),t=audio.currentTime;o.type="triangle";o.frequency.setValueAtTime(freq,t);o.frequency.exponentialRampToValueAtTime(freq/2,t+.045);g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+.05);o.connect(g).connect(audio.destination);o.start(t);o.stop(t+.06);}
 function tick(){
  if(!running)return;
- if(playing&&records.length>=playing.inputs.length){pause("Replay complete");playing=null;return;}
+ if(playing&&records.length>=playing.inputs.length){pause("Replay complete");return;}
  const i=playing?playing.inputs[records.length]:input.sample(),shots=state.shots,hits=state.hits;
  records.push(i);step(state,i);if(state.shots>shots)beep(130);if(state.hits>hits)beep(350);
- if(state.ended){pause(state.clear?"Street cleared":state.hp<=0?"Run lost":"Time limit");playing=null;}
+ if(state.ended){pause(state.clear?"Street cleared":state.hp<=0?"Run lost":"Time limit");}
+ else if(playing&&records.length===playing.inputs.length)pause("Replay complete");
 }
 $("export").onclick=async()=>{
  pause("Exporting replay");const g=generation,s=state;const r={schema:1,profile,tuning:{...tuning},inputs:records.slice(),digest:await digest(s)};
@@ -86,7 +86,7 @@ function render(){
  for(let i=0;i<20;i++){const x=i*96-cam;rect(x,294,3,9,"#e3b565");}
  const entities=[...state.enemies.filter(e=>e.hp>0).map(e=>({...e,z:e.z*256,enemy:true})),{x:px,z:state.z,player:true}].sort((a,b)=>a.z-b.z);
  for(const e of entities){const x=e.x-cam,y=346+e.z/8,alt=e.player?py:0;ctx.globalAlpha=.4;ctx.fillStyle="#000";ctx.beginPath();ctx.ellipse(x,y,15,5,0,0,Math.PI*2);ctx.fill();ctx.globalAlpha=1;
- if(e.player){const h=(input.held&B.crouch)?20:34,walk=Math.abs(state.body.vx)>0?Math.sin(state.tick*.5)*5:0;rect(x-10,y-alt-h,20,h-9,state.inv&&state.tick%6<3?"#f2cd87":"#63dccc");rect(x-7,y-alt-h-8,14,12,"#d7f1e8");rect(x-9+walk,y-alt-10,7,10,"#426e76");rect(x+2-walk,y-alt-10,7,10,"#426e76");rect(x+(state.facing>0?6:-25),y-alt-h+8,19,6,"#c2cad2");if(state.flash)rect(x+state.facing*23-4,y-alt-h+5,8,10,"#ffeab1");}
+ if(e.player){const h=state.crouched?20:34,walk=Math.abs(state.body.vx)>0?Math.sin(state.tick*.5)*5:0;rect(x-10,y-alt-h,20,h-9,state.inv&&state.tick%6<3?"#f2cd87":"#63dccc");rect(x-7,y-alt-h-8,14,12,"#d7f1e8");rect(x-9+walk,y-alt-10,7,10,"#426e76");rect(x+2-walk,y-alt-10,7,10,"#426e76");rect(x+(state.facing>0?6:-25),y-alt-h+8,19,6,"#c2cad2");if(state.flash)rect(x+state.facing*23-4,y-alt-h+5,8,10,"#ffeab1");}
  else{rect(x-13,y-31,26,26,"#aa694f");rect(x-10,y-38,20,10,"#d5ad6a");rect(x-7,y-33,14,4,"#ffe290");rect(x-14,y-45,e.hp*9,3,"#f2bd6a");}
  }
  for(const b of state.bullets)rect(b.x-cam,346+b.z/8-b.y-22,12,3,"#9dfff2");
