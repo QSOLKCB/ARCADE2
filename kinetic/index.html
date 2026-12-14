@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0a181d">
+  <title>KINETIC · ARCADE2</title>
+  <link rel="stylesheet" href="../labs/base.css">
+  <link rel="stylesheet" href="../iron/style.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="mast">
+    <a class="brand" href="../labs/index.html"><i></i>ARCADE<b>2</b></a>
+    <small>A2-005 &nbsp;/&nbsp; The Kinetic World</small>
+    <a class="back" href="../labs/index.html">← All laboratories</a>
+  </header>
+  <main>
+    <div class="intro">
+      <h1>KIN<em>ETIC</em></h1>
+      <p id="campaignGoal">Restart the clockwork core.<br>Trace the power lines and recover six lost blueprints.</p>
+      <p id="bonusGoal" hidden>Repair the workshop.<br>Reroute the current and deliver the cargo.</p>
+    </div>
+    <div class="layout">
+      <section id="console" aria-label="Game">
+        <div class="ribbon">
+          <b id="stage"></b>
+          <span id="plans"></span>
+          <label class="check"><input type="checkbox" id="map"> Map</label>
+        </div>
+        <div id="screen">
+          <canvas id="world" width="480" height="270" tabindex="0" aria-label="Kinetic. Press Escape to start, pause or resume." aria-describedby="quick"></canvas>
+          <div id="banner" hidden></div>
+        </div>
+        <div id="guide">
+          <span id="objective"></span>
+          <strong id="prompt"></strong>
+        </div>
+        <div class="bar">
+          <button id="start" class="primary">▶ Start run</button>
+          <button id="restart">↻ Restart</button>
+          <button id="sound" aria-pressed="false">Sound off</button>
+          <button id="expand" aria-label="Toggle fullscreen" title="Toggle fullscreen">⛶</button>
+          <span id="status" role="status">Ready</span>
+        </div>
+        <div id="touch" aria-label="Touch controls">
+          <div class="move">
+            <button data-action="left" aria-label="Move left">◀</button>
+            <button data-action="right" aria-label="Move right">▶</button>
+            <button class="assist" data-action="reset">Reset</button>
+            <button class="practice" data-action="rewind">Rewind</button>
+            <button class="practice" data-action="next">Next stage</button>
+          </div>
+          <div class="actions">
+            <button data-action="use">Use</button>
+            <button data-action="drop">Drop</button>
+            <button data-action="run">Run</button>
+            <button data-action="jump">Jump</button>
+          </div>
+        </div>
+      </section>
+      <aside aria-label="Run settings and timing">
+        <div class="setup">
+          <select id="profile" hidden aria-label="Profile"><option value="operator">Operator</option></select>
+          <div class="mode">
+            <label for="runmode">Mode</label>
+            <select id="runmode" title="Changing mode resets the run">
+              <option value="campaign">Campaign</option>
+              <option value="practice">Practice</option>
+              <option value="challenge">Challenge</option>
+              <option value="any">Any%</option>
+              <option value="100">100% Objectives</option>
+            </select>
+          </div>
+          <p id="hint"></p>
+          <small>In-game time</small>
+          <output id="clock" role="timer" aria-live="off">00:00.000</output>
+          <div id="competitive" hidden>
+            <div class="pb"><span>Personal best</span><output id="best">—</output></div>
+            <label class="check"><input id="ghost" type="checkbox"> Show verified ghost</label>
+            <p id="note" role="status"></p>
+          </div>
+        </div>
+        <div class="records">
+          <details id="lab"><summary>Physics observatory</summary><pre id="metrics"></pre></details>
+          <div class="splits"><small>Cumulative splits</small><ol id="stages"></ol></div>
+          <div id="workshop" hidden>
+            <small>Workshop rules</small>
+            <p>You have one cell in Split Current. In Double Freight, one switch routes two deliveries. Reset starts the current room again.</p>
+            <p>You can export your solution and replay it in the observatory.</p>
+          </div>
+          <div class="practice">
+            <small>Practice station</small>
+            <p>Use a station to save a checkpoint. Touching a live hazard brings you back there. Use the station again to restore it. Rewind restores up to 180 snapshots. Reset starts the stage again.</p>
+            <p id="history"></p>
+          </div>
+        </div>
+      </aside>
+    </div>
+    <section id="quick" aria-label="Keyboard controls"></section>
+    <div class="tools">
+      <details id="settings">
+        <summary>Controls &amp; sound</summary>
+        <label class="check"><input id="showtouch" type="checkbox"> Touch controls</label>
+        <div class="audio">
+          <label>Music <input id="music" type="range" min="0" max="100" value="50"></label>
+          <label>Effects <input id="sfx" type="range" min="0" max="100" value="75"></label>
+        </div>
+        <p>Select an action and press a key. Occupied keys swap. Esc cancels. Run defaults to left Shift.</p>
+        <div id="mapping"></div>
+        <button id="defaults">Reset keys</button>
+        <p><b>Standard pad</b> · Release all controls to arm. Before play, move up or down to pick a mode, then press A. Start pauses and resumes.</p>
+        <p>D-pad or left stick to move. A jumps, RB runs, X operates, B drops. Y resets the stage. In Practice, LB rewinds and Back advances to the next stage.</p>
+      </details>
+      <details id="manual">
+        <summary>Operator’s guide</summary>
+        <dl>
+          <dt>Find the circuit</dt>
+          <dd>Follow the wires. Amber means waiting, mint means powered. Use a switch once to flip it. Keep a weight on a plate to hold it down.</dd>
+          <dt>Move cargo</dt>
+          <dd>Walk into a crate to push it. Use a cell or socket to pick up power, then use an empty socket to plug it in. Drop cells only on a fixed floor or ledge outside a doorway.</dd>
+          <dt>Reach the upper route</dt>
+          <dd>Run and hold Jump to travel farther. Look above each stage for a blueprint. A check mark means you have this stage’s print. Run through cracked barriers and avoid glowing red machinery.</dd>
+          <dt>Recover</dt>
+          <dd>In Campaign, walk through a station to save your progress. You can also use a station to save. A hazard or another use of the lit station restores the local puzzle. Reset starts the whole stage again.</dd>
+          <dd>In Practice, use the station to save manually. Hold Rewind to restore up to three seconds. Next stage cycles through all six stages.</dd>
+          <dd>In speedruns, a reset, rewind or stage change command disqualifies the run.</dd>
+        </dl>
+      </details>
+      <details id="replays">
+        <summary>Replay &amp; verification</summary>
+        <p>Save the run or watch a verified KINETIC recording. Imported replays cannot set personal bests. Keep exported files if you change browsers or move a portable copy.</p>
+        <button id="export">Export JSON</button>
+        <label class="file">Import replay<input id="import" type="file" accept=".json,application/json"></label>
+        <p id="receipt" role="status"></p>
+      </details>
+    </div>
+  </main>
+  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Local records</footer>
+  <script src="../vendor/games/qsol-input.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

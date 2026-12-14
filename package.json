@@ -1,6 +1,6 @@
 {
   "name": "arcade2",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,9 @@
     "serve": "bun run scripts/serve.js",
     "offline": "bun run scripts/offline.js",
     "browser": "bun run scripts/qualify.js",
+    "browser:kinetic": "bun run scripts/kinetic-browser.js",
+    "audio:kinetic": "bun run scripts/kinetic-audio.js",
+    "experiments:kinetic": "bun run scripts/kinetic-experiments.js",
     "browser:brawler": "bun run scripts/brawler-browser.js",
     "audio:brawler": "bun run scripts/brawler-audio.js"
   }
