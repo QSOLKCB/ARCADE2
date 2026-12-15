@@ -34,7 +34,7 @@ function approach({p,enemies,items,category,gate}, previous) {
   return [x,y,Math.abs(dx) > 42 ? B.kick : B.light];
 }
 
-function choose(view,previous) {
+export function choose(view,previous) {
   const {p,enemies,buffer} = view;
   const [x,y,button] = approach(view,previous);
   if (p.down || p.stun || p.heldBy) return [x,y,0];

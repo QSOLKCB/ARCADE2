@@ -1,6 +1,7 @@
 const root = new URL("../", import.meta.url);
 const paths = new Set([
-  "labs/foundry.png","foundry/index.html","foundry/style.css","foundry/app.js","foundry/ui.js",
+  "labs/cabinet.js","core/surface.js",
+  "labs/armada.png","labs/foundry.png","foundry/index.html","foundry/style.css","foundry/app.js","foundry/ui.js",
   "foundry/canvas.js","foundry/scene.js","foundry/adapters.js","foundry/data.js","foundry/schema.js",
   "foundry/examples.js","foundry/history.js","foundry/transport.js","foundry/storage.js","foundry/replay.js",
   "labs/lancer.png", "lancer/index.html", "lancer/style.css", "lancer/app.js", "lancer/levels.js",

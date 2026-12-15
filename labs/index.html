@@ -3,88 +3,125 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#10151c">
-  <title>ARCADE2 · Choose a laboratory</title>
+  <meta name="theme-color" content="#0a101a">
+  <title>ARCADE2 · Generation I · v1.0.0</title>
   <link rel="stylesheet" href="base.css">
   <link rel="stylesheet" href="gallery.css">
+  <script src="../vendor/games/qsol-input.js" defer></script>
+  <script type="module" src="cabinet.js"></script>
 </head>
 <body>
-  <header class="mast"><span class="brand"><i></i>ARCADE<b>2</b></span><small>QSOL-IMC &nbsp; / &nbsp; Generation I</small></header>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 20 20"><path fill="currentColor" stroke="none" d="M4 2l14 8-14 8z"/></symbol>
+    <symbol id="pad" viewBox="0 0 24 24"><path d="M8 6h8c4 0 5 5 6 11 0 3-3 4-5 2l-3-3h-4l-3 3c-2 2-5 1-5-2 1-6 2-11 6-11zM6 11h4m-2-2v4m7-1h.1m2.4-2h.1"/></symbol>
+    <symbol id="keyboard" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM6 9h.1m4 0h.1m4 0h.1m4 0h.1M6 12h.1m4 0h.1m4 0h.1m4 0h.1M8 15h8"/></symbol>
+    <symbol id="touch" viewBox="0 0 24 24"><path d="M8 16V6a2 2 0 0 1 4 0v5l7 1c1 .3 1.5 1 1.5 2L19 21H9l-6-7 1-1c.6-.6 1.2-.4 2 .2l2 1.5M4 8a6 6 0 1 1 12 0"/></symbol>
+    <symbol id="mouse" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="6"/><path d="M12 6v4"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M2 5q6-2 10 1 4-3 10-1v14q-6-2-10 1-4-3-10-1zM12 6v14"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l3-9 5 18 3-12 2 3h4"/></symbol>
+    <symbol id="edit" viewBox="0 0 24 24"><path d="m3 21 1-5L18 2l4 4L8 20zM14 6l4 4m-5 11h8"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12m0-12L6 18"/></symbol>
+    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="library" viewBox="0 0 24 24"><path d="M2 3h8v8H2zM14 3h8v8h-8zM2 15h8v7H2zM14 15h8v7h-8z" fill="currentColor" stroke="none"/></symbol>
+  </svg>
+  <header class="mast">
+    <div class="brand"><i></i>ARCADE<b>2</b></div>
+    <small>Generation I <b>v1.0.0</b></small>
+    <nav aria-label="Cabinet">
+      <button id="observatory" title="Research directory (O)" aria-haspopup="dialog"><svg><use href="#pulse"/></svg>Observatory</button>
+      <button id="workshop" title="Open Arcade Foundry"><svg><use href="#edit"/></svg>Foundry</button>
+    </nav>
+  </header>
   <main>
-    <h1>CHOOSE A <em>LAB</em></h1>
-    <section aria-label="Playable laboratories">
-      <a class="feature" href="../foundry/index.html">
-        <img src="foundry.png" width="480" height="270" alt="">
-        <div><small>A2-009 &nbsp;/&nbsp; The Creator</small>
-          <h2>ARCADE<br>FOUNDRY</h2><p>Build a skyline course or wire a cargo puzzle. Play your room, tune its physics and verify the run.</p>
-          <span>Open workbench &nbsp;▶</span>
+    <article id="spotlight" aria-label="Selected laboratory" hidden>
+      <img alt="" id="art" src="lancer.png" width="480" height="270">
+      <div id="feature">
+        <div id="type"><span id="genre"></span><span id="length"></span></div>
+        <h1 aria-live="polite"></h1>
+        <p id="story"></p>
+        <div id="devices"></div>
+        <div class="actions">
+          <button class="launch" id="startGame"><svg><use href="#play"/></svg><span>Play game</span></button>
+          <button id="guide" aria-haspopup="dialog" title="Modes and controls (G)"><svg><use href="#book"/></svg>Game guide</button>
         </div>
-      </a>
-      <a href="../lancer/index.html">
-        <img src="lancer.png" width="480" height="270" alt="">
-        <div><small>A2-008 &nbsp;/&nbsp; The Adversary</small>
-          <h2>VOID<br>LANCER</h2><p>Slip through the carrier screen. Choose a ship and recover twelve lost cores on the Meridian run.</p>
-          <span>Launch sortie &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../tempest/index.html">
-        <img src="tempest.png" width="480" height="270" alt="">
-        <div><small>A2-007 &nbsp;/&nbsp; The Impact</small>
-          <h2>STEEL<br>TEMPEST</h2><p>Take the high road through six machine districts. Break the storm motors and bring down the weather engine.</p>
-          <span>Enter the storm &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../breach/index.html">
-        <img src="breach.png" width="480" height="270" alt="">
-        <div><small>A2-006 &nbsp;/&nbsp; The Director</small>
-          <h2>BREACH</h2><p>Orison has sealed its crew inside. Restart six decks, recover the missing logs and face the Warden.</p>
-          <span>Board Orison &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../kinetic/index.html">
-        <img src="kinetic.png" width="480" height="270" alt="">
-        <div><small>A2-005 &nbsp;/&nbsp; The Kinetic World</small>
-          <h2>KINETIC</h2><p>Restart a city of machines. Route power, shift counterweights and recover six lost blueprints.</p>
-          <span>Enter the garden &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../brawler/index.html">
-        <img src="brawler.png" width="480" height="270" alt="">
-        <div><small>A2-004 &nbsp;/&nbsp; The Brawler</small>
-          <h2>STREET<br>RECKONING</h2><p>Take back the airwaves. Pick a fighter, break through six districts and recover the missing tapes.</p>
-          <span>Choose fighter &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../resistance/index.html">
-        <img src="resistance.png" width="480" height="270" alt="">
-        <div><small>A2-003A &nbsp;/&nbsp; The Resistance</small>
-          <h2>IRON FRONT · THE RESISTANCE</h2><p>Master rotary aim and free the crew in a seven-stage rescue mission.</p>
-          <span>Play campaign &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../iron/index.html">
-        <img src="iron.png" width="480" height="270" alt="">
-        <div><small>A2-003 &nbsp;/&nbsp; Run and gun</small>
-          <h2>IRON FRONT CLASSIC</h2><p>Play the original three stages and revisit schema 3 replays.</p>
-          <span>Play now &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../platform/index.html">
-        <img src="platform.png" width="480" height="270" alt="">
-        <div><small>A2-002 &nbsp;/&nbsp; Platform</small>
-          <h2>SECTOR ZERO</h2><p>Find six keycards, ride the lifts and race a verified personal best.</p>
-          <span>Play &nbsp;▶</span>
-        </div>
-      </a>
-      <a href="../index.html">
-        <img src="flow.png" width="960" height="420" alt="">
-        <div><small>A2-001 &nbsp;/&nbsp; Flow</small>
-          <h2>THE FLOW INVARIANT</h2><p>Clear a drone patrol and compare two control profiles on the same street.</p>
-          <span>Play &nbsp;▶</span>
-        </div>
-      </a>
+      </div>
+    </article>
+    <section aria-labelledby="heading">
+      <div class="heading">
+        <h2 id="heading"><svg><use href="#library"/></svg>Library</h2>
+        <small>9 games <b>+</b> 1 editor</small>
+        <div id="hint"><kbd>← ↑ ↓ →</kbd> Browse <kbd>Enter</kbd> Play <kbd>G</kbd> Guide <kbd>O</kbd> Research</div>
+      </div>
+      <div class="shelf">
+        <a href="../lancer/index.html" data-game="lancer" aria-current="true">
+          <div class="cover"><img src="lancer.png" alt="" width="480" height="270"></div>
+          <strong>Void Lancer</strong><small>Space shooter</small>
+        </a>
+        <a href="../tempest/index.html" data-game="tempest">
+          <div class="cover"><img src="tempest.png" alt="" width="480" height="270"></div>
+          <strong>Steel Tempest</strong><small>Run &amp; gun</small>
+        </a>
+        <a href="../brawler/index.html" data-game="brawler">
+          <div class="cover"><img src="brawler.png" alt="" width="480" height="270"></div>
+          <strong>Street Reckoning</strong><small>Beat ’em up</small>
+        </a>
+        <a href="../kinetic/index.html" data-game="kinetic">
+          <div class="cover"><img src="kinetic.png" alt="" width="480" height="270"></div>
+          <strong>Kinetic</strong><small>Puzzle platformer</small>
+        </a>
+        <a href="../breach/index.html" data-game="breach">
+          <div class="cover"><img src="breach.png" alt="" width="480" height="270"></div>
+          <strong>Breach</strong><small>Twin-stick shooter</small>
+        </a>
+        <a href="../resistance/index.html" data-game="resistance">
+          <div class="cover"><img src="armada.png" alt="" width="480" height="270"></div>
+          <strong>Iron Front <span>· The Resistance</span></strong><small>Tactical action</small>
+        </a>
+        <a href="../iron/index.html" data-game="iron">
+          <div class="cover"><img src="iron.png" alt="" width="480" height="270"></div>
+          <strong>Iron Front Classic</strong><small>Run &amp; gun</small>
+        </a>
+        <a href="../platform/index.html" data-game="platform">
+          <div class="cover"><img src="platform.png" alt="" width="480" height="270"></div>
+          <strong>Sector Zero</strong><small>Action platformer</small>
+        </a>
+        <a href="../index.html" data-game="flow">
+          <div class="cover"><img src="flow.png" alt="" width="960" height="420"></div>
+          <strong>The Flow Invariant</strong><small>Control lab</small>
+        </a>
+        <a href="../foundry/index.html" data-game="foundry">
+          <div class="cover"><img src="foundry.png" alt="" width="480" height="270"></div>
+          <strong>Arcade Foundry</strong><small>Creative workspace</small>
+        </a>
+      </div>
     </section>
   </main>
-  <footer>QSOL-IMC &nbsp; / &nbsp; 60 Hz &nbsp; / &nbsp; Canvas 2D &nbsp; / &nbsp; Offline play</footer>
+  <footer><span>QSOL-IMC &nbsp;/&nbsp; ARCADE2</span><span>Generation I &nbsp;·&nbsp; v1.0.0</span><span>60 Hz simulation &nbsp;·&nbsp; Offline play</span></footer>
+
+  <dialog id="panel" aria-labelledby="panelTitle">
+    <header><h2 id="panelTitle"></h2><button id="dismiss" aria-label="Close"><svg><use href="#close"/></svg></button></header>
+    <div class="scroll">
+      <div id="directory">
+        <p>Choose a research topic to find the experiment and how to open it.</p>
+        <div id="topics"></div>
+      </div>
+      <div id="manual">
+        <small id="identity"></small>
+        <p id="mission"></p>
+        <h3>Available modes</h3>
+        <p id="modes"></p>
+        <h3>Default controls</h3>
+        <div id="bindings"></div>
+        <div class="experiment">
+          <h3><svg><use href="#pulse"/></svg><span id="topic"></span></h3>
+          <p id="experiment"></p>
+        </div>
+        <div class="actions">
+          <button class="launch" id="openGame"><svg><use href="#play"/></svg><span>Play game</span></button>
+          <button id="showDirectory"><svg><use href="#pulse"/></svg>Observatory</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 </body>
 </html>

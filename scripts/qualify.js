@@ -1,4 +1,5 @@
-// Optional browser gate. Run with bun run browser [path/to/extracted/ARCADE2-0.9.0].
+// Optional browser gate. Run with bun run browser [path/to/extracted/ARCADE2-1.0.0].
+import {entries,tracePage,visit} from "./startup-trace.js";
 import assert from "node:assert/strict";
 import {browserControls, checkBrowser, manualFrames} from "./browser.js";
 import {route} from "./iron-route.js";
@@ -25,25 +26,10 @@ await checkBrowser(async (page, base, context) => {
   const {status, click, advance, waitText, download, upload} = browserControls(page);
 
   // First exercise the real animation loop, actual rendered links and historical URLs.
+  const startup=await tracePage(page);
   await page.goto(base + "labs/index.html");
   assert.equal(await page.locator("section a").count(), 10);
-  for (const url of ["index.html","platform/index.html","iron/index.html","resistance/index.html","brawler/index.html","kinetic/index.html","breach/index.html","tempest/index.html","lancer/index.html"]) {
-    const link = page.locator('a[href="../' + url + '"]');
-    await link.click();
-    assert.equal(page.url(), base+url);
-    await page.click("#start");
-    await page.keyboard.down("d");
-    await page.waitForFunction(() => {
-      const clock = document.getElementById("clock");
-      const started = clock ? clock.textContent !== "00:00.000" :
-        /Tick\s+[1-9]/.test(document.getElementById("metrics").textContent);
-      return document.getElementById("status").textContent === "Running" && started;
-    });
-    await page.keyboard.press("Escape");
-    await page.keyboard.up("d");
-    assert.equal(await status(), "Paused");
-    await page.locator('a[href$="labs/index.html"]').first().click();
-  }
+  for (const url of entries) await visit(page,base,url,startup);
   if (base.startsWith("http")) {
     await page.goto(base);
     assert.match(await page.title(), /Flow/);
@@ -257,3 +243,5 @@ await import("./breach-browser.js");
 await import("./tempest-browser.js");
 await import("./lancer-browser.js");
 await import("./foundry-browser.js");
+await import("./cabinet-browser.js");
+await import("./standard-browser.js");

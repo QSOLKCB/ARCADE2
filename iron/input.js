@@ -1,4 +1,5 @@
-import { B, Input } from "../core/input.js";
+import {SampledInput} from "../core/surface.js";
+import { B } from "../core/input.js";
 
 export const KEYS = Object.freeze({
   KeyA:"left", KeyD:"right", KeyS:"crouch", Space:"jump", KeyF:"fire",
@@ -13,7 +14,7 @@ export function aim(x, y, dead = 0) {
           Math.abs(y) < Math.abs(x)*slope ? 0 : Math.sign(y)];
 }
 
-export class Controls extends Input {
+export class Controls extends SampledInput {
   constructor() {
     super(KEYS);
     this.clear();
@@ -22,7 +23,7 @@ export class Controls extends Input {
   clear() {
     super.clear();
     this.pointers = new Map();
-    this.edges = new Map();
+    this.tap = null;
     this.stick = [0, 0];
   }
 
@@ -38,6 +39,7 @@ export class Controls extends Input {
   }
 
   controller(pad, P) {
+    if (!this.acceptsPad(pad)) { this.stick = [0, 0]; return; }
     const d = pad.direction(.35);
     this.stick = aim(pad.axis(2), pad.axis(3), .24);
     this.source("pad", 127*(Number(d.right)-Number(d.left)),
@@ -51,39 +53,31 @@ export class Controls extends Input {
   }
 
   pointer(id, action, position, cancel = false) {
-    const previous = this.pointers.get(id);
-    const pending = this.pending;
-    if (action) this.pointers.set(id, {action, position});
-    else this.pointers.delete(id);
-    const held = new Set([...this.pointers.values()].map(p => p.action));
-    this.source("touch", 127*(Number(held.has("right"))-Number(held.has("left"))), this.touchMask(held));
-    // The aggregator latches short presses until the next tick. Keep the
-    // corresponding aim too, even when pointerup arrived before that tick.
-    // Two pointers can share one unsampled edge (e.g. pad and scene).
-    // Cancelling one must leave the other's action and aim intact.
-    if (action && !previous) {
-      let bits = this.pending & ~pending;
-      const mask = this.touchMask(new Set([action]));
-      for (const edge of this.edges.values()) bits |= edge.bits & mask;
-      if (bits) this.edges.set(id, {bits, action, position});
-    } else if (action && this.edges.has(id)) this.edges.get(id).position = position;
-    if (cancel && previous && this.edges.has(id)) {
-      let removed = this.edges.get(id).bits & ~this.held;
-      this.edges.delete(id);
-      for (const edge of this.edges.values()) removed &= ~edge.bits;
-      this.pending &= ~removed;
+    if (action) {
+      this.pointers.set(id, {action, position});
+      this.update(id, this.touchMask(new Set([action])));
+    } else {
+      const previous = this.pointers.get(id);
+      if (!previous) return;
+      // Preserve the aim of a completed sub-tick shot through the next sample.
+      if (!cancel && (this.edges.get(id) & B.fire) &&
+          (previous.action === "world" || previous.action === "stick")) this.tap = previous;
+      this.pointers.delete(id);
+      this.retire(id, cancel);
     }
+    const held = new Set([...this.pointers.values()].map(p => p.action));
+    this.source("touch", 127*(Number(held.has("right"))-Number(held.has("left"))), 0);
   }
 
   frame(center) {
     const key = action => Number([...this.keys].some(k => !this.blocked.has(k) && this.bindings[k] === action));
     let ax = key("aimRight") - key("aimLeft"), ay = key("aimDown") - key("aimUp");
     if (!ax && !ay) [ax, ay] = this.stick;
-    for (const {action, position} of [...this.edges.values(), ...this.pointers.values()]) {
+    for (const {action, position} of [...(this.tap ? [this.tap] : []), ...this.pointers.values()]) {
       if (action === "world") [ax, ay] = aim(position.x-center.x, position.y-center.y, 4);
       if (action === "stick") [ax, ay] = aim(position.x, position.y, .18);
     }
-    this.edges.clear();
+    this.tap = null;
     return {...super.sample(), ax, ay};
   }
 }
