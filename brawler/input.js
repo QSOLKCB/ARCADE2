@@ -27,30 +27,6 @@ export class Controls extends ArcadeControls {
     this.bindings = {...KEYS};
   }
 
-  clear() {
-    super.clear();
-    this.released = 0;
-  }
-
-  // Input.source latches edges on the aggregate rising transition. Track the
-  // contributing sources until sampling, so canceling a finger cannot erase
-  // a completed tap on another finger, keyboard or standard controller.
-  update(id, held) {
-    const previous = this.sources.get(id)?.held ?? 0;
-    super.source(id, 0, held);
-    const added = this.pending & held & ~previous;
-    if (added) this.edges.set(id, (this.edges.get(id) ?? 0) | added);
-  }
-
-  retire(id, cancel) {
-    this.update(id, 0);
-    this.sources.delete(id);
-    if (!cancel) this.released |= this.edges.get(id) ?? 0;
-    this.edges.delete(id);
-    this.pending = this.released;
-    for (const mask of this.edges.values()) this.pending |= mask;
-  }
-
   refreshKeys() {
     let held = 0;
     for (const key of this.keys) if (!this.blocked.has(key)) held |= bits[this.bindings[key]];
@@ -58,12 +34,7 @@ export class Controls extends ArcadeControls {
   }
 
   controller(pad, P) {
-    // An identity change can arrive between ticks. Discard any unsampled
-    // transition from the previous pad, including on a neutral replacement.
-    if (!pad.armed || pad.linked) {
-      if (this.sources.has("pad")) this.retire("pad", true);
-      return;
-    }
+    if (!this.acceptsPad(pad)) return;
     const d = pad.direction(.35);
     let held = (d.left ? LEFT : 0) | (d.right ? RIGHT : 0) | (d.up ? UP : 0) | (d.down ? DOWN : 0);
     for (const [name, bit] of Object.entries(buttons)) if (pad.held(P[name])) held |= bit;
@@ -85,8 +56,6 @@ export class Controls extends ArcadeControls {
 
   frame() {
     const {held, pressed} = super.sample();
-    this.edges.clear();
-    this.released = 0;
     return {x:axis((held & (LEFT | RIGHT)) || pressed, RIGHT, LEFT),
       y:axis((held & (UP | DOWN)) || pressed, DOWN, UP),
       held:held & 255, pressed:pressed & 255};

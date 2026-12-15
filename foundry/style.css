@@ -116,7 +116,8 @@ aside { background:var(--panel); min-height:0; overflow:auto; }
 .swatch input { width:64px; height:38px; padding:2px; cursor:pointer; }
 #preview { width:100%; image-rendering:pixelated; border-radius:5px; }
 footer { background:var(--ink); padding:8px 15px; font:11.5px var(--mono); color:var(--muted); gap:16px; border-top:1px solid var(--edge); }
-footer b { color:var(--cyan); letter-spacing:2px; }
+footer a { font-weight:bold; white-space:nowrap; }
+footer #status { overflow-wrap:anywhere; }
 #status { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 #fingerprint,#history { flex:none; }
 dialog { width:min(460px,92vw); max-height:85vh; padding:21px; background:var(--panel); color:var(--text); border:1px solid #435775; border-radius:10px; box-shadow:0 30px 100px #0009; }

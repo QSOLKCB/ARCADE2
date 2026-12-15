@@ -7,7 +7,9 @@ import {MAX_REPLAY_BYTES,parseReplay,verify,compare} from "./replay.js";
 import {examples} from "./examples.js";
 import {$,element,action,field,icon,text,download,readFile,shortcuts} from "./ui.js";
 
+performance.mark("arcade:entry");
 const library=new Library();
+let observedLaunch=false;
 let doc,index,tool,selection,clipboard,tab="inspect",list="tools",snap=true;
 let compiled,duration,diagnostics,comparison,reference,lastRun,verified;
 let run,overlay=false,frameId,noticeTimer,unsaved=false;
@@ -529,12 +531,14 @@ function togglePause() {
     ++recordingGeneration;
     text("verify",run.replay?"Verified · "+run.replay.tick+" ticks":"Recording local inputs");
     run.resume();
+    $("scene").focus({preventScroll:true});
     renderRun();
     frameId=requestAnimationFrame(animate);
   }
 }
 function play(replay=null) {
   const next=new Transport(compiled,replay?.index??index,replay);
+  if (!observedLaunch) performance.mark("arcade:state");
   stage.cancel();
   cancelAnimationFrame(frameId);
   run=next;
@@ -561,6 +565,10 @@ function play(replay=null) {
   ]);
   $("scene").focus({preventScroll:true});
   renderRun();
+  if (!observedLaunch) {
+    performance.mark("arcade:render");
+    observedLaunch=true;
+  }
   if (!run.paused) frameId=requestAnimationFrame(animate);
 }
 function leaveRun() {
@@ -602,27 +610,45 @@ $("replayExport").onclick=async()=>{
   }
 };
 $("replayLoad").onclick=()=>{pause();$("replayImport").click();};
+let readingReplay=null;
 $("replayImport").onchange=async event=>{
   const [file]=event.target.files;
   event.target.value="";
   if (!file || !run) return;
   pause();
   const session=run,request=++recordingGeneration;
+  readingReplay=request;
   const pending=()=>run===session && request===recordingGeneration;
   text("verify","Verifying recording…");
   try {
     const parsed=parseReplay(await readFile(file,MAX_REPLAY_BYTES));
     if (!pending()) return;
     const replay=await verify(session.compiled,parsed);
-    if (pending() && run.paused) play(replay);
+    if (pending() && run.paused) {
+      if (document.hidden || !document.hasFocus() || document.querySelector("dialog[open]"))
+        text("verify","Import cancelled · return to the playtest and try again");
+      else play(replay);
+    }
   } catch (error) {
     if (!pending()) return;
     text("verify","Refused · "+error.message);
     fail(error);
+  } finally {
+    if (readingReplay===request) readingReplay=null;
   }
 };
-window.addEventListener("blur",()=>{if (run) pause();else stage.cancel();});
-document.addEventListener("visibilitychange",()=>{ if (document.hidden && run) pause(); });
+function loseFocus() {
+  // A pending import must stay revoked even after focus returns.
+  if (readingReplay===recordingGeneration) {
+    ++recordingGeneration;
+    text("verify","Import cancelled · focus lost");
+  }
+  if (run) pause();
+  else stage.cancel();
+}
+window.addEventListener("blur",loseFocus);
+window.addEventListener("pagehide",loseFocus);
+document.addEventListener("visibilitychange",()=>{ if (document.hidden) loseFocus(); });
 $("observer").onclick=()=>{show("research");observe();};
 $("help").onclick=()=>show("shortcuts");
 shortcuts($("gestures"),[
@@ -749,7 +775,8 @@ window.addEventListener("keydown",e=>{
       e.preventDefault();
       if (!e.repeat) togglePause();
     } else if (e.code==="F5" || ctrl && ["KeyZ","KeyS","KeyD","KeyY"].includes(e.code)) e.preventDefault();
-    else run.key(e);
+    // Preserve native button activation. Space on Pause must never jump.
+    else if (!(e.code==="Space" && e.target.closest?.("button"))) run.key(e);
     return;
   }
   if (e.target.closest("input,select,textarea")) return;
@@ -776,4 +803,5 @@ let restored,warning;
 try { restored=library.last(); warning=library.warning; }
 catch { warning="Local storage unavailable. Export a copy to keep edits."; }
 openProject(restored??examples[0],restored?"Restored":"Template");
+performance.mark("arcade:editor");
 if (warning) notify(warning,true);

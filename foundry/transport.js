@@ -57,7 +57,9 @@ export class Transport {
   key(event) {
     const {code,type,repeat,ctrlKey,metaKey,altKey}=event;
     if (!Object.hasOwn(this.#input.bindings,code)) return false;
-    event.preventDefault?.();
+    // Always retire the key, even if focus moved from the canvas. Native
+    // buttons still need their Space keyup to deliver the activation click.
+    if (type==="keydown") event.preventDefault?.();
     if (!this.replay)
       this.#input.key(code,type==="keydown",repeat,!this.paused && !ctrlKey && !metaKey && !altKey);
     return true;

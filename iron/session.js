@@ -3,6 +3,7 @@ import {FixedClock} from "../vendor/vanillajs/time.js";
 // Each campaign keeps its own simulation, bindings, audio, art and replay
 // identity. The fixed clock, device lifecycle and PB admission stay shared.
 export function play({simulation, input, levels, presentation, sound, records, lab, extra}) {
+  performance.mark("arcade:entry");
   const {Controls, KEYS} = input;
   const {create, step, snapshot, DT, LIMIT, U} = simulation;
   const {LEVELS} = levels;
@@ -384,6 +385,7 @@ export function play({simulation, input, levels, presentation, sound, records, l
         lastView = view;
         render(ctx, view, ghostAt(trace, state.tick, state.level));
         extra?.present(view);
+        if (!lastFrame) performance.mark("arcade:render");
       }
       lastFrameWasShop = state.armoury;
       $("clock").textContent = formatTicks(state.tick);
@@ -406,5 +408,6 @@ export function play({simulation, input, levels, presentation, sound, records, l
 
   bindings();
   reset();
+  performance.mark("arcade:state");
   requestAnimationFrame(frame);
 }

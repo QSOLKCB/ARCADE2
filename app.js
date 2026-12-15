@@ -1,15 +1,19 @@
 import {FixedClock} from "./vendor/vanillajs/time.js";
-import {Input,B,DEFAULT_KEYS} from "./core/input.js";
+import {SurfaceInput,bindDisplay} from "./core/surface.js";
+import {B,DEFAULT_KEYS} from "./core/input.js";
 import {create,step,PRESETS,RANGES,digest,replay,DT,LIMIT} from "./core/sim.js";
+performance.mark("arcade:entry");
 const $=id=>document.getElementById(id), canvas=$("world"), ctx=canvas.getContext("2d");
-const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}), input=new Input();
+const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}), input=new SurfaceInput();
 const {GamepadReader,BUTTON:P}=globalThis.QsolInput, pad=new GamepadReader();
-let profile="flow", tuning={...PRESETS.flow}, state=create(profile,tuning), records=[], running=false, playing=null, last=0, frameMs=0, dropped=0, bind=null, generation=0, audio=null, sound=false, pointers=new Map();
+let profile="flow", tuning={...PRESETS.flow}, state=create(profile,tuning), records=[], running=false, playing=null, last=0, frameMs=0, dropped=0, bind=null, generation=0, audio=null, sound=false;
+performance.mark("arcade:state");
+let firstDraw=true;
 const status=s=>$("status").textContent=s;
-function clear(){input.clear();pad.reset();pointers.clear();}
-function pause(message="Paused"){generation++;running=false;clock.setPaused(true);clear();status(message);}
-function reset(){pause("Ready");clock.reset();state=create(profile,tuning);records=[];playing=null;dropped=0;$("receipt").textContent="";showProfile();}
-function start(){if(bind)return;if(state.ended||(playing&&records.length>=playing.inputs.length)){reset();}generation++;clear();running=true;clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
+function clear(){input.clear();pad.reset();}
+function pause(message="Paused"){generation++;running=false;clock.setPaused(true);clear();$("start").textContent=state.tick&&!state.ended&&(!playing||records.length<playing.inputs.length)?"Resume":"Start";status(message);}
+function reset(){pause("Ready");clock.reset();state=create(profile,tuning);records=[];playing=null;$("start").textContent="Start";dropped=0;$("receipt").textContent="";showProfile();}
+function start(){if(bind||document.hidden||!document.hasFocus())return;if(state.ended||(playing&&records.length>=playing.inputs.length)){reset();}generation++;clear();running=true;$("start").textContent="Start";clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
 function showProfile(){
  $("legacy").setAttribute("aria-pressed",String(profile==="legacy"));$("flow").setAttribute("aria-pressed",String(profile==="flow"));
  $("profile").textContent=profile==="legacy"?"Press for each shot, slower turns and committed jump.":"Hold to fire, tighter braking, buffered and variable-height jumps.";
@@ -25,7 +29,7 @@ function controls(){
 function choose(p){profile=p;tuning={...PRESETS[p]};reset();controls();}
 $("legacy").onclick=()=>choose("legacy");$("flow").onclick=()=>choose("flow");$("defaults").onclick=()=>choose(profile);
 $("start").onclick=start;$("pause").onclick=()=>pause();$("restart").onclick=()=>{reset();start();};
-const editable=e=>e.target?.closest?.("input,select,textarea,button");
+const editable=e=>e.target?.closest?.("input,select,textarea,button,a");
 function bindings(){ $("bindings").textContent=Object.entries(input.bindings).map(([k,a])=>k+": "+a).join(" · "); }
 $("bind").onclick=()=>{pause("Press a new key");bind=$("action").value;};
 $("resetkeys").onclick=()=>{bind=null;input.bindings={...DEFAULT_KEYS};pause();bindings();};
@@ -38,19 +42,15 @@ window.addEventListener("keydown",e=>{
 });
 window.addEventListener("keyup",e=>input.key(e.code,false));
 window.addEventListener("blur",()=>{bind=null;pause("Focus lost");});
-document.addEventListener("visibilitychange",()=>{if(document.hidden)pause("Tab hidden");});
-function pointerSource(){
- let x=0,m=0;for(const a of pointers.values()){if(a==="left")x-=127;else if(a==="right")x+=127;else m|=B[a]||0;}
- input.source("pointer",Math.max(-127,Math.min(127,x)),m);
-}
-function attach(el,a){el.addEventListener("pointerdown",e=>{if(!running||playing||e.button!==0)return;e.preventDefault();el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,a);pointerSource();});
- for(const event of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(event,e=>{pointers.delete(e.pointerId);pointerSource();});}
-for(const el of document.querySelectorAll("[data-action]"))attach(el,el.dataset.action);
-attach(canvas,"fire");
+document.addEventListener("visibilitychange",()=>{if(document.hidden){bind=null;pause("Tab hidden");}});
+bindDisplay(canvas,()=>running,message=>{bind=null;pause(message);});
+const interactive=()=>running&&!playing;
+for(const el of document.querySelectorAll("[data-action]")) input.attach(el,el.dataset.action,interactive);
+input.attach(canvas,"fire",interactive);
 function poll(){
  pad.poll();if(pad.lost&&running){pause("Controller disconnected");return;}
  if(pad.pressed(P.START)){if(running)pause();else start();return;}
- if(!running||playing)return;
+ if(!running||playing||!input.acceptsPad(pad))return;
  const x=pad.held(P.LEFT)?-127:pad.held(P.RIGHT)?127:Math.round(pad.axis(0)*127);
  let m=(pad.held(P.SOUTH)?B.jump:0)|(pad.held(P.WEST)||pad.held(P.RT)?B.fire:0)|(pad.held(P.EAST)?B.dash:0)|(pad.held(P.NORTH)?B.crouch:0)|(pad.held(P.UP)||pad.axis(1)<-.5?B.up:0)|(pad.held(P.DOWN)||pad.axis(1)>.5?B.down:0);
  input.source("pad",x,m);
@@ -105,6 +105,8 @@ function render(){
 function frame(now){
  const dt=last?Math.max(0,(now-last)/1000):0;last=now;frameMs=dt*1000;poll();
  if(running){const r=clock.advance(dt,tick);dropped+=r.dropped;}
- render();$("metrics").textContent=["Tick       "+state.tick+" / "+LIMIT,"Frame ms   "+frameMs.toFixed(1),"Dropped s  "+dropped.toFixed(3),"Held mask  "+input.held,"Pending    "+input.pending,"Shots      "+state.shots,"Hits       "+state.hits,"Last shot  "+state.lastShotTick,"Jumps      "+state.jumps,"Jump delay "+state.lastJumpDelay+" ticks","Velocity   "+state.body.vx+" subunits/tick","Pad        "+(pad.armed?"armed":pad.connected?"neutral required":"none")].join("\n");requestAnimationFrame(frame);
+ render();
+ if(firstDraw){firstDraw=false;performance.mark("arcade:render");}
+ $("metrics").textContent=["Tick       "+state.tick+" / "+LIMIT,"Frame ms   "+frameMs.toFixed(1),"Dropped s  "+dropped.toFixed(3),"Held mask  "+input.held,"Pending    "+input.pending,"Shots      "+state.shots,"Hits       "+state.hits,"Last shot  "+state.lastShotTick,"Jumps      "+state.jumps,"Jump delay "+state.lastJumpDelay+" ticks","Velocity   "+state.body.vx+" subunits/tick","Pad        "+(pad.armed?"armed":pad.connected?"neutral required":"none")].join("\n");requestAnimationFrame(frame);
 }
 showProfile();controls();bindings();pause("Ready");requestAnimationFrame(frame);

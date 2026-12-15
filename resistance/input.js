@@ -24,6 +24,7 @@ export class Controls extends Original {
   }
 
   controller(pad,P) {
+    if (!this.acceptsPad(pad)) { this.stick = [0, 0]; return; }
     const d = pad.direction(.35);
     this.stick = aim(pad.axis(2),pad.axis(3),.24);
     this.source("pad",127*(Number(d.right)-Number(d.left)),

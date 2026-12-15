@@ -1,14 +1,17 @@
 import {FixedClock} from "../vendor/vanillajs/time.js";
-import {Input,B,DEFAULT_KEYS} from "../core/input.js";
+import {SurfaceInput,bindDisplay} from "../core/surface.js";
+import {B,DEFAULT_KEYS} from "../core/input.js";
 import {LEVELS} from "./levels.js";
 import {create,step,digest,replay,DT,U,LIMIT,RULES} from "./sim.js";
 import {formatTicks,newTiming,observe,eligible,ghostAt,loadBest,saveBest} from "./speedrun.js";
+performance.mark("arcade:entry");
 
 const $=id=>document.getElementById(id),canvas=$("world"),ctx=canvas.getContext("2d");
-const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}),input=new Input();
+const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}),input=new SurfaceInput();
 const {GamepadReader,BUTTON:P}=globalThis.QsolInput,pad=new GamepadReader();
 let profile="flow",state=create(profile),records=[],playing=null,running=false,token=0,last=0,dropped=0,frameMs=0,bind=null,sound=false,audio=null;
-const pointers=new Map();
+performance.mark("arcade:state");
+let firstDraw=true;
 let category="practice",timing=newTiming(),best=null,bestMessage="",bestEpoch=0,ghost=false,writeQueue=Promise.resolve();
 const pbCache=new Map();
 const selection=()=>profile+":"+category;
@@ -50,10 +53,10 @@ $("runmode").onchange=e=>{const c=e.target.value;if(!["practice","any","100"].in
 $("ghost").onchange=e=>{ghost=e.target.checked;};
 window.addEventListener("storage",e=>{if(e.key===null||e.key.startsWith("arcade2:sector-zero:pb:"))refreshBest();});
 const status=t=>$("status").textContent=t;
-function clear(){input.clear();pad.reset();pointers.clear();}
-function pause(t="Paused"){token++;running=false;clock.setPaused(true);clear();status(t);}
-function reset(){pause("Ready");clock.reset();state=create(profile);records=[];playing=null;timing=newTiming();dropped=0;$("receipt").textContent="";showProfile();}
-function start(){if(bind||document.hidden)return;if(state.ended||(playing&&records.length>=playing.inputs.length))reset();token++;clear();running=true;clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
+function clear(){input.clear();pad.reset();}
+function pause(t="Paused"){token++;running=false;clock.setPaused(true);clear();$("start").textContent=state.tick&&!state.ended&&(!playing||records.length<playing.inputs.length)?"Resume":"Start";status(t);}
+function reset(){pause("Ready");clock.reset();state=create(profile);records=[];playing=null;$("start").textContent="Start";timing=newTiming();dropped=0;$("receipt").textContent="";showProfile();}
+function start(){if(bind||document.hidden||!document.hasFocus())return;if(state.ended||(playing&&records.length>=playing.inputs.length))reset();token++;clear();running=true;$("start").textContent="Start";clock.setPaused(false);canvas.focus({preventScroll:true});status("Running");}
 function showProfile(){for(const p of ["classic","flow"])$(p).setAttribute("aria-pressed",String(p===profile));}
 for(const p of ["classic","flow"])$(p).onclick=()=>{profile=p;bind=null;reset();refreshBest();};
 $("start").onclick=start;$("pause").onclick=()=>pause();$("restart").onclick=()=>{bind=null;reset();start();};
@@ -71,18 +74,13 @@ window.addEventListener("keydown",e=>{
 window.addEventListener("keyup",e=>input.key(e.code,false));
 window.addEventListener("blur",()=>{bind=null;pause("Focus lost");});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){bind=null;pause("Tab hidden");}});
-function pointerSource(){
- let x=0,m=0;for(const a of pointers.values()){if(a==="left")x-=127;else if(a==="right")x+=127;else m|=B[a]||0;}
- input.source("touch",Math.max(-127,Math.min(127,x)),m);
-}
-for(const el of document.querySelectorAll("[data-action]")){
- el.addEventListener("pointerdown",e=>{if(!running||playing||e.button!==0)return;e.preventDefault();el.setPointerCapture(e.pointerId);pointers.set(e.pointerId,el.dataset.action);pointerSource();});
- for(const name of ["pointerup","pointercancel","lostpointercapture"])el.addEventListener(name,e=>{pointers.delete(e.pointerId);pointerSource();});
-}
+bindDisplay(canvas,()=>running,message=>{bind=null;pause(message);});
+const interactive=()=>running&&!playing;
+for(const el of document.querySelectorAll("[data-action]")) input.attach(el,el.dataset.action,interactive);
 function poll(){
  pad.poll();if(pad.lost&&running){pause("Controller disconnected");return;}
  if(pad.pressed(P.START)){running?pause():start();return;}
- if(!running||playing)return;
+ if(!running||playing||!input.acceptsPad(pad))return;
  const x=pad.held(P.LEFT)?-127:pad.held(P.RIGHT)?127:Math.round(pad.axis(0)*127);
  input.source("pad",x,(pad.held(P.SOUTH)?B.jump:0)|(pad.held(P.WEST)||pad.held(P.RT)?B.fire:0)|(pad.held(P.UP)||pad.axis(1)<-.5?B.up:0)|(pad.held(P.DOWN)||pad.axis(1)>.5?B.down:0));
 }
@@ -148,7 +146,9 @@ function render(){
 function frame(now){
  const dt=last?Math.max(0,(now-last)/1000):0;last=now;frameMs=dt*1000;poll();
  if(running)dropped+=clock.advance(dt,tick).dropped;
- render();const s=state;
+ render();
+ if(firstDraw){firstDraw=false;performance.mark("arcade:render");}
+ const s=state;
  $("runclock").textContent=formatTicks(s.tick);
  $("splitlist").textContent=LEVELS.map((l,n)=>{const t=timing.splits[n],pb=best?.splits[n];return (n+1)+". "+(t===undefined?"—":formatTicks(t))+(t!==undefined&&pb!==undefined?" ("+(t<pb?"−":t>pb?"+":"±")+formatTicks(Math.abs(t-pb))+")":"");}).join("\n");
  $("besttime").textContent=best?formatTicks(best.ticks):"—";$("beststatus").textContent=bestMessage;

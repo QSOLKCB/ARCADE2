@@ -1,6 +1,6 @@
 {
   "name": "arcade2",
-  "version": "0.9.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -9,6 +9,13 @@
     "serve": "bun run scripts/serve.js",
     "offline": "bun run scripts/offline.js",
     "browser": "bun run scripts/qualify.js",
+    "browser:cabinet": "bun run scripts/cabinet-browser.js",
+    "browser:standard": "bun run scripts/standard-browser.js",
+    "startup": "bun run scripts/startup.js",
+    "archive": "bun run scripts/archive.js",
+    "browser:archive": "bun run scripts/archive-browser.js",
+    "performance": "bun run scripts/performance.js",
+    "performance:browser": "bun run scripts/performance-browser.js",
     "browser:foundry": "bun run scripts/foundry-browser.js",
     "examples:foundry": "bun run scripts/foundry-routes.js",
     "check:foundry": "bun run scripts/foundry-check.js",
