@@ -2,12 +2,12 @@ import {FixedClock} from "./vendor/vanillajs/time.js";
 import {SurfaceInput,bindDisplay} from "./core/surface.js";
 import {B,DEFAULT_KEYS} from "./core/input.js";
 import {create,step,PRESETS,RANGES,digest,replay,DT,LIMIT} from "./core/sim.js";
-performance.mark("arcade:entry");
+globalThis.performance?.mark?.("arcade:entry");
 const $=id=>document.getElementById(id), canvas=$("world"), ctx=canvas.getContext("2d");
 const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}), input=new SurfaceInput();
 const {GamepadReader,BUTTON:P}=globalThis.QsolInput, pad=new GamepadReader();
 let profile="flow", tuning={...PRESETS.flow}, state=create(profile,tuning), records=[], running=false, playing=null, last=0, frameMs=0, dropped=0, bind=null, generation=0, audio=null, sound=false;
-performance.mark("arcade:state");
+globalThis.performance?.mark?.("arcade:state");
 let firstDraw=true;
 const status=s=>$("status").textContent=s;
 function clear(){input.clear();pad.reset();}
@@ -106,7 +106,7 @@ function frame(now){
  const dt=last?Math.max(0,(now-last)/1000):0;last=now;frameMs=dt*1000;poll();
  if(running){const r=clock.advance(dt,tick);dropped+=r.dropped;}
  render();
- if(firstDraw){firstDraw=false;performance.mark("arcade:render");}
+ if(firstDraw){firstDraw=false;globalThis.performance?.mark?.("arcade:render");}
  $("metrics").textContent=["Tick       "+state.tick+" / "+LIMIT,"Frame ms   "+frameMs.toFixed(1),"Dropped s  "+dropped.toFixed(3),"Held mask  "+input.held,"Pending    "+input.pending,"Shots      "+state.shots,"Hits       "+state.hits,"Last shot  "+state.lastShotTick,"Jumps      "+state.jumps,"Jump delay "+state.lastJumpDelay+" ticks","Velocity   "+state.body.vx+" subunits/tick","Pad        "+(pad.armed?"armed":pad.connected?"neutral required":"none")].join("\n");requestAnimationFrame(frame);
 }
 showProfile();controls();bindings();pause("Ready");requestAnimationFrame(frame);

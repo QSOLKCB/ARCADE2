@@ -29,6 +29,8 @@ await checkBrowser(async(page,base)=>{
       await waitText("receipt","digest mismatch");
       await page.evaluate(()=>{
         const read=File.prototype.text;
+        const input=document.getElementById("import"),onchange=input.onchange;
+        input.onchange=e=>{input.onchange=onchange;window.readDone=onchange.call(input,e);};
         File.prototype.text=async function(){
           File.prototype.text=read;
           const text=read.call(this);
@@ -38,7 +40,7 @@ await checkBrowser(async(page,base)=>{
       });
       await upload(recording);
       await waitText("status","Verifying replay");
-      await page.evaluate(()=>{dispatchEvent(new Event("blur"));releaseRead();});
+      await page.evaluate(()=>{dispatchEvent(new Event("blur"));releaseRead();return window.readDone;});
       await advance(5);
       assert.equal(await status(),"Focus lost");
       checked.add(schema);

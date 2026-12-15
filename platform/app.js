@@ -4,13 +4,13 @@ import {B,DEFAULT_KEYS} from "../core/input.js";
 import {LEVELS} from "./levels.js";
 import {create,step,digest,replay,DT,U,LIMIT,RULES} from "./sim.js";
 import {formatTicks,newTiming,observe,eligible,ghostAt,loadBest,saveBest} from "./speedrun.js";
-performance.mark("arcade:entry");
+globalThis.performance?.mark?.("arcade:entry");
 
 const $=id=>document.getElementById(id),canvas=$("world"),ctx=canvas.getContext("2d");
 const clock=new FixedClock({step:DT,maxFrame:.1,maxSteps:6}),input=new SurfaceInput();
 const {GamepadReader,BUTTON:P}=globalThis.QsolInput,pad=new GamepadReader();
 let profile="flow",state=create(profile),records=[],playing=null,running=false,token=0,last=0,dropped=0,frameMs=0,bind=null,sound=false,audio=null;
-performance.mark("arcade:state");
+globalThis.performance?.mark?.("arcade:state");
 let firstDraw=true;
 let category="practice",timing=newTiming(),best=null,bestMessage="",bestEpoch=0,ghost=false,writeQueue=Promise.resolve();
 const pbCache=new Map();
@@ -147,7 +147,7 @@ function frame(now){
  const dt=last?Math.max(0,(now-last)/1000):0;last=now;frameMs=dt*1000;poll();
  if(running)dropped+=clock.advance(dt,tick).dropped;
  render();
- if(firstDraw){firstDraw=false;performance.mark("arcade:render");}
+ if(firstDraw){firstDraw=false;globalThis.performance?.mark?.("arcade:render");}
  const s=state;
  $("runclock").textContent=formatTicks(s.tick);
  $("splitlist").textContent=LEVELS.map((l,n)=>{const t=timing.splits[n],pb=best?.splits[n];return (n+1)+". "+(t===undefined?"—":formatTicks(t))+(t!==undefined&&pb!==undefined?" ("+(t<pb?"−":t>pb?"+":"±")+formatTicks(Math.abs(t-pb))+")":"");}).join("\n");

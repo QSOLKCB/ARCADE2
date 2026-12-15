@@ -7,7 +7,7 @@ import {MAX_REPLAY_BYTES,parseReplay,verify,compare} from "./replay.js";
 import {examples} from "./examples.js";
 import {$,element,action,field,icon,text,download,readFile,shortcuts} from "./ui.js";
 
-performance.mark("arcade:entry");
+globalThis.performance?.mark?.("arcade:entry");
 const library=new Library();
 let observedLaunch=false;
 let doc,index,tool,selection,clipboard,tab="inspect",list="tools",snap=true;
@@ -538,7 +538,7 @@ function togglePause() {
 }
 function play(replay=null) {
   const next=new Transport(compiled,replay?.index??index,replay);
-  if (!observedLaunch) performance.mark("arcade:state");
+  if (!observedLaunch) globalThis.performance?.mark?.("arcade:state");
   stage.cancel();
   cancelAnimationFrame(frameId);
   run=next;
@@ -566,7 +566,7 @@ function play(replay=null) {
   $("scene").focus({preventScroll:true});
   renderRun();
   if (!observedLaunch) {
-    performance.mark("arcade:render");
+    globalThis.performance?.mark?.("arcade:render");
     observedLaunch=true;
   }
   if (!run.paused) frameId=requestAnimationFrame(animate);
@@ -803,5 +803,5 @@ let restored,warning;
 try { restored=library.last(); warning=library.warning; }
 catch { warning="Local storage unavailable. Export a copy to keep edits."; }
 openProject(restored??examples[0],restored?"Restored":"Template");
-performance.mark("arcade:editor");
+globalThis.performance?.mark?.("arcade:editor");
 if (warning) notify(warning,true);
