@@ -1,44 +1,65 @@
 # ARCADE2 · Generation I
 
-**v1.0.0 release candidate** · Nine games and Arcade Foundry, playable offline. Extract the complete portable ZIP and open `labs/index.html`. From source, run `bun run serve` and open the [cabinet](http://127.0.0.1:8000/labs/).
+**[Play ARCADE2](https://qsolkcb.github.io/ARCADE2/)** · [Open Arcade Foundry](https://qsolkcb.github.io/ARCADE2/play/foundry/index.html) · [v1.0.0 — The Arcade Standard](https://github.com/QSOLKCB/ARCADE2/releases/tag/v1.0.0) · [Field guide](docs/GENERATION-I.md)
 
-![Generation I cabinet running from the extracted ZIP](docs/A2-010-cabinet.png)
+Nine original games and a room editor from QSOL-IMC. Play in your browser without an account or installation, or [build an offline copy](#play-offline).
 
-Browse with arrows or a standard controller, press G for a guide or O for the research directory. On a phone tap the cover or its book icon. Start with the [field guide](docs/GENERATION-I.md) or [owner checklist](docs/A2-010.md).
+[![Open the ARCADE2 cabinet showing all nine games and Arcade Foundry](docs/A2-010-cabinet.png)](https://qsolkcb.github.io/ARCADE2/)
 
-| Want to… | Reference |
+## Choose a game
+
+Use the arrow keys to browse, **Enter** to play, **G** for the selected game's guide and **O** for the research directory. On a controller, browse with the D-pad or left stick and press **A** to open. On a touchscreen, tap a cover to play or its book icon for the guide.
+
+| Play now | What to try |
 |---|---|
-| Rebuild the portable ZIP and check receipts | [Qualification](docs/A2-010-qualification.md) · [Compatibility](docs/REPLAY-COMPATIBILITY.md) |
-| Inspect improvements and remaining limitations | [Candidate notes](docs/RELEASE-NOTES-v1.0.0.md) · [Browser and input audit](docs/A2-010-audit.md) |
+| [Void Lancer](https://qsolkcb.github.io/ARCADE2/play/lancer/index.html) | Fly one of three ships through six sectors and recover twelve cores. |
+| [Steel Tempest](https://qsolkcb.github.io/ARCADE2/play/tempest/index.html) | Chain explosions through six machine districts and shut down the weather engine. |
+| [Street Reckoning](https://qsolkcb.github.io/ARCADE2/play/brawler/index.html) | Pick a fighter and recover twelve tapes across six districts. |
+| [Kinetic](https://qsolkcb.github.io/ARCADE2/play/kinetic/index.html) | Move cargo, operate machinery and rewind a tricky jump in Practice. |
+| [Breach](https://qsolkcb.github.io/ARCADE2/play/breach/index.html) | Restore power across six decks and compare two ways of scheduling encounters. |
+| [Iron Front · The Resistance](https://qsolkcb.github.io/ARCADE2/play/resistance/index.html) | Rescue the crew across seven stages and try Rotary or Direct aim. |
+| [Iron Front Classic](https://qsolkcb.github.io/ARCADE2/play/iron/index.html) | Aim in eight directions while moving and hunt for hidden caches. |
+| [Sector Zero](https://qsolkcb.github.io/ARCADE2/play/platform/index.html) | Collect the keycards, ride the lifts and race your best time. |
+| [The Flow Invariant](https://qsolkcb.github.io/ARCADE2/play/index.html) | Try the same street with Legacy and Flow controls. |
+
+**[Arcade Foundry](https://qsolkcb.github.io/ARCADE2/play/foundry/index.html)** lets you build a Sector Zero course or a Kinetic puzzle. Open **Apex Limit**, pin the original settings under **Tuning**, then change gravity and replay the same inputs to see where the jump lands. A keyboard and pointer work best in the editor.
+
+## Play offline
+
+Get the [v1.0.0 source](https://github.com/QSOLKCB/ARCADE2/tree/v1.0.0) and open a terminal in the folder containing `package.json`. Build the offline copy with Bun 1.4.5.
+
+```sh
+bun run offline
+```
+
+Open `dist/ARCADE2-1.0.0/labs/index.html` in your browser. Keep the folder together. You can now play without Bun, a server or an internet connection.
+
+If Info-ZIP is installed, the same command also creates `dist/ARCADE2-1.0.0.zip`. Extract it in full before playing. GitHub's source ZIP needs the build step above.
+
+**Keep your saves.** The hosted cabinet and local files can use separate browser storage. Export important projects and recordings before switching copies or clearing browser data.
+
+## Gameplay research
+
+**Perfect the flow. Master the mechanics. Discover the invariants.**
+
+ARCADE2 is QSOL-IMC’s laboratory for game feel and deterministic simulation. The games use native HTML, CSS and JavaScript with a fixed 60 Hz simulation. Record a run, change one setting and compare what happens under the same inputs. For example, Steel Tempest lets you replay one run with Classic, Enhanced and Spectacle effects.
+
+| Explore | Reference |
+|---|---|
+| Reproduce the build and check recording formats | [Qualification and SHA-256 hashes](docs/A2-010-qualification.md) · [Replay compatibility](docs/REPLAY-COMPATIBILITY.md) |
+| Review the release and known limitations | [Release notes](https://github.com/QSOLKCB/ARCADE2/releases/tag/v1.0.0) · [Technical notes](docs/RELEASE-NOTES-v1.0.0.md) · [Browser and input audit](docs/A2-010-audit.md) · [Owner checklist](docs/A2-010.md) |
 | Investigate the experiments | [Invariant dossier](docs/INVARIANT-DOSSIER.md) · [Performance observatory](docs/PERFORMANCE-OBSERVATORY.md) |
-| Review the separate Games2 proposal | [Read-only assessment](docs/GAMES2-TRANSFER.md) |
+| Trace the source of reused code | [Donor survey](docs/A2-000.md) · [Catalogue](DONORS.json) · [Contracts](docs/CONTRACTS.md) |
+| Follow future work | [Roadmap](ROADMAP.md) · [Games2 assessment](docs/GAMES2-TRANSFER.md) · [Contributor rules](AGENTS.md) |
 
-**Perfect the flow. Master the mechanics.**
+The lab builds on GAMES input handling, ARCADE’s fixed-step approach and VANILLAJS modules. FOUNDRY supports asset checks. The roadmap covers future strategy experiments, and any transfer to Games2 requires separate owner approval.
 
-An independent 2D, 2.5D, isometric and RTS gameplay research laboratory by QSOL-IMC. Investigating game feel, continuous controls, movement, combat, physics, command systems, pathfinding, strategic AI and deterministic simulation. Native web technologies and VANILLAJS. Offline-first.
-
-> The player should be fighting the game world, not the interface.
-
-## Purpose
-
-Reuse proven mechanisms instead of reinventing them. ARCADE2 is an experimental bridge, not a replacement engine or another production arcade collection.
-
-| Project | Role |
-|---|---|
-| GAMES | Native WebGL, input and PIXEL WARFRONT RTS donor |
-| ARCADE | Fixed-step arcade mechanics and 2D game feel |
-| VANILLAJS | Reusable engine contracts; prefer existing modules |
-| FOUNDRY | Optional asset qualification |
-| ARCADE2 | Comparative playable experiments |
-| Games2 | Production recipient of owner-qualified improvements |
-
-Action games: platformers, run-and-gun, belt-scrollers, shooters, sports and arcade physics. Strategy games: original C&C, Warcraft I/II, StarCraft (1998)/Brood War-inspired mechanisms, isometric tactics and economic simulation. Historical names are inspirations only; no commercial code or assets are authorised.
-
-## Generation I laboratories
+<details>
+<summary>Generation I play tips, galleries and development history</summary>
 
 [ARCADE FOUNDRY](docs/A2-009.md) merged in [PR #12](https://github.com/QSOLKCB/ARCADE2/pull/12) at `275dedad9e7fc9cffb994b413379ffecb424f602`. Design a SECTOR ZERO course or wire a KINETIC cargo puzzle. Each playtest freezes a compiled room and records its inputs separately from official runs.
 
-**First build** — Open the [workbench](http://127.0.0.1:8000/foundry/), choose Apex Limit and play it with D and Space. Under Tuning, pin A, change gravity from 8 to 16 and compare the same commands. The landing is 60 pixels higher. The stronger gravity limits the jump to 31 pixels. Undo restores the original project.
+**First build** — Open the [workbench](https://qsolkcb.github.io/ARCADE2/play/foundry/index.html), choose Apex Limit and play it with D and Space. Under Tuning, pin A, change gravity from 8 to 16 and compare the same commands. The landing is 60 pixels higher. The stronger gravity limits the jump to 31 pixels. Undo restores the original project.
 
 ![Afterlight Dispatch in the editor](docs/A2-009-gallery.png)
 
@@ -84,40 +105,33 @@ See the [qualification record](docs/A2-005-qualification.md) for replay hashes, 
 
 [IRON FRONT · The Resistance](docs/A2-003A.md) was merged in [PR #6](https://github.com/QSOLKCB/ARCADE2/pull/6). Its seven stages, two aim profiles and schema 4 records remain available.
 
-The [original three-stage IRON FRONT](docs/A2-003.md) was merged in [PR #5](https://github.com/QSOLKCB/ARCADE2/pull/5). It remains playable as Classic with its schema 3 recordings and records. The accepted A2-002A timing extension remains in [SECTOR ZERO](docs/A2-002.md). All historical URLs remain available. See the [roadmap](ROADMAP.md), [donor survey](docs/A2-000.md), [catalogue](DONORS.json), [contracts](docs/CONTRACTS.md) and [contributor rules](AGENTS.md).
+The [original three-stage IRON FRONT](docs/A2-003.md) was merged in [PR #5](https://github.com/QSOLKCB/ARCADE2/pull/5). It remains playable as Classic with its schema 3 recordings and records. See [SECTOR ZERO](docs/A2-002.md) for jump timing and verified races, and [The Flow Invariant](docs/A2-001.md) for the original control comparison.
 
-## Tooling
+</details>
 
-Bun is the default development/test runner. No npm install, external runtime dependency, CDN, mandatory server infrastructure, account or telemetry. Original Apache-2.0 work; third-party notices and terms retained individually.
+## Run from source
+
+Use Bun 1.4.5. No package installation is required.
 
 ```sh
 bun test
 bun run verify
-bun run offline
-bun run archive
-bun run examples:foundry
-bun run check:foundry dist/rooms/relay.json dist/rooms/relay-1-replay.json
 bun run serve
 ```
 
-Open the [laboratory selector](http://127.0.0.1:8000/labs/). Each game links back to it.
+Open the [local cabinet](http://127.0.0.1:8000/labs/) while the server is running. The server root opens The Flow Invariant.
+
+The [GitHub Pages workflow](.github/workflows/ci.yml) tests the games, verifies the vendor files and builds the portable copy. Pull requests check the build. Successful pushes to `main` publish the cabinet at [qsolkcb.github.io/ARCADE2/](https://qsolkcb.github.io/ARCADE2/).
+
+### Replays and experiments
+
+```sh
+bun run archive
+bun run examples:foundry
+bun run check:foundry dist/rooms/relay.json dist/rooms/relay-1-replay.json
+```
 
 The optional `archive` command needs Info-ZIP. It reconstructs 72 game histories, two example projects and their six custom playtests. Extract the separate `dist/ARCADE2-1.0.0-replays.zip` and run `sha256sum -c SHA256SUMS` inside its top-level directory. No archive import is required to play.
-
-| Direct link | Experiment |
-|---|---|
-| [ARCADE FOUNDRY](http://127.0.0.1:8000/foundry/) | Room editor, local project library, immutable A/B tests and custom recordings |
-| [VOID LANCER](http://127.0.0.1:8000/lancer/) | Formations, telegraphs, evasive reachability, six bosses and verified races |
-| [STEEL TEMPEST](http://127.0.0.1:8000/tempest/) | Destruction, event delivery, animation, audio priority, particle limits and verified races |
-| [BREACH](http://127.0.0.1:8000/breach/) | Camera framing, encounter scheduling, resource pressure and director-specific records |
-| [KINETIC](http://127.0.0.1:8000/kinetic/) | Environmental physics, mechanical puzzles, cell transfers, practice rewind and verified races |
-| [STREET RECKONING](http://127.0.0.1:8000/brawler/index.html) | Belt movement, buffered melee, crowd control and fighter-specific records |
-| [IRON FRONT · The Resistance](http://127.0.0.1:8000/resistance/index.html) | Rotary and Direct aim, rescues, armoury and three speedrun categories |
-| [IRON FRONT Classic](http://127.0.0.1:8000/iron/index.html) | Independent movement, eight-way aim and held-fire cadence |
-| [SECTOR ZERO](http://127.0.0.1:8000/platform/index.html) | Jump policy, route timing and local records |
-| [The Flow Invariant](http://127.0.0.1:8000/) | [Legacy and Flow controls](docs/A2-001.md) on the same street |
-
-Source modules use loopback HTTP. For file-open play, run `bun run offline` and open `dist/ARCADE2-1.0.0/labs/index.html`. With Info-ZIP installed the command also builds a portable ZIP. Extract the whole folder first. Games run locally without external requests. Browser storage can differ between file paths and origins, so export important projects and runs before moving a copy.
 
 Generate a VOID LANCER recording with `bun scripts/lancer-route.js 100 lancer-master-meridian > flight.json`. Run `bun run experiments:lancer` for the complete reference flight matrix, equipment comparison and escape windows.
 
@@ -126,3 +140,7 @@ Generate an input-only STEEL TEMPEST replay with `bun scripts/tempest-route.js 1
 Run `bun run experiments:breach` for the director comparison and `bun scripts/breach-route.js 100 adaptive > breach.json` for an input-only replay. Import the file in BREACH under Replay & verification.
 
 Run `bun run experiments:kinetic` for isolated motion and circuit observations. Run `bun scripts/kinetic-route.js 100 > objectives.json` to generate a full input-only replay for KINETIC's import control.
+
+## Licence
+
+QSOL-IMC’s original work is licensed under [Apache 2.0](LICENSE). The [notices](NOTICE) and [vendor provenance](vendor/PROVENANCE.json) identify the reused GAMES and VANILLAJS files and their licences.
